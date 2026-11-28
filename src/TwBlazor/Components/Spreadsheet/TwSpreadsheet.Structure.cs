@@ -464,7 +464,7 @@ public partial class TwSpreadsheet
             new Dictionary<string, int>(s.ColumnWidths, StringComparer.OrdinalIgnoreCase),
             s.FrozenRows,
             s.FrozenColumns,
-            new Dictionary<int, int>(s.RowHeights),
+            s.RowHeights.ToDictionary(),
             [.. s.Tables.Select(CloneTable)])),
     ];
 
@@ -487,7 +487,7 @@ public partial class TwSpreadsheet
             Sheets[i].ColumnWidths = new Dictionary<string, int>(snapshot[i].Widths, StringComparer.OrdinalIgnoreCase);
             Sheets[i].FrozenRows = snapshot[i].FrozenRows;
             Sheets[i].FrozenColumns = snapshot[i].FrozenColumns;
-            Sheets[i].RowHeights = new Dictionary<int, int>(snapshot[i].Heights);
+            Sheets[i].RowHeights = snapshot[i].Heights.ToDictionary();
             Sheets[i].Tables = [.. snapshot[i].Tables.Select(CloneTable)];
         }
     }

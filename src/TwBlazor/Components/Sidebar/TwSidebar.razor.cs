@@ -5,10 +5,10 @@ using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Routing;
 using Microsoft.JSInterop;
 using TwBlazor.Configuration.Components;
+using TwBlazor.Extensions;
 using TwBlazor.Localization;
 using TwBlazor.Models;
 using TwBlazor.Utilities;
-using TwBlazor.Extensions;
 
 namespace TwBlazor.Components;
 

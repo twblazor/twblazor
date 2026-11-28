@@ -11,11 +11,11 @@ public class EnumsTests
     // Rule 1 baseline: the two static classes that hold sentinel constants standing in for enum values in
     // component parameters (GridSpan.Full and ItemOrder.First/Last). They are not enums but deliberately live
     // in TwBlazor.Enums next to the values they represent.
-    private static readonly HashSet<string> _nonEnumTypesInEnumsNamespace = new(StringComparer.Ordinal)
-    {
+    private static readonly HashSet<string> _nonEnumTypesInEnumsNamespace =
+    [
         TwBlazorArchitecture.TypeName(typeof(TwBlazor.Enums.GridSpan)),
         TwBlazorArchitecture.TypeName(typeof(TwBlazor.Enums.ItemOrder)),
-    };
+    ];
 
     #endregion
 

@@ -39,7 +39,10 @@ public sealed class SheetTable
     /// empty cells. A column without an entry is not filtered.
     /// </summary>
     [SuppressMessage("Usage", "CA2227:Collection properties should be read only", Justification = "A table is built with an object initializer, often from stored data.")]
+    // The suggested [with(StringComparer.OrdinalIgnoreCase)] form needs C# 15, which the net10.0 build does not have.
+#pragma warning disable IDE0028
     public Dictionary<string, List<string>> Filters { get; set; } = new(StringComparer.OrdinalIgnoreCase);
+#pragma warning restore IDE0028
 
     /// <summary>
     /// Gets or sets condition filters on the table's columns, keyed by the column's letters, such as <c>B</c>: one or
@@ -47,5 +50,8 @@ public sealed class SheetTable
     /// filter. Rows whose value does not meet them are hidden, as well as rows <see cref="Filters"/> hides.
     /// </summary>
     [SuppressMessage("Usage", "CA2227:Collection properties should be read only", Justification = "A table is built with an object initializer, often from stored data.")]
+    // The suggested [with(StringComparer.OrdinalIgnoreCase)] form needs C# 15, which the net10.0 build does not have.
+#pragma warning disable IDE0028
     public Dictionary<string, ColumnFilter> Conditions { get; set; } = new(StringComparer.OrdinalIgnoreCase);
+#pragma warning restore IDE0028
 }

@@ -2,7 +2,6 @@
 // Licensed under the MIT License. See LICENSE.txt in the project root for license information.
 
 using Microsoft.AspNetCore.Components;
-using Microsoft.JSInterop;
 using System.Text;
 using TwBlazor.Enums;
 using TwBlazor.Export;

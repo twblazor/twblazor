@@ -86,7 +86,7 @@ internal sealed class GanttPlan
         private readonly double?[] _progress;
         private readonly List<GanttNode> _all;
         private readonly List<GanttNode> _visible = [];
-        private readonly Dictionary<string, int> _byKey = new(StringComparer.Ordinal);
+        private readonly Dictionary<string, int> _byKey = [];
         private readonly List<int> _visibleRow;
 
         public Builder(IReadOnlyList<ChartTask> tasks, IReadOnlySet<string> collapsed, bool rollUpSummaries)
@@ -98,8 +98,11 @@ internal sealed class GanttPlan
             _starts = new DateTime[tasks.Count];
             _ends = new DateTime[tasks.Count];
             _progress = new double?[tasks.Count];
+            // The suggested [with(capacity)] form needs C# 15, which the net10.0 build does not have.
+#pragma warning disable IDE0028
             _all = new List<GanttNode>(tasks.Count);
             _visibleRow = new List<int>(tasks.Count);
+#pragma warning restore IDE0028
         }
 
         public GanttPlan CreatePlan()

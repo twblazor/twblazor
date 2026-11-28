@@ -237,11 +237,11 @@ public partial class TwEmpty : TwBlazorComponentBase
         .Build();
 
     private string plainIconClasses => new ClassBuilder(Size switch
-        {
-            Size.Sm => theme.PlainIconSmall,
-            Size.Lg => theme.PlainIconLarge,
-            _ => theme.PlainIconMedium
-        })
+    {
+        Size.Sm => theme.PlainIconSmall,
+        Size.Lg => theme.PlainIconLarge,
+        _ => theme.PlainIconMedium
+    })
         .AddClass(theme.PlainIcon, Color is null)
         .Build();
 

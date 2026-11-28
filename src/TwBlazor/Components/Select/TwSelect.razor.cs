@@ -9,9 +9,9 @@ using System.Linq.Expressions;
 using TwBlazor.Builders;
 using TwBlazor.Configuration.Components;
 using TwBlazor.Enums;
+using TwBlazor.Extensions;
 using TwBlazor.Localization;
 using TwBlazor.Utilities;
-using TwBlazor.Extensions;
 
 namespace TwBlazor.Components;
 

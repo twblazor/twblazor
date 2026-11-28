@@ -15,8 +15,8 @@ public class ModelsTests
     // PopoverTriggerContext is produced by TwPopover's trigger, and TwDialogResult is produced by its
     // Ok/Cancel factories. The list is exact: adding a public parameterless constructor to one of these
     // makes this test fail so the baseline gets trimmed instead of silently going stale.
-    private static readonly HashSet<string> _modelsWithoutParameterlessConstructor = new(StringComparer.Ordinal)
-    {
+    private static readonly HashSet<string> _modelsWithoutParameterlessConstructor =
+    [
         // Value objects built with a specific constructor or factory.
         TwBlazorArchitecture.TypeName(typeof(TwBlazor.Models.PopoverTriggerContext)),
         TwBlazorArchitecture.TypeName(typeof(TwBlazor.Models.TwDialogResult)),
@@ -41,7 +41,7 @@ public class ModelsTests
         TwBlazorArchitecture.TypeName(typeof(TwBlazor.Models.ChartTask)),
         TwBlazorArchitecture.TypeName(typeof(TwBlazor.Models.ChartTaskDependency)),
         TwBlazorArchitecture.TypeName(typeof(TwBlazor.Models.ChartValue)),
-    };
+    ];
 
     #endregion
 

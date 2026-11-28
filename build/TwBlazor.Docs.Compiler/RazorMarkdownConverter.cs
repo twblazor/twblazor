@@ -437,7 +437,7 @@ public static partial class RazorMarkdownConverter
                 output.Append("\n\n**").Append(Decode(collapseTitle)).Append("**\n\n");
                 return true;
             case "h1" or "h2" or "h3" or "h4" or "h5" when !tag.IsClose:
-                output.Append("\n\n").Append(new string('#', Math.Min(6, tag.Name[1] - '0' + 2))).Append(' ');
+                output.Append("\n\n").Append('#', Math.Min(6, tag.Name[1] - '0' + 2)).Append(' ');
                 return true;
             case "li" when !tag.IsClose:
                 output.Append("\n- ");

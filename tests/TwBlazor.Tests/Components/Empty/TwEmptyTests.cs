@@ -1,5 +1,4 @@
 using Bunit;
-using Microsoft.AspNetCore.Components;
 using TwBlazor.Components;
 using TwBlazor.Configuration.Components;
 using TwBlazor.Enums;
@@ -202,7 +201,7 @@ public class TwEmptyTests : TwBlazorTestBase
     public void TwEmpty_NullIcon_RendersNoMedia()
     {
         var cut = TestContext.Render<TwEmpty>(p => p
-            .Add(x => x.Icon, (TwBlazor.Enums.Icon?)null));
+            .Add(x => x.Icon, null));
 
         Assert.Empty(cut.FindAll("i"));
         Assert.DoesNotContain(cut.FindAll("div"), d => ClassesOf(d) == theme.Media);
@@ -314,7 +313,7 @@ public class TwEmptyTests : TwBlazorTestBase
     {
         var cut = TestContext.Render<TwEmpty>(p => p
             .Add(x => x.AvatarName, "Jane Doe")
-            .Add(x => x.MediaContent, (RenderFragment)(b => b.AddMarkupContent(0, "<svg class=\"custom-media\"></svg>"))));
+            .Add(x => x.MediaContent, b => b.AddMarkupContent(0, "<svg class=\"custom-media\"></svg>")));
 
         Assert.NotNull(cut.Find("svg.custom-media"));
         Assert.Empty(cut.FindComponents<TwAvatar>());
@@ -391,7 +390,7 @@ public class TwEmptyTests : TwBlazorTestBase
     {
         var cut = TestContext.Render<TwEmpty>(p => p
             .Add(x => x.ActionText, "Create")
-            .Add(x => x.ActionContent, (RenderFragment)(b => b.AddMarkupContent(0, "<a class=\"custom-action\" href=\"/help\">Help</a>"))));
+            .Add(x => x.ActionContent, b => b.AddMarkupContent(0, "<a class=\"custom-action\" href=\"/help\">Help</a>")));
 
         var actions = cut.FindAll("div").Single(d => ClassesOf(d) == theme.Actions);
         var children = actions.Children;
@@ -403,7 +402,7 @@ public class TwEmptyTests : TwBlazorTestBase
     public void TwEmpty_ActionContent_AloneRendersTheActionRow()
     {
         var cut = TestContext.Render<TwEmpty>(p => p
-            .Add(x => x.ActionContent, (RenderFragment)(b => b.AddMarkupContent(0, "<span class=\"only\">x</span>"))));
+            .Add(x => x.ActionContent, b => b.AddMarkupContent(0, "<span class=\"only\">x</span>")));
 
         var actions = cut.FindAll("div").Single(d => ClassesOf(d) == theme.Actions);
         Assert.NotNull(actions.QuerySelector(".only"));
