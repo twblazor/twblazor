@@ -13,7 +13,7 @@ public sealed class TwToastService : ITwToastService
 {
     private readonly System.Timers.Timer _timer;
     private readonly List<ToastModel> _toastList = [];
-    private readonly object _lock = new();
+    private readonly Lock _lock = new();
 
     /// <summary>
     /// Event raised when the toast collection changes.
