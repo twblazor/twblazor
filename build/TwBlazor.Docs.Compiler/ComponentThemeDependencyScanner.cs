@@ -56,7 +56,7 @@ public static partial class ComponentThemeDependencyScanner
             if (!string.Equals(folder, root, StringComparison.OrdinalIgnoreCase))
             {
                 if (!folders.TryGetValue(folder, out var stems))
-                    folders[folder] = stems = new HashSet<string>(StringComparer.Ordinal);
+                    folders[folder] = stems = [with(StringComparer.Ordinal)];
 
                 stems.Add(stem);
             }

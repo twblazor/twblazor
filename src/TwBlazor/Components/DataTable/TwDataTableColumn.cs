@@ -1,8 +1,8 @@
 // Copyright (c) 2025 Jack Shuter @ TwBlazor - twblazor.com
 // Licensed under the MIT License. See LICENSE.txt in the project root for license information.
 
-using TwBlazor.Enums;
 using Microsoft.AspNetCore.Components;
+using TwBlazor.Enums;
 
 namespace TwBlazor.Components;
 

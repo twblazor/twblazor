@@ -1,5 +1,4 @@
 using Bunit;
-using Microsoft.AspNetCore.Components;
 using TwBlazor.Components;
 using TwBlazor.Configuration.Components;
 using TwBlazor.Enums;
@@ -238,7 +237,7 @@ public class TwToggleTests : TwBlazorTestBase
         // Act
         var cut = TestContext.Render<TwToggle>(p => p
             .Add(x => x.Label, "Label")
-            .Add(x => x.ChildContent, (RenderFragment)(b => b.AddMarkupContent(0, "<strong>Custom</strong>"))));
+            .Add(x => x.ChildContent, b => b.AddMarkupContent(0, "<strong>Custom</strong>")));
 
         // Assert
         Assert.Contains("Custom", cut.Find("button strong").TextContent);

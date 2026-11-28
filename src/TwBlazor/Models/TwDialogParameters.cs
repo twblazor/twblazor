@@ -22,7 +22,10 @@ public class TwDialogParameters : IEnumerable<KeyValuePair<string, object?>>
     /// </summary>
     internal static readonly TwDialogParameters _default = [];
 
+    // The suggested [with(StringComparer.OrdinalIgnoreCase)] form needs C# 15, which the net10.0 build does not have.
+#pragma warning disable IDE0028
     private readonly Dictionary<string, object?> _parameters = new(StringComparer.OrdinalIgnoreCase);
+#pragma warning restore IDE0028
 
     /// <summary>
     /// Gets or sets the parameter with the specified name.

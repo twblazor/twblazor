@@ -99,9 +99,9 @@ internal sealed class RichTextBlock
 /// </remarks>
 internal sealed class RichTextDocument
 {
-    private static readonly HashSet<string> _voidTags = new(StringComparer.Ordinal) { "br", "hr", "img", "input", "meta", "link", "wbr", "area", "base", "col", "embed", "source", "track" };
+    private static readonly HashSet<string> _voidTags = ["br", "hr", "img", "input", "meta", "link", "wbr", "area", "base", "col", "embed", "source", "track"];
 
-    private static readonly HashSet<string> _droppedTags = new(StringComparer.Ordinal) { "script", "style", "template", "noscript", "iframe", "object", "svg", "math", "head", "title", "textarea", "select", "button" };
+    private static readonly HashSet<string> _droppedTags = ["script", "style", "template", "noscript", "iframe", "object", "svg", "math", "head", "title", "textarea", "select", "button"];
 
     private const string strongTag = "strong";
     private const string emphasisTag = "em";
@@ -161,7 +161,7 @@ internal sealed class RichTextDocument
             return null;
         }
 
-        var compact = new string([.. trimmed.Where(c => c > ' ' && !char.IsControl(c)) ]);
+        var compact = new string([.. trimmed.Where(c => c > ' ' && !char.IsControl(c))]);
         var colon = compact.IndexOf(':');
         if (colon <= 0 || !char.IsAsciiLetter(compact[0]) || !compact[..colon].All(c => char.IsAsciiLetterOrDigit(c) || c is '+' or '-' or '.'))
         {
@@ -426,10 +426,30 @@ internal sealed class RichTextDocument
 
     private static readonly Dictionary<string, string> _cleanTags = new(StringComparer.Ordinal)
     {
-        ["p"] = "p", ["div"] = "p", ["h1"] = "h1", ["h2"] = "h2", ["h3"] = "h3", ["h4"] = "h3", ["h5"] = "h3", ["h6"] = "h3",
-        [strongTag] = strongTag, ["b"] = strongTag, [emphasisTag] = emphasisTag, ["i"] = emphasisTag, ["u"] = "u", ["s"] = "s", ["strike"] = "s",
-        ["del"] = "s", ["ul"] = "ul", ["ol"] = "ol", ["li"] = "li", ["blockquote"] = "blockquote", ["pre"] = "pre",
-        ["code"] = "code", ["a"] = "a", ["br"] = "br",
+        ["p"] = "p",
+        ["div"] = "p",
+        ["h1"] = "h1",
+        ["h2"] = "h2",
+        ["h3"] = "h3",
+        ["h4"] = "h3",
+        ["h5"] = "h3",
+        ["h6"] = "h3",
+        [strongTag] = strongTag,
+        ["b"] = strongTag,
+        [emphasisTag] = emphasisTag,
+        ["i"] = emphasisTag,
+        ["u"] = "u",
+        ["s"] = "s",
+        ["strike"] = "s",
+        ["del"] = "s",
+        ["ul"] = "ul",
+        ["ol"] = "ol",
+        ["li"] = "li",
+        ["blockquote"] = "blockquote",
+        ["pre"] = "pre",
+        ["code"] = "code",
+        ["a"] = "a",
+        ["br"] = "br",
     };
 
     private static void WriteCleanHtml(HtmlNode node, StringBuilder html)

@@ -404,7 +404,7 @@ public class TwToggleGroupTests : TwBlazorTestBase
         var cut = TestContext.Render<TwToggleGroup<int>>(p => p
             .Add(x => x.Multiple, true)
             .Add(x => x.Values, _twoValue)
-            .Add(x => x.ChildContent, (RenderFragment)(b =>
+            .Add(x => x.ChildContent, b =>
             {
                 for (var i = 1; i <= 3; i++)
                 {
@@ -413,7 +413,7 @@ public class TwToggleGroupTests : TwBlazorTestBase
                     b.AddAttribute(i * 10 + 2, "Label", i.ToString());
                     b.CloseComponent();
                 }
-            })));
+            }));
 
         // Assert
         var pressed = cut.FindAll("button").Select(b => b.GetAttribute("aria-pressed")).ToArray();

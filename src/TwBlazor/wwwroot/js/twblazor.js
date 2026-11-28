@@ -4415,14 +4415,19 @@ globalThis.twSpreadsheet = {
         return area;
     },
 
+    // How many pixels to scroll in one frame for a finger this many pixels into the band at an edge, up to 24.
+    _edgeSpeed: function (depth) {
+        return Math.round(Math.min(24, 4 + depth / 2));
+    },
+
     // How far to scroll along one axis in one frame for a finger at position, given where the cells start and end on
     // that axis: nothing outside the 32 pixel band at each edge, and faster the further into or past an edge it is.
     // Negative scrolls towards the start.
     _edgeStep: function (position, start, end) {
         const edge = 32;
-        const speed = function (depth) { return Math.round(Math.min(24, 4 + depth / 2)); };
-        if (position < start + edge) return -speed(start + edge - position);
-        if (position > end - edge) return speed(position - end + edge);
+        const sheets = globalThis.twSpreadsheet;
+        if (position < start + edge) return -sheets._edgeSpeed(start + edge - position);
+        if (position > end - edge) return sheets._edgeSpeed(position - end + edge);
         return 0;
     },
 

@@ -3,7 +3,6 @@
 
 using Microsoft.AspNetCore.Components.Web;
 using Microsoft.JSInterop;
-using TwBlazor.Enums;
 using TwBlazor.Localization;
 using TwBlazor.Models;
 using TwBlazor.Spreadsheet;
@@ -289,8 +288,8 @@ public partial class TwSpreadsheet
     {
         pointerTarget = (row, column) switch
         {
-            (< 0, >= 0) => PointerTarget.Column,
-            (>= 0, < 0) => PointerTarget.Row,
+            ( < 0, >= 0) => PointerTarget.Column,
+            ( >= 0, < 0) => PointerTarget.Row,
             _ => PointerTarget.Cell,
         };
 
