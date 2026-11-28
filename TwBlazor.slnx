@@ -25,6 +25,7 @@
     <File Path="CODE_OF_CONDUCT.md" />
     <File Path="components.json" />
     <File Path="CONTRIBUTING.md" />
+    <File Path="Directory.Packages.props" />
     <File Path="LICENSE.txt" />
     <File Path="README.md" />
   </Folder>
