@@ -402,8 +402,10 @@ public partial class RightToLeftTests
         // Arrange
         var theme = ThemeBase.CreateDefaultTheme();
 
+        var visited = new HashSet<object>(ReferenceEqualityComparer.Instance);
+
         // Act
-        var offenders = ThemeStrings(theme, new HashSet<object>(ReferenceEqualityComparer.Instance))
+        var offenders = ThemeStrings(theme, visited)
             .Where(entry => !entry.Path.StartsWith(nameof(TwChartTheme), StringComparison.Ordinal) && !_physicalByDesign.Contains(entry.Path))
             .SelectMany(entry => entry.Value.Split(' ', StringSplitOptions.RemoveEmptyEntries)
                 .Where(token => !token.Contains("rtl:", StringComparison.Ordinal) && !token.Contains("ltr:", StringComparison.Ordinal))

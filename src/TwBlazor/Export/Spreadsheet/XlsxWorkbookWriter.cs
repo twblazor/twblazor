@@ -23,11 +23,11 @@ internal static class XlsxWorkbookWriter
     private const string currencyFormatId = "164";
 
     // The error codes Excel can store; any other result of a formula is left for Excel to work out again.
-    private static readonly HashSet<string> _excelErrors = new(StringComparer.Ordinal)
-    {
+    private static readonly HashSet<string> _excelErrors =
+    [
         SheetValue.DivideByZero, SheetValue.ValueError, SheetValue.ReferenceError, SheetValue.NameError,
         SheetValue.NumberError, SheetValue.NotAvailable,
-    };
+    ];
 
     /// <summary>
     /// The look of a cell, which picks its entry in the styles part.
@@ -312,7 +312,7 @@ internal static class XlsxWorkbookWriter
             SheetValueKind.Boolean => ("b", value.Number != 0 ? "1" : "0"),
             SheetValueKind.Text => ("str", value.Text),
             SheetValueKind.Error when _excelErrors.Contains(value.Text ?? string.Empty) => ("e", value.Text),
-            _ => ((string?)null, (string?)null),
+            _ => (null, null),
         };
 
         if (type is not null)

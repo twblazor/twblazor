@@ -123,7 +123,10 @@ internal sealed class Code128Symbology : IBarcodeSymbology
         internal SymbolWriter(string value)
         {
             _value = value;
+            // The suggested [with(capacity)] form needs C# 15, which the net10.0 build does not have.
+#pragma warning disable IDE0028
             _symbols = new List<int>(value.Length + 4);
+#pragma warning restore IDE0028
             set = ChooseStartSet(value);
             _symbols.Add(set switch { CodeSet.A => startA, CodeSet.B => startB, _ => startC });
         }

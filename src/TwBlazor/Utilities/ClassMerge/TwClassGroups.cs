@@ -137,7 +137,7 @@ internal static partial class TwClassGroups
 
     private sealed class Node
     {
-        public Dictionary<string, Node> Next { get; } = new(StringComparer.Ordinal);
+        public Dictionary<string, Node> Next { get; } = [];
 
         public List<(Func<string, bool> Matches, string Group)>? Validators { get; set; }
 

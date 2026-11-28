@@ -1,6 +1,6 @@
-using System.Globalization;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Routing;
+using System.Globalization;
 using TwBlazor.Docs.Services;
 using TwBlazor.Enums;
 

@@ -1,7 +1,6 @@
-using System.Globalization;
 using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
-using TwBlazor.Components;
+using System.Globalization;
 using TwBlazor.Docs.Layout;
 using TwBlazor.Docs.Services;
 using TwBlazor.Enums;

@@ -34,7 +34,7 @@ public partial class TwGanttChart : TwChartBase
 
     private GanttPlan plan = GanttPlan.Empty;
     private GanttTimeline? timeline;
-    private HashSet<string> collapsed = new(StringComparer.Ordinal);
+    private HashSet<string> collapsed = [];
     private IReadOnlySet<string>? lastCollapsedIds;
     private bool collapseInitialized;
     private GanttZoom zoom;

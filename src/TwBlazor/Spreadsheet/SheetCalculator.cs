@@ -18,7 +18,7 @@ internal sealed class SheetCalculator
 
     private readonly HashSet<(int Sheet, CellAddress Address)> _inProgress = [];
 
-    private readonly Dictionary<string, IFormulaNode?> _parsed = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, IFormulaNode?> _parsed = [];
 
     /// <summary>
     /// Creates a calculator over a workbook.

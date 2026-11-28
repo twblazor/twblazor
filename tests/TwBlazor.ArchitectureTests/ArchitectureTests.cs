@@ -17,8 +17,8 @@ public class ArchitectureTests
     // These are feature-local enums (charts, data table filtering, calendar/date picker UI state, and the input
     // builders) that predate the "all enums live in TwBlazor.Enums" rule. The list is exact: moving one of these
     // into TwBlazor.Enums makes this test fail so the baseline gets trimmed instead of silently going stale.
-    private static readonly HashSet<string> _enumsOutsideEnumsNamespace = new(StringComparer.Ordinal)
-    {
+    private static readonly HashSet<string> _enumsOutsideEnumsNamespace =
+    [
         TwBlazorArchitecture.TypeName(typeof(TwBlazor.Builders.InputFocusStyle)),
         TwBlazorArchitecture.TypeName(typeof(TwBlazor.Charting.ChartAnchor)),
         TwBlazorArchitecture.TypeName(typeof(TwBlazor.Charting.ChartBaseline)),
@@ -32,43 +32,43 @@ public class ArchitectureTests
         TwBlazorArchitecture.TypeName(typeof(TwBlazor.Components.TwCalendarDialogFieldKind)),
         TwBlazorArchitecture.TypeName(typeof(TwBlazor.Components.TwCalendarEventDialogAction)),
         TwBlazorArchitecture.TypeName(typeof(TwBlazor.Components.TwCalendarView)),
-    };
+    ];
 
     // Rule 3 baseline: the two sentinel-constant holders that live in TwBlazor.Enums because their constants stand
     // in for enum values in component parameters (GridSpan.Full and ItemOrder.First/Last).
-    private static readonly HashSet<string> _nonEnumTypesInEnumsNamespace = new(StringComparer.Ordinal)
-    {
+    private static readonly HashSet<string> _nonEnumTypesInEnumsNamespace =
+    [
         TwBlazorArchitecture.TypeName(typeof(TwBlazor.Enums.GridSpan)),
         TwBlazorArchitecture.TypeName(typeof(TwBlazor.Enums.ItemOrder)),
-    };
+    ];
 
     // Rule 4 baseline: the root theme aggregate sits in TwBlazor.Configuration and owns the per-component themes
     // in TwBlazor.Configuration.Components, so it is deliberately not part of that namespace.
-    private static readonly HashSet<string> _themeTypesOutsideThemeNamespace = new(StringComparer.Ordinal)
-    {
+    private static readonly HashSet<string> _themeTypesOutsideThemeNamespace =
+    [
         TwBlazorArchitecture.TypeName(typeof(TwBlazor.Configuration.TwBlazorTheme)),
-    };
+    ];
 
     // Rule 5 baseline: TwChartColor is a shared chart colour value declared beside TwChartTheme so the Tailwind
     // compiler can see the class literals; it is not a theme itself and has no "Theme" suffix.
-    private static readonly HashSet<string> _nonThemeTypesInThemeNamespace = new(StringComparer.Ordinal)
-    {
+    private static readonly HashSet<string> _nonThemeTypesInThemeNamespace =
+    [
         TwBlazorArchitecture.TypeName(typeof(TwBlazor.Configuration.Components.TwChartColor)),
-    };
+    ];
 
     // Rule 5 baseline: abstract theme bases exist only to be inherited, so they cannot expose a public
     // parameterless constructor (their constructor is protected).
-    private static readonly HashSet<string> _abstractThemeClasses = new(StringComparer.Ordinal)
-    {
+    private static readonly HashSet<string> _abstractThemeClasses =
+    [
         TwBlazorArchitecture.TypeName(typeof(TwBlazor.Configuration.Components.TwEncodedSymbolTheme)),
-    };
+    ];
 
     // Rule 7 baseline: the public non-component types that currently live in a TwBlazor.Components namespace.
     // They are data-table/calendar/schedule models, delegates and enums rather than components. They arguably
     // belong in TwBlazor.Models; until they move, this exact inventory is frozen so a new non-component type in a
     // component namespace is a test failure instead of a silent drift.
-    private static readonly HashSet<string> _nonComponentTypesInComponentsNamespace = new(StringComparer.Ordinal)
-    {
+    private static readonly HashSet<string> _nonComponentTypesInComponentsNamespace =
+    [
         // Chart helpers.
         TwBlazorArchitecture.TypeName(typeof(TwBlazor.Components.ChartSeriesSlot)),
         // Calendar models and UI state.
@@ -99,18 +99,18 @@ public class ArchitectureTests
         TwBlazorArchitecture.TypeName(typeof(TwBlazor.Components.TwTableRowsProvider<>)),
         TwBlazorArchitecture.TypeName(typeof(TwBlazor.Components.TwTableRowsRequest)),
         TwBlazorArchitecture.TypeName(typeof(TwBlazor.Components.TwTableRowsResult<>)),
-    };
+    ];
 
     // Rule 8: the namespaces a model or enum may reference. Abstraction holds the component contracts and
     // Resources holds the generated string resources; both are leaf-facing, so a model may use them without
     // depending on a component, a builder, or the configuration layer.
-    private static readonly HashSet<string> _allowedModelNamespaces = new(StringComparer.Ordinal)
-    {
+    private static readonly HashSet<string> _allowedModelNamespaces =
+    [
         TwBlazorArchitecture.ModelsNamespace,
         TwBlazorArchitecture.EnumsNamespace,
         "TwBlazor.Abstraction",
         "TwBlazor.Resources",
-    };
+    ];
 
     #endregion
 

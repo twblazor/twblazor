@@ -1,13 +1,12 @@
 // Copyright (c) 2025 Jack Shuter @ TwBlazor - twblazor.com
 // Licensed under the MIT License. See LICENSE.txt in the project root for license information.
 
-using TwBlazor.Models;
-using TwBlazor.Filtering;
-using TwBlazor.Enums;
 using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
-using System.Globalization;
+using TwBlazor.Enums;
+using TwBlazor.Filtering;
 using TwBlazor.Localization;
+using TwBlazor.Models;
 using TwBlazor.Utilities;
 
 namespace TwBlazor.Components;

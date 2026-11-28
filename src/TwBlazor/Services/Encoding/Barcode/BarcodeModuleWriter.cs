@@ -16,7 +16,10 @@ internal sealed class BarcodeModuleWriter
     /// <param name="capacity">The expected number of modules.</param>
     internal BarcodeModuleWriter(int capacity = 128)
     {
+        // The suggested [with(capacity)] form needs C# 15, which the net10.0 build does not have.
+#pragma warning disable IDE0028
         _modules = new List<bool>(capacity);
+#pragma warning restore IDE0028
     }
 
     /// <summary>

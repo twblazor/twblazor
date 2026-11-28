@@ -1,5 +1,4 @@
 ﻿using System.Globalization;
-using TwBlazor.Docs.Layout;
 
 namespace TwBlazor.Docs.Pages;
 

@@ -141,7 +141,7 @@ public partial class TwDataTable<TItem>
         originalEditValues = visibleColumns
             .Where(IsEditableColumn)
             .ToDictionary(c => c.Name, c => c.PropertySelector!(row));
-        editValues = new Dictionary<string, object?>(originalEditValues);
+        editValues = originalEditValues.ToDictionary();
 
         var firstEditor = visibleColumns.FirstOrDefault(IsEditableColumn);
         pendingFocusId = firstEditor is null ? saveButtonId : EditorId(firstEditor);

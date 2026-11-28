@@ -24,7 +24,10 @@ public sealed class Sheet
     /// <remarks>The sheet edits this dictionary in place as the user types. Addresses are matched without regard to
     /// case.</remarks>
     [SuppressMessage("Usage", "CA2227:Collection properties should be read only", Justification = "A sheet is built with an object initializer, often from stored data.")]
+    // The suggested [with(StringComparer.OrdinalIgnoreCase)] form needs C# 15, which the net10.0 build does not have.
+#pragma warning disable IDE0028
     public Dictionary<string, SheetCell> Cells { get; set; } = new(StringComparer.OrdinalIgnoreCase);
+#pragma warning restore IDE0028
 
     /// <summary>
     /// Gets or sets the number of rows at the top that stay in view while the sheet scrolls down. Defaults to 0.
@@ -43,7 +46,10 @@ public sealed class Sheet
     /// </summary>
     /// <remarks>The spreadsheet adds to this dictionary as the user resizes columns.</remarks>
     [SuppressMessage("Usage", "CA2227:Collection properties should be read only", Justification = "A sheet is built with an object initializer, often from stored data.")]
+    // The suggested [with(StringComparer.OrdinalIgnoreCase)] form needs C# 15, which the net10.0 build does not have.
+#pragma warning disable IDE0028
     public Dictionary<string, int> ColumnWidths { get; set; } = new(StringComparer.OrdinalIgnoreCase);
+#pragma warning restore IDE0028
 
     /// <summary>
     /// Gets or sets the heights of the rows that are not 32 pixels, in pixels, keyed by their row number, starting
