@@ -745,11 +745,17 @@ describe('twPicker', () => {
             const anchor = mockElement({ left: 50, right: 250, top: 100, bottom: 130 });
             const panel = mockPanel(200, 150);
             panel.style.marginTop = '8px';
+            // Computed styles are empty for a detached element, as in a real browser.
+            document.body.appendChild(panel);
 
-            window.twPicker.positionPanelFixed(anchor, panel);
+            try {
+                window.twPicker.positionPanelFixed(anchor, panel);
 
-            expect(panel.style.top).toBe('130px');
-            expect(panel.getBoundingClientRect().top).toBe(138);
+                expect(panel.style.top).toBe('130px');
+                expect(panel.getBoundingClientRect().top).toBe(138);
+            } finally {
+                panel.remove();
+            }
         });
 
         describe('inside a transformed ancestor', () => {

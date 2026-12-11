@@ -23,8 +23,8 @@
   },
   "homepage": "https://github.com/twblazor/twblazor#readme",
   "devDependencies": {
-    "@vitest/coverage-v8": "^5.0.0",
-    "jsdom": "^30.0.1",
-    "vitest": "^5.0.0"
+    "@vitest/coverage-v8": "^5.1.2",
+    "jsdom": "^31.2.0",
+    "vitest": "^5.1.2"
   }
 }
