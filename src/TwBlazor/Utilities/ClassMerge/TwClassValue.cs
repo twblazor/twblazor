@@ -18,6 +18,7 @@ internal enum TwClassValidator
     ArbitraryFamilyName,
     ArbitraryImage,
     ArbitraryLength,
+    ArbitraryMaskPosition,
     ArbitraryNumber,
     ArbitraryPosition,
 
@@ -32,6 +33,7 @@ internal enum TwClassValidator
     ArbitraryVariableFamilyName,
     ArbitraryVariableImage,
     ArbitraryVariableLength,
+    ArbitraryVariableMaskPosition,
     ArbitraryVariablePosition,
     ArbitraryVariableShadow,
     ArbitraryVariableSize,
@@ -72,11 +74,19 @@ internal static partial class TwClassValue
     [GeneratedRegex(@"^(\d+(\.\d+)?)?(xs|sm|md|lg|xl)$", options, timeout)]
     private static partial Regex TshirtRegex();
 
-    [GeneratedRegex(@"\d+(%|px|r?em|[sdl]?v([hwib]|min|max)|pt|pc|in|cm|mm|cap|ch|ex|r?lh|cq(w|h|i|b|min|max))|\b(calc|min|max|clamp)\(.+\)|^0$", options, timeout)]
+    // Includes Tailwind's --spacing(), which it resolves to a calc() before detecting the value's type.
+    [GeneratedRegex(@"\d+(%|px|r?em|[sdl]?v([hwib]|min|max)|pt|pc|in|cm|mm|Q|cap|ch|ex|r?lh|cq(w|h|i|b|min|max))|\b(calc|min|max|clamp)\(.+\)|^--spacing\(.+\)|^0$", options, timeout)]
     private static partial Regex LengthUnitRegex();
 
-    [GeneratedRegex(@"^(rgba?|hsla?|hwb|(ok)?(lab|lch)|color-mix|color|light-dark)\(.+\)$", options, timeout)]
+    [GeneratedRegex(@"^[+-]?(?:\d*\.)?\d+(?:[eE][+-]?\d+)?(?:r?ic|r(?:cap|ch|ex))$", options, timeout)]
+    private static partial Regex FontRelativeLengthRegex();
+
+    // Includes Tailwind's --alpha(), which resolves to a color.
+    [GeneratedRegex(@"^(rgba?|hsla?|hwb|(ok)?(lab|lch)|color-mix|color|light-dark|contrast-color|device-cmyk|--alpha)\(.+\)$", options | RegexOptions.IgnoreCase, timeout)]
     private static partial Regex ColorFunctionRegex();
+
+    [GeneratedRegex(@"^(?:_*[+-]?(?:\d|\.\d)|[\w-]+\(|_*(?:inherit|initial|revert(?:-layer)?|unset)_*$)", options | RegexOptions.IgnoreCase, timeout)]
+    private static partial Regex MaskPositionRegex();
 
     [GeneratedRegex(@"^(inset_)?-?((\d+)?\.?(\d+)[a-z]+|0)_-?((\d+)?\.?(\d+)[a-z]+|0)", options, timeout)]
     private static partial Regex ShadowRegex();
@@ -106,6 +116,7 @@ internal static partial class TwClassValue
             TwClassValidator.ArbitraryFamilyName => value => IsArbitraryValue(value, IsFamilyNameLabel, _ => false),
             TwClassValidator.ArbitraryImage => value => IsArbitraryValue(value, IsImageLabel, ImageRegex().IsMatch),
             TwClassValidator.ArbitraryLength => value => IsArbitraryValue(value, IsLengthLabel, IsLength),
+            TwClassValidator.ArbitraryMaskPosition => value => IsArbitraryValue(value, IsMaskPositionLabel, IsMaskPosition),
             TwClassValidator.ArbitraryNumber => value => IsArbitraryValue(value, IsNumberLabel, IsNumber),
             TwClassValidator.ArbitraryPosition => value => IsArbitraryValue(value, IsPositionLabel, _ => false),
             TwClassValidator.ArbitraryPositionKeywords => value => IsArbitraryValue(value, _ => false, IsPositionKeywords),
@@ -116,6 +127,7 @@ internal static partial class TwClassValue
             TwClassValidator.ArbitraryVariableFamilyName => value => IsArbitraryVariable(value, IsFamilyNameLabel),
             TwClassValidator.ArbitraryVariableImage => value => IsArbitraryVariable(value, IsImageLabel),
             TwClassValidator.ArbitraryVariableLength => value => IsArbitraryVariable(value, IsLengthLabel),
+            TwClassValidator.ArbitraryVariableMaskPosition => value => IsArbitraryVariable(value, IsMaskPositionLabel, matchNoLabel: true),
             TwClassValidator.ArbitraryVariablePosition => value => IsArbitraryVariable(value, IsPositionLabel),
             TwClassValidator.ArbitraryVariableShadow => value => IsArbitraryVariable(value, IsShadowLabel, matchNoLabel: true),
             TwClassValidator.ArbitraryVariableSize => value => IsArbitraryVariable(value, IsSizeLabel),
@@ -194,7 +206,11 @@ internal static partial class TwClassValue
         rest.Length > separator.Length && rest.StartsWith(separator, StringComparison.Ordinal);
 
     // Color functions can hold percentages, so hsl(0 0% 0%) would otherwise be read as a length.
-    private static bool IsLength(string value) => LengthUnitRegex().IsMatch(value) && !ColorFunctionRegex().IsMatch(value);
+    private static bool IsLength(string value) =>
+        (LengthUnitRegex().IsMatch(value) || FontRelativeLengthRegex().IsMatch(value)) && !ColorFunctionRegex().IsMatch(value);
+
+    // Mask stops default to positions for variables and non-color CSS functions, so color functions are excluded.
+    private static bool IsMaskPosition(string value) => MaskPositionRegex().IsMatch(value) && !ColorFunctionRegex().IsMatch(value);
 
     private static bool IsPositionKeywords(string value) =>
         PositionKeywordRegex().IsMatch(value) && !ImageRegex().IsMatch(value) && !ColorFunctionRegex().IsMatch(value);
@@ -226,6 +242,8 @@ internal static partial class TwClassValue
     private static bool IsSizeLabel(string label) => label is "length" or "size" or "bg-size";
 
     private static bool IsLengthLabel(string label) => label == "length";
+
+    private static bool IsMaskPositionLabel(string label) => label != "color";
 
     private static bool IsNumberLabel(string label) => label == "number";
 

@@ -277,7 +277,7 @@ public partial class TwTagInput : TwPopoverPickerComponentBase
 
     private CultureInfo culture => localizer.Formats.Culture;
 
-    private string separatorText => new([.. Separators ?? []]);
+    private string GetSeparatorText() => new([.. Separators ?? []]);
 
     private bool shownInvalid => rejectionMessage is not null || fieldInvalid;
 
@@ -372,10 +372,10 @@ public partial class TwTagInput : TwPopoverPickerComponentBase
             // The suggestion keys are attached first, so Enter on a highlighted suggestion is handled (and its
             // default prevented) before the tag input's own Enter handler sees it.
             await JSRuntime.TryInvokeVoidAsync("twAutocomplete.attach", inputRef, tagInputDotNetRef);
-            attachedSeparators = separatorText;
+            attachedSeparators = GetSeparatorText();
             await JSRuntime.TryInvokeVoidAsync("twTagInput.attach", inputRef, tagInputDotNetRef, attachedSeparators);
         }
-        else if (attachedSeparators != separatorText)
+        else if (GetSeparatorText() is var separatorText && attachedSeparators != separatorText)
         {
             attachedSeparators = separatorText;
             await JSRuntime.TryInvokeVoidAsync("twTagInput.update", inputRef, attachedSeparators);

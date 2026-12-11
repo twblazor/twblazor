@@ -1,6 +1,9 @@
 @namespace TwBlazor.Components
 @inherits TwBlazorComponentBase
 
+@{
+    var visibleSections = GetVisibleSections();
+}
 <footer id="@Id" class="@footerClasses" style="@Style" @attributes="Attributes" aria-label="@AriaLabel" aria-labelledby="@AriaLabelledBy">
     <div class="@theme.Container">
         @if (BrandContent is not null)

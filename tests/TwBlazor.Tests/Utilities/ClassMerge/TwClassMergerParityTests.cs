@@ -10,7 +10,7 @@ namespace TwBlazor.Tests.Utilities.ClassMerge;
 
 /// <summary>
 /// Checks <see cref="TwClassMerger"/> against the tailwind-merge npm package. Every expected value is what
-/// <c>twMerge</c> from tailwind-merge 3.7.0 returns for the same input, so a failure here is a difference from
+/// <c>twMerge</c> from tailwind-merge 3.7.3 returns for the same input, so a failure here is a difference from
 /// that package.
 /// </summary>
 public class TwClassMergerParityTests
@@ -22,7 +22,7 @@ public class TwClassMergerParityTests
     [Fact]
     public void Tables_AreGeneratedFromTheSameTailwindMergeVersion_AsTheseTests()
     {
-        Assert.Equal("3.7.0", TwClassGroups.TailwindMergeVersion);
+        Assert.Equal("3.7.3", TwClassGroups.TailwindMergeVersion);
     }
 
     [Theory]
@@ -203,7 +203,7 @@ public class TwClassMergerParityTests
     [InlineData("scale-100 scale-x-50", "scale-100 scale-x-50")]
     [InlineData("translate-x-2 translate-y-4 translate-6", "translate-6")]
     [InlineData("translate-6 translate-x-2", "translate-6 translate-x-2")]
-    [InlineData("translate-none translate-x-2", "translate-none translate-x-2")]
+    [InlineData("translate-none translate-x-2", "translate-x-2")]
     [InlineData("translate-x-2 translate-none", "translate-none")]
     [InlineData("rotate-12 rotate-x-2 rotate-none rotate-y-3", "rotate-x-2 rotate-none rotate-y-3")]
     [InlineData("skew-x-2 skew-y-4 skew-6", "skew-x-2 skew-y-4 skew-6")]
@@ -248,15 +248,15 @@ public class TwClassMergerParityTests
     [InlineData("col-span-2 col-start-1 col-end-3", "col-span-2 col-start-1 col-end-3")]
     [InlineData("row-start-1 row-end-3 row-span-2", "row-start-1 row-end-3 row-span-2")]
     [InlineData("place-content-center content-start justify-end", "place-content-center content-start justify-end")]
-    [InlineData("content-start justify-end place-content-center", "content-start justify-end place-content-center")]
+    [InlineData("content-start justify-end place-content-center", "place-content-center")]
     [InlineData("place-items-center items-start justify-items-end", "place-items-center items-start justify-items-end")]
-    [InlineData("items-start justify-items-end place-items-center", "items-start justify-items-end place-items-center")]
+    [InlineData("items-start justify-items-end place-items-center", "place-items-center")]
     [InlineData("place-self-center self-start justify-self-end", "place-self-center self-start justify-self-end")]
-    [InlineData("self-start justify-self-end place-self-center", "self-start justify-self-end place-self-center")]
+    [InlineData("self-start justify-self-end place-self-center", "place-self-center")]
     [InlineData("truncate overflow-visible", "truncate overflow-visible")]
-    [InlineData("overflow-visible truncate", "overflow-visible truncate")]
-    [InlineData("truncate text-clip whitespace-normal", "text-clip whitespace-normal")]
-    [InlineData("text-clip whitespace-normal truncate", "whitespace-normal truncate")]
+    [InlineData("overflow-visible truncate", "truncate")]
+    [InlineData("truncate text-clip whitespace-normal", "truncate text-clip whitespace-normal")]
+    [InlineData("text-clip whitespace-normal truncate", "truncate")]
     [InlineData("text-ellipsis truncate", "truncate")]
     [InlineData("space-x-2 space-x-4 space-y-1 space-y-3", "space-x-4 space-y-3")]
     [InlineData("space-x-reverse space-x-2 space-y-reverse", "space-x-reverse space-x-2 space-y-reverse")]
@@ -349,7 +349,7 @@ public class TwClassMergerParityTests
     [InlineData("underline overline line-through no-underline", "no-underline")]
     [InlineData("underline line-through", "line-through")]
     [InlineData("line-through no-underline", "no-underline")]
-    [InlineData("truncate text-ellipsis", "text-ellipsis")]
+    [InlineData("truncate text-ellipsis", "truncate text-ellipsis")]
     [InlineData("normal-nums ordinal", "ordinal")]
     [InlineData("ordinal normal-nums", "normal-nums")]
     [InlineData("content-none content-[\"\"]", "content-[\"\"]")]

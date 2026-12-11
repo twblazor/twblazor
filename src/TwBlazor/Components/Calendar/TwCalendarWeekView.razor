@@ -2,6 +2,9 @@
 @typeparam T
 @inherits TwBlazorComponentBase
 
+@{
+    var weekDays = GetWeekDays();
+}
 <div id="@Id" class="@(new TwBlazor.Utilities.ClassBuilder(options.Theme.Display.Flex).AddClass(options.Theme.Flexbox.Col).AddClass(Class).Build())" style="@Style" @onkeydown="OnWrapperKeyDownAsync">
     <div class="@options.Theme.Display.Flex">
         <div class="@theme.TimeGutter" style="visibility:hidden" aria-hidden="true">&nbsp;</div>

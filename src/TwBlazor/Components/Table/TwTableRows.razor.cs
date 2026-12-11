@@ -29,6 +29,8 @@ public partial class TwTableRows<TItem> : ComponentBase, ITwTableRows, IAsyncDis
 
     private List<TwTableRow<TItem>> allRows = [];
     private List<TwTableRow<TItem>> viewRows = [];
+    // Built from viewRows on first read and cleared by SetViewRows, so CurrentItems does not copy on every read.
+    private IReadOnlyList<TItem>? currentItems;
     private Virtualize<TwTableRow<TItem>>? virtualizeRef;
     private TwTableRowsProvider<TItem>? lastProvider;
     // The page being loaded or last loaded, so a render while a load is in flight does not start another.
@@ -98,7 +100,7 @@ public partial class TwTableRows<TItem> : ComponentBase, ITwTableRows, IAsyncDis
     /// Gets the rows currently on screen: the current page, or every row when the table is not paged. While
     /// virtualized, the rows <see cref="ItemsProvider"/> last returned.
     /// </summary>
-    public IReadOnlyList<TItem> CurrentItems => [.. viewRows.Select(r => r.Item)];
+    public IReadOnlyList<TItem> CurrentItems => currentItems ??= [.. viewRows.Select(r => r.Item)];
 
     /// <summary>
     /// Gets how many rows there are in total, across every page.
@@ -233,9 +235,19 @@ public partial class TwTableRows<TItem> : ComponentBase, ITwTableRows, IAsyncDis
         }
 
         // Virtualize takes every row and renders the ones in view itself.
-        viewRows = isPaged
+        SetViewRows(isPaged
             ? [.. allRows.Skip(table!.pageStart).Take(table.effectivePageSize)]
-            : allRows;
+            : allRows);
+    }
+
+    /// <summary>
+    /// Replaces the rows on screen and clears the cached <see cref="CurrentItems"/>.
+    /// </summary>
+    /// <param name="rows">The rows now on screen.</param>
+    private void SetViewRows(List<TwTableRow<TItem>> rows)
+    {
+        viewRows = rows;
+        currentItems = null;
     }
 
     private void Report() => table?.ReportRows(totalCount, loading, RowTemplate is not null);
@@ -275,7 +287,7 @@ public partial class TwTableRows<TItem> : ComponentBase, ITwTableRows, IAsyncDis
 
         loading = false;
         totalCount = Math.Max(0, result.TotalCount);
-        viewRows = [.. result.Items.Select((item, i) => new TwTableRow<TItem>(item, window.Start + i, null))];
+        SetViewRows([.. result.Items.Select((item, i) => new TwTableRow<TItem>(item, window.Start + i, null))]);
         Report();
         await ItemsLoaded.InvokeAsync(result);
         StateHasChanged();
@@ -295,7 +307,7 @@ public partial class TwTableRows<TItem> : ComponentBase, ITwTableRows, IAsyncDis
 
         loading = false;
         totalCount = Math.Max(0, result.TotalCount);
-        viewRows = [.. result.Items.Select((item, i) => new TwTableRow<TItem>(item, request.StartIndex + i, AriaRowIndex(request.StartIndex + i)))];
+        SetViewRows([.. result.Items.Select((item, i) => new TwTableRow<TItem>(item, request.StartIndex + i, AriaRowIndex(request.StartIndex + i)))]);
         Report();
         await ItemsLoaded.InvokeAsync(result);
 
