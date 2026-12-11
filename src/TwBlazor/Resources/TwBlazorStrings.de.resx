@@ -1503,4 +1503,67 @@
   <data name="Spreadsheet_SearchValues" xml:space="preserve">
     <value>Werte suchen</value>
   </data>
+  <data name="Filter_Comparison" xml:space="preserve">
+    <value>Vergleich</value>
+  </data>
+  <data name="Filter_Value" xml:space="preserve">
+    <value>Wert</value>
+  </data>
+  <data name="Filter_ValuePlaceholder" xml:space="preserve">
+    <value>Wert eingeben</value>
+  </data>
+  <data name="FilterBuilder_Label" xml:space="preserve">
+    <value>Filter</value>
+  </data>
+  <data name="FilterBuilder_Field" xml:space="preserve">
+    <value>Feld</value>
+  </data>
+  <data name="FilterBuilder_ChooseField" xml:space="preserve">
+    <value>Feld auswählen</value>
+  </data>
+  <data name="FilterBuilder_Condition" xml:space="preserve">
+    <value>Bedingung {0}</value>
+  </data>
+  <data name="FilterBuilder_Group" xml:space="preserve">
+    <value>Gruppe {0}</value>
+  </data>
+  <data name="FilterBuilder_AddCondition" xml:space="preserve">
+    <value>Bedingung hinzufügen</value>
+  </data>
+  <data name="FilterBuilder_AddGroup" xml:space="preserve">
+    <value>Gruppe hinzufügen</value>
+  </data>
+  <data name="FilterBuilder_AddConditionTo" xml:space="preserve">
+    <value>Bedingung zu Gruppe {0} hinzufügen</value>
+  </data>
+  <data name="FilterBuilder_AddGroupTo" xml:space="preserve">
+    <value>Gruppe zu Gruppe {0} hinzufügen</value>
+  </data>
+  <data name="FilterBuilder_RemoveCondition" xml:space="preserve">
+    <value>Bedingung {0} entfernen</value>
+  </data>
+  <data name="FilterBuilder_RemoveGroup" xml:space="preserve">
+    <value>Gruppe {0} entfernen</value>
+  </data>
+  <data name="FilterBuilder_Empty" xml:space="preserve">
+    <value>Noch keine Bedingungen. Fügen Sie eine Bedingung hinzu, um zu filtern.</value>
+  </data>
+  <data name="FilterBuilder_ClearAll" xml:space="preserve">
+    <value>Alle löschen</value>
+  </data>
+  <data name="FilterBuilder_ConditionAdded" xml:space="preserve">
+    <value>Bedingung hinzugefügt</value>
+  </data>
+  <data name="FilterBuilder_ConditionRemoved" xml:space="preserve">
+    <value>Bedingung entfernt</value>
+  </data>
+  <data name="FilterBuilder_GroupAdded" xml:space="preserve">
+    <value>Gruppe hinzugefügt</value>
+  </data>
+  <data name="FilterBuilder_GroupRemoved" xml:space="preserve">
+    <value>Gruppe entfernt</value>
+  </data>
+  <data name="FilterBuilder_Cleared" xml:space="preserve">
+    <value>Alle Bedingungen entfernt</value>
+  </data>
 </root>

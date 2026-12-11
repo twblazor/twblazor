@@ -1,0 +1,124 @@
+@namespace TwBlazor.Components
+@inherits TwBlazorComponentBase
+@using System.Globalization
+@using TwBlazor.Enums
+@using TwBlazor.Filtering
+@using TwBlazor.Localization
+
+@code {
+    /// <summary>
+    /// Renders the comparison list and, when the comparison needs one, the value field of one condition. The fields
+    /// are rendered without a wrapper, so the caller lays them out with any other fields of the condition.
+    /// </summary>
+    protected RenderFragment<ConditionFields> conditionFields => context =>
+        @<text>
+            <TwSelect T="OperatorOption"
+                      Id="@($"{context.IdPrefix}-operator")"
+                      RootClass="@(context.OperatorClass ?? string.Empty)"
+                      Label="@localizer[TwStrings.Filter_Comparison]"
+                      LabelClass="@fieldLabelClass"
+                      Values="@context.Operators"
+                      PropertyName="Text"
+                      Required
+                      Dense="@Dense"
+                      Variant="@Variant"
+                      Rounded="@Rounded"
+                      Disabled="@Disabled"
+                      SelectedValue="@(context.Operators.FirstOrDefault(o => o.Operator == context.Operator) ?? context.Operators[0])"
+                      SelectedValueChanged="@(option => context.SetOperator(option.Operator))" />
+            @if (ColumnFilterEvaluator.NeedsValue(context.Operator))
+            {
+                @valueField(context)
+            }
+            else if (context.ValueSpacerClass is { } spacer)
+            {
+                <div class="@spacer" aria-hidden="true"></div>
+            }
+        </text>;
+
+    /// <summary>
+    /// The culture invariant format dates are kept in, as <see cref="TwBlazor.Models.FilterCondition.Value"/>
+    /// describes.
+    /// </summary>
+    private const string filterDateFormat = "yyyy-MM-dd";
+
+    private RenderFragment<ConditionFields> valueField => context =>
+        @<text>
+            @{
+                var id = $"{context.IdPrefix}-value";
+                var label = localizer[TwStrings.Filter_Value].ToString();
+                var rootClass = context.ValueClass ?? string.Empty;
+            }
+            @if (ValueTemplate is not null)
+            {
+                <div class="@rootClass">@ValueTemplate(ValueContext(context, id, label))</div>
+            }
+            else
+            {
+                @switch (context.Type)
+                {
+                    case FilterType.Number:
+                        <TwNumeric T="decimal?"
+                                   Id="@id"
+                                   RootClass="@rootClass"
+                                   Label="@label"
+                                   LabelClass="@fieldLabelClass"
+                                   Placeholder="@valuePlaceholder"
+                                   Dense="@Dense"
+                                   Variant="@Variant"
+                                   Rounded="@Rounded"
+                                   Disabled="@Disabled"
+                                   BindEvent="oninput"
+                                   Value="@(decimal.TryParse(context.Value, NumberStyles.Number, CultureInfo.InvariantCulture, out var number) ? number : null)"
+                                   ValueChanged="@(value => context.SetValue(value?.ToString(CultureInfo.InvariantCulture)))" />
+                        break;
+                    case FilterType.Date:
+                        <TwDatePicker Id="@id"
+                                      RootClass="@rootClass"
+                                      Label="@label"
+                                      LabelClass="@fieldLabelClass"
+                                      Dense="@Dense"
+                                      Variant="@Variant"
+                                      Rounded="@Rounded"
+                                      Disabled="@Disabled"
+                                      Clearable
+                                      SelectedDate="@(DateTime.TryParseExact(context.Value, filterDateFormat, CultureInfo.InvariantCulture, DateTimeStyles.None, out var date) ? date : DateTime.Today)"
+                                      Value="@(string.IsNullOrEmpty(context.Value) ? string.Empty : null)"
+                                      SelectedDateChanged="@(value => context.SetValue(value.ToString(filterDateFormat, CultureInfo.InvariantCulture)))"
+                                      ValueChanged="@(text => string.IsNullOrWhiteSpace(text) ? context.SetValue(null) : Task.CompletedTask)" />
+                        break;
+                    case FilterType.Boolean:
+                    case FilterType.Enum:
+                        <TwSelect T="ChoiceOption"
+                                  Id="@id"
+                                  RootClass="@rootClass"
+                                  Label="@label"
+                                  LabelClass="@fieldLabelClass"
+                                  Values="@context.Choices"
+                                  PropertyName="Text"
+                                  Dense="@Dense"
+                                  Variant="@Variant"
+                                  Rounded="@Rounded"
+                                  Disabled="@Disabled"
+                                  SelectedValue="@(context.Choices.FirstOrDefault(c => c.Value == context.Value)!)"
+                                  SelectedValueChanged="@(option => context.SetValue(option?.Value))" />
+                        break;
+                    default:
+                        <TwTextfield T="string"
+                                     Id="@id"
+                                     RootClass="@rootClass"
+                                     Label="@label"
+                                     LabelClass="@fieldLabelClass"
+                                     Placeholder="@valuePlaceholder"
+                                     Dense="@Dense"
+                                     Variant="@Variant"
+                                     Rounded="@Rounded"
+                                     Disabled="@Disabled"
+                                     BindEvent="oninput"
+                                     Value="@context.Value"
+                                     ValueChanged="@(value => context.SetValue(value))" />
+                        break;
+                }
+            }
+        </text>;
+}

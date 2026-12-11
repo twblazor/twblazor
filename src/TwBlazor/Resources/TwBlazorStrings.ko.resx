@@ -1500,4 +1500,67 @@
   <data name="Spreadsheet_SearchValues" xml:space="preserve">
     <value>값 검색</value>
   </data>
+  <data name="Filter_Comparison" xml:space="preserve">
+    <value>비교</value>
+  </data>
+  <data name="Filter_Value" xml:space="preserve">
+    <value>값</value>
+  </data>
+  <data name="Filter_ValuePlaceholder" xml:space="preserve">
+    <value>값 입력</value>
+  </data>
+  <data name="FilterBuilder_Label" xml:space="preserve">
+    <value>필터</value>
+  </data>
+  <data name="FilterBuilder_Field" xml:space="preserve">
+    <value>필드</value>
+  </data>
+  <data name="FilterBuilder_ChooseField" xml:space="preserve">
+    <value>필드 선택</value>
+  </data>
+  <data name="FilterBuilder_Condition" xml:space="preserve">
+    <value>조건 {0}</value>
+  </data>
+  <data name="FilterBuilder_Group" xml:space="preserve">
+    <value>그룹 {0}</value>
+  </data>
+  <data name="FilterBuilder_AddCondition" xml:space="preserve">
+    <value>조건 추가</value>
+  </data>
+  <data name="FilterBuilder_AddGroup" xml:space="preserve">
+    <value>그룹 추가</value>
+  </data>
+  <data name="FilterBuilder_AddConditionTo" xml:space="preserve">
+    <value>그룹 {0}에 조건 추가</value>
+  </data>
+  <data name="FilterBuilder_AddGroupTo" xml:space="preserve">
+    <value>그룹 {0}에 그룹 추가</value>
+  </data>
+  <data name="FilterBuilder_RemoveCondition" xml:space="preserve">
+    <value>조건 {0} 삭제</value>
+  </data>
+  <data name="FilterBuilder_RemoveGroup" xml:space="preserve">
+    <value>그룹 {0} 삭제</value>
+  </data>
+  <data name="FilterBuilder_Empty" xml:space="preserve">
+    <value>아직 조건이 없습니다. 조건을 추가해 필터링을 시작하세요.</value>
+  </data>
+  <data name="FilterBuilder_ClearAll" xml:space="preserve">
+    <value>모두 지우기</value>
+  </data>
+  <data name="FilterBuilder_ConditionAdded" xml:space="preserve">
+    <value>조건이 추가됨</value>
+  </data>
+  <data name="FilterBuilder_ConditionRemoved" xml:space="preserve">
+    <value>조건이 삭제됨</value>
+  </data>
+  <data name="FilterBuilder_GroupAdded" xml:space="preserve">
+    <value>그룹이 추가됨</value>
+  </data>
+  <data name="FilterBuilder_GroupRemoved" xml:space="preserve">
+    <value>그룹이 삭제됨</value>
+  </data>
+  <data name="FilterBuilder_Cleared" xml:space="preserve">
+    <value>모든 조건이 삭제됨</value>
+  </data>
 </root>

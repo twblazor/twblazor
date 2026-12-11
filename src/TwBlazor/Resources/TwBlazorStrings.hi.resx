@@ -1497,4 +1497,67 @@
   <data name="Spreadsheet_SearchValues" xml:space="preserve">
     <value>मान खोजें</value>
   </data>
+  <data name="Filter_Comparison" xml:space="preserve">
+    <value>तुलना</value>
+  </data>
+  <data name="Filter_Value" xml:space="preserve">
+    <value>मान</value>
+  </data>
+  <data name="Filter_ValuePlaceholder" xml:space="preserve">
+    <value>मान दर्ज करें</value>
+  </data>
+  <data name="FilterBuilder_Label" xml:space="preserve">
+    <value>फ़िल्टर</value>
+  </data>
+  <data name="FilterBuilder_Field" xml:space="preserve">
+    <value>फ़ील्ड</value>
+  </data>
+  <data name="FilterBuilder_ChooseField" xml:space="preserve">
+    <value>फ़ील्ड चुनें</value>
+  </data>
+  <data name="FilterBuilder_Condition" xml:space="preserve">
+    <value>शर्त {0}</value>
+  </data>
+  <data name="FilterBuilder_Group" xml:space="preserve">
+    <value>समूह {0}</value>
+  </data>
+  <data name="FilterBuilder_AddCondition" xml:space="preserve">
+    <value>शर्त जोड़ें</value>
+  </data>
+  <data name="FilterBuilder_AddGroup" xml:space="preserve">
+    <value>समूह जोड़ें</value>
+  </data>
+  <data name="FilterBuilder_AddConditionTo" xml:space="preserve">
+    <value>समूह {0} में शर्त जोड़ें</value>
+  </data>
+  <data name="FilterBuilder_AddGroupTo" xml:space="preserve">
+    <value>समूह {0} में समूह जोड़ें</value>
+  </data>
+  <data name="FilterBuilder_RemoveCondition" xml:space="preserve">
+    <value>शर्त {0} हटाएँ</value>
+  </data>
+  <data name="FilterBuilder_RemoveGroup" xml:space="preserve">
+    <value>समूह {0} हटाएँ</value>
+  </data>
+  <data name="FilterBuilder_Empty" xml:space="preserve">
+    <value>अभी कोई शर्त नहीं है। फ़िल्टर करना शुरू करने के लिए एक शर्त जोड़ें।</value>
+  </data>
+  <data name="FilterBuilder_ClearAll" xml:space="preserve">
+    <value>सब साफ़ करें</value>
+  </data>
+  <data name="FilterBuilder_ConditionAdded" xml:space="preserve">
+    <value>शर्त जोड़ी गई</value>
+  </data>
+  <data name="FilterBuilder_ConditionRemoved" xml:space="preserve">
+    <value>शर्त हटाई गई</value>
+  </data>
+  <data name="FilterBuilder_GroupAdded" xml:space="preserve">
+    <value>समूह जोड़ा गया</value>
+  </data>
+  <data name="FilterBuilder_GroupRemoved" xml:space="preserve">
+    <value>समूह हटाया गया</value>
+  </data>
+  <data name="FilterBuilder_Cleared" xml:space="preserve">
+    <value>सभी शर्तें हटाई गईं</value>
+  </data>
 </root>

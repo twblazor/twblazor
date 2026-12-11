@@ -1503,4 +1503,67 @@
   <data name="Spreadsheet_SearchValues" xml:space="preserve">
     <value>البحث في القيم</value>
   </data>
+  <data name="Filter_Comparison" xml:space="preserve">
+    <value>المقارنة</value>
+  </data>
+  <data name="Filter_Value" xml:space="preserve">
+    <value>القيمة</value>
+  </data>
+  <data name="Filter_ValuePlaceholder" xml:space="preserve">
+    <value>أدخل قيمة</value>
+  </data>
+  <data name="FilterBuilder_Label" xml:space="preserve">
+    <value>عامل التصفية</value>
+  </data>
+  <data name="FilterBuilder_Field" xml:space="preserve">
+    <value>الحقل</value>
+  </data>
+  <data name="FilterBuilder_ChooseField" xml:space="preserve">
+    <value>اختر حقلاً</value>
+  </data>
+  <data name="FilterBuilder_Condition" xml:space="preserve">
+    <value>الشرط {0}</value>
+  </data>
+  <data name="FilterBuilder_Group" xml:space="preserve">
+    <value>المجموعة {0}</value>
+  </data>
+  <data name="FilterBuilder_AddCondition" xml:space="preserve">
+    <value>إضافة شرط</value>
+  </data>
+  <data name="FilterBuilder_AddGroup" xml:space="preserve">
+    <value>إضافة مجموعة</value>
+  </data>
+  <data name="FilterBuilder_AddConditionTo" xml:space="preserve">
+    <value>إضافة شرط إلى المجموعة {0}</value>
+  </data>
+  <data name="FilterBuilder_AddGroupTo" xml:space="preserve">
+    <value>إضافة مجموعة إلى المجموعة {0}</value>
+  </data>
+  <data name="FilterBuilder_RemoveCondition" xml:space="preserve">
+    <value>إزالة الشرط {0}</value>
+  </data>
+  <data name="FilterBuilder_RemoveGroup" xml:space="preserve">
+    <value>إزالة المجموعة {0}</value>
+  </data>
+  <data name="FilterBuilder_Empty" xml:space="preserve">
+    <value>لا توجد شروط بعد. أضف شرطًا لبدء التصفية.</value>
+  </data>
+  <data name="FilterBuilder_ClearAll" xml:space="preserve">
+    <value>مسح الكل</value>
+  </data>
+  <data name="FilterBuilder_ConditionAdded" xml:space="preserve">
+    <value>تمت إضافة الشرط</value>
+  </data>
+  <data name="FilterBuilder_ConditionRemoved" xml:space="preserve">
+    <value>تمت إزالة الشرط</value>
+  </data>
+  <data name="FilterBuilder_GroupAdded" xml:space="preserve">
+    <value>تمت إضافة المجموعة</value>
+  </data>
+  <data name="FilterBuilder_GroupRemoved" xml:space="preserve">
+    <value>تمت إزالة المجموعة</value>
+  </data>
+  <data name="FilterBuilder_Cleared" xml:space="preserve">
+    <value>تمت إزالة كل الشروط</value>
+  </data>
 </root>

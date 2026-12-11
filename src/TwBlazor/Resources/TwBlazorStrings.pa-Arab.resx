@@ -1500,4 +1500,67 @@
   <data name="Spreadsheet_SearchValues" xml:space="preserve">
     <value>قدراں لبھو</value>
   </data>
+  <data name="Filter_Comparison" xml:space="preserve">
+    <value>موازنہ</value>
+  </data>
+  <data name="Filter_Value" xml:space="preserve">
+    <value>قدر</value>
+  </data>
+  <data name="Filter_ValuePlaceholder" xml:space="preserve">
+    <value>قدر لکھو</value>
+  </data>
+  <data name="FilterBuilder_Label" xml:space="preserve">
+    <value>فلٹر</value>
+  </data>
+  <data name="FilterBuilder_Field" xml:space="preserve">
+    <value>خانہ</value>
+  </data>
+  <data name="FilterBuilder_ChooseField" xml:space="preserve">
+    <value>خانہ چنو</value>
+  </data>
+  <data name="FilterBuilder_Condition" xml:space="preserve">
+    <value>شرط {0}</value>
+  </data>
+  <data name="FilterBuilder_Group" xml:space="preserve">
+    <value>گروپ {0}</value>
+  </data>
+  <data name="FilterBuilder_AddCondition" xml:space="preserve">
+    <value>شرط جوڑو</value>
+  </data>
+  <data name="FilterBuilder_AddGroup" xml:space="preserve">
+    <value>گروپ جوڑو</value>
+  </data>
+  <data name="FilterBuilder_AddConditionTo" xml:space="preserve">
+    <value>گروپ {0} وچ شرط جوڑو</value>
+  </data>
+  <data name="FilterBuilder_AddGroupTo" xml:space="preserve">
+    <value>گروپ {0} وچ گروپ جوڑو</value>
+  </data>
+  <data name="FilterBuilder_RemoveCondition" xml:space="preserve">
+    <value>شرط {0} ہٹاؤ</value>
+  </data>
+  <data name="FilterBuilder_RemoveGroup" xml:space="preserve">
+    <value>گروپ {0} ہٹاؤ</value>
+  </data>
+  <data name="FilterBuilder_Empty" xml:space="preserve">
+    <value>حالے کوئی شرط نہیں۔ فلٹر شروع کرن لئی شرط جوڑو۔</value>
+  </data>
+  <data name="FilterBuilder_ClearAll" xml:space="preserve">
+    <value>سب صاف کرو</value>
+  </data>
+  <data name="FilterBuilder_ConditionAdded" xml:space="preserve">
+    <value>شرط جوڑ دتی گئی</value>
+  </data>
+  <data name="FilterBuilder_ConditionRemoved" xml:space="preserve">
+    <value>شرط ہٹا دتی گئی</value>
+  </data>
+  <data name="FilterBuilder_GroupAdded" xml:space="preserve">
+    <value>گروپ جوڑ دتا گیا</value>
+  </data>
+  <data name="FilterBuilder_GroupRemoved" xml:space="preserve">
+    <value>گروپ ہٹا دتا گیا</value>
+  </data>
+  <data name="FilterBuilder_Cleared" xml:space="preserve">
+    <value>ساریاں شرطاں ہٹا دتیاں گئیاں</value>
+  </data>
 </root>

@@ -21,6 +21,7 @@ public class ModelsTests
         TwBlazorArchitecture.TypeName(typeof(TwBlazor.Models.PopoverTriggerContext)),
         TwBlazorArchitecture.TypeName(typeof(TwBlazor.Models.TwDialogResult)),
         // Positional records.
+        TwBlazorArchitecture.TypeName(typeof(TwBlazor.Models.FilterValueContext)),
         TwBlazorArchitecture.TypeName(typeof(TwBlazor.Models.FooterLink)),
         TwBlazorArchitecture.TypeName(typeof(TwBlazor.Models.FooterSection)),
         TwBlazorArchitecture.TypeName(typeof(TwBlazor.Models.OnThisPageItem)),

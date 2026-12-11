@@ -442,10 +442,19 @@
         "theme": "TwSpreadsheetTheme"
       },
       {
-        "id": "column-filter-editor-navitem",
-        "display": "Column Filter Editor",
-        "name": "TwColumnFilterEditor",
-        "url": "/column-filter-editor"
+        "id": "filter-editor-navitem",
+        "display": "Filter Editor",
+        "name": "TwFilterEditor",
+        "url": "/filter-editor",
+        "theme": "TwFilterEditorTheme"
+      },
+      {
+        "id": "filter-builder-navitem",
+        "display": "Filter Builder",
+        "name": "TwFilterBuilder",
+        "url": "/filter-builder",
+        "isNew": true,
+        "theme": "TwFilterBuilderTheme"
       },
       {
         "id": "pagination-navitem",

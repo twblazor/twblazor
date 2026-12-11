@@ -1,0 +1,55 @@
+@namespace TwBlazor.Components
+@inherits TwFilterComponentBase
+@using TwBlazor.Enums
+@using TwBlazor.Localization
+@using TwBlazor.Models
+
+<div id="@Id"
+     class="@rootClasses"
+     style="@Style"
+     role="@(hasAccessibleName ? "group" : null)"
+     aria-label="@AriaLabel"
+     aria-labelledby="@AriaLabelledBy"
+     @attributes="@Attributes">
+    @condition((Filter.First, "first", firstLabel))
+    @if (showSecond)
+    {
+        <div class="@theme.Logic">
+            <TwToggleGroup T="FilterLogic?"
+                           Id="@($"{fieldPrefix}-logic")"
+                           Class="@theme.LogicGroup"
+                           AriaLabel="@logicLabel"
+                           Variant="ToggleVariant.Text"
+                           Color="Color.Primary"
+                           Size="Size.Sm"
+                           Rounded="@Rounded"
+                           Disabled="@Disabled"
+                           Value="@((FilterLogic?)Filter.Logic)"
+                           ValueChanged="@(logic => SetLogicAsync(logic ?? FilterLogic.And))">
+                <TwToggleGroupItem T="FilterLogic?" Id="@($"{fieldPrefix}-and")" Value="@((FilterLogic?)FilterLogic.And)" Label="@localizer[TwStrings.DataTable_FilterAnd]" />
+                <TwToggleGroupItem T="FilterLogic?" Id="@($"{fieldPrefix}-or")" Value="@((FilterLogic?)FilterLogic.Or)" Label="@localizer[TwStrings.DataTable_FilterOr]" />
+            </TwToggleGroup>
+        </div>
+        @condition((Filter.Second!, "second", secondLabel))
+    }
+</div>
+
+@code {
+    private RenderFragment<(FilterCondition Condition, string Part, string Label)> condition => context =>
+        @<div class="@theme.Condition" role="group" aria-labelledby="@($"{fieldPrefix}-{context.Part}-label")">
+            <div id="@($"{fieldPrefix}-{context.Part}-label")" class="@conditionLabelClasses">@context.Label</div>
+            <div class="@theme.Fields">
+                @conditionFields(new ConditionFields(
+                    $"{fieldPrefix}-{context.Part}",
+                    Type,
+                    operatorOptions,
+                    choiceOptions,
+                    context.Condition.Operator,
+                    context.Condition.Value,
+                    op => SetOperatorAsync(context.Condition, op),
+                    value => SetValueAsync(context.Condition, value),
+                    OperatorClass: theme.OperatorField,
+                    ValueClass: theme.ValueField))
+            </div>
+        </div>;
+}

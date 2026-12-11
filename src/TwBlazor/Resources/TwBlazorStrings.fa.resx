@@ -1503,4 +1503,67 @@
   <data name="Spreadsheet_SearchValues" xml:space="preserve">
     <value>جستجوی مقدارها</value>
   </data>
+  <data name="Filter_Comparison" xml:space="preserve">
+    <value>مقایسه</value>
+  </data>
+  <data name="Filter_Value" xml:space="preserve">
+    <value>مقدار</value>
+  </data>
+  <data name="Filter_ValuePlaceholder" xml:space="preserve">
+    <value>یک مقدار وارد کنید</value>
+  </data>
+  <data name="FilterBuilder_Label" xml:space="preserve">
+    <value>فیلتر</value>
+  </data>
+  <data name="FilterBuilder_Field" xml:space="preserve">
+    <value>فیلد</value>
+  </data>
+  <data name="FilterBuilder_ChooseField" xml:space="preserve">
+    <value>یک فیلد انتخاب کنید</value>
+  </data>
+  <data name="FilterBuilder_Condition" xml:space="preserve">
+    <value>شرط {0}</value>
+  </data>
+  <data name="FilterBuilder_Group" xml:space="preserve">
+    <value>گروه {0}</value>
+  </data>
+  <data name="FilterBuilder_AddCondition" xml:space="preserve">
+    <value>افزودن شرط</value>
+  </data>
+  <data name="FilterBuilder_AddGroup" xml:space="preserve">
+    <value>افزودن گروه</value>
+  </data>
+  <data name="FilterBuilder_AddConditionTo" xml:space="preserve">
+    <value>افزودن شرط به گروه {0}</value>
+  </data>
+  <data name="FilterBuilder_AddGroupTo" xml:space="preserve">
+    <value>افزودن گروه به گروه {0}</value>
+  </data>
+  <data name="FilterBuilder_RemoveCondition" xml:space="preserve">
+    <value>حذف شرط {0}</value>
+  </data>
+  <data name="FilterBuilder_RemoveGroup" xml:space="preserve">
+    <value>حذف گروه {0}</value>
+  </data>
+  <data name="FilterBuilder_Empty" xml:space="preserve">
+    <value>هنوز شرطی وجود ندارد. برای شروع فیلتر کردن یک شرط اضافه کنید.</value>
+  </data>
+  <data name="FilterBuilder_ClearAll" xml:space="preserve">
+    <value>پاک کردن همه</value>
+  </data>
+  <data name="FilterBuilder_ConditionAdded" xml:space="preserve">
+    <value>شرط اضافه شد</value>
+  </data>
+  <data name="FilterBuilder_ConditionRemoved" xml:space="preserve">
+    <value>شرط حذف شد</value>
+  </data>
+  <data name="FilterBuilder_GroupAdded" xml:space="preserve">
+    <value>گروه اضافه شد</value>
+  </data>
+  <data name="FilterBuilder_GroupRemoved" xml:space="preserve">
+    <value>گروه حذف شد</value>
+  </data>
+  <data name="FilterBuilder_Cleared" xml:space="preserve">
+    <value>همه شرط‌ها حذف شدند</value>
+  </data>
 </root>

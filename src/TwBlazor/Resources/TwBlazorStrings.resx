@@ -1899,4 +1899,88 @@
     <value>Search values</value>
     <comment>Label of the field that narrows the list of values in a table column filter.</comment>
   </data>
+  <data name="Filter_Comparison" xml:space="preserve">
+    <value>Comparison</value>
+    <comment>Label of the list that picks how a filter condition compares, such as "contains".</comment>
+  </data>
+  <data name="Filter_Value" xml:space="preserve">
+    <value>Value</value>
+    <comment>Label of the field holding the value a filter condition compares with.</comment>
+  </data>
+  <data name="Filter_ValuePlaceholder" xml:space="preserve">
+    <value>Enter a value</value>
+    <comment>Placeholder of the value field of a filter condition.</comment>
+  </data>
+  <data name="FilterBuilder_Label" xml:space="preserve">
+    <value>Filter</value>
+    <comment>Name screen readers give a filter builder.</comment>
+  </data>
+  <data name="FilterBuilder_Field" xml:space="preserve">
+    <value>Field</value>
+    <comment>Label of the list that picks the field a filter builder condition tests.</comment>
+  </data>
+  <data name="FilterBuilder_ChooseField" xml:space="preserve">
+    <value>Choose a field</value>
+    <comment>Placeholder of the field list of a filter builder condition.</comment>
+  </data>
+  <data name="FilterBuilder_Condition" xml:space="preserve">
+    <value>Condition {0}</value>
+    <comment>Name of one condition in a filter builder, where {0} is its number in its group.</comment>
+  </data>
+  <data name="FilterBuilder_Group" xml:space="preserve">
+    <value>Group {0}</value>
+    <comment>Title of a nested group of conditions in a filter builder, where {0} is its number.</comment>
+  </data>
+  <data name="FilterBuilder_AddCondition" xml:space="preserve">
+    <value>Add condition</value>
+    <comment>Button that adds a condition to a filter builder group.</comment>
+  </data>
+  <data name="FilterBuilder_AddGroup" xml:space="preserve">
+    <value>Add group</value>
+    <comment>Button that adds a nested group of conditions to a filter builder.</comment>
+  </data>
+  <data name="FilterBuilder_AddConditionTo" xml:space="preserve">
+    <value>Add condition to group {0}</value>
+    <comment>Screen reader name of the button that adds a condition to nested group number {0}.</comment>
+  </data>
+  <data name="FilterBuilder_AddGroupTo" xml:space="preserve">
+    <value>Add group to group {0}</value>
+    <comment>Screen reader name of the button that adds a group inside nested group number {0}.</comment>
+  </data>
+  <data name="FilterBuilder_RemoveCondition" xml:space="preserve">
+    <value>Remove condition {0}</value>
+    <comment>Button that removes condition number {0} from a filter builder group.</comment>
+  </data>
+  <data name="FilterBuilder_RemoveGroup" xml:space="preserve">
+    <value>Remove group {0}</value>
+    <comment>Button that removes nested group number {0} from a filter builder.</comment>
+  </data>
+  <data name="FilterBuilder_Empty" xml:space="preserve">
+    <value>No conditions yet. Add a condition to start filtering.</value>
+    <comment>Shown in a filter builder group with no conditions.</comment>
+  </data>
+  <data name="FilterBuilder_ClearAll" xml:space="preserve">
+    <value>Clear all</value>
+    <comment>Button that removes every condition from a filter builder.</comment>
+  </data>
+  <data name="FilterBuilder_ConditionAdded" xml:space="preserve">
+    <value>Condition added</value>
+    <comment>Announced after a condition is added to a filter builder.</comment>
+  </data>
+  <data name="FilterBuilder_ConditionRemoved" xml:space="preserve">
+    <value>Condition removed</value>
+    <comment>Announced after a condition is removed from a filter builder.</comment>
+  </data>
+  <data name="FilterBuilder_GroupAdded" xml:space="preserve">
+    <value>Group added</value>
+    <comment>Announced after a group is added to a filter builder.</comment>
+  </data>
+  <data name="FilterBuilder_GroupRemoved" xml:space="preserve">
+    <value>Group removed</value>
+    <comment>Announced after a group is removed from a filter builder.</comment>
+  </data>
+  <data name="FilterBuilder_Cleared" xml:space="preserve">
+    <value>All conditions removed</value>
+    <comment>Announced after every condition is removed from a filter builder.</comment>
+  </data>
 </root>

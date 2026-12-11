@@ -198,24 +198,28 @@
                 <span>@localizer[TwStrings.DataTable_FilterColumn, filterColumnDefinition.Title]</span>
             </div>
             <form class="@filterFormClasses" @onsubmit="@ApplyFilterAsync">
-                <TwColumnFilterEditor Id="@($"{filterPanelId}-conditions")"
+                <TwFilterEditor Id="@($"{filterPanelId}-conditions")"
                                       FieldIdPrefix="@filterPanelId"
                                       Rounded="@Rounded"
+                                      Dense
                                       Filter="@filterDraft"
                                       Type="@ResolveFilterType(filterColumnDefinition)"
                                       Operators="@OperatorsFor(filterColumnDefinition)"
                                       Choices="@ValueChoices(filterColumnDefinition)" />
-                <div class="@filterButtonsClasses">
+                <div class="@theme.FilterActions">
+                    <TwButton Rounded="@Rounded" Id="@($"{filterPanelId}-clear")"
+                              Label="@localizer[TwStrings.DataTable_ClearFilter]"
+                              Variant="ButtonVariant.Outlined"
+                              Color="Color.Primary"
+                              Dense
+                              OnClick="@ClearFilterAsync" />
                     <TwButton Rounded="@Rounded" Id="@($"{filterPanelId}-apply")"
                               Type="submit"
                               Label="@localizer[TwStrings.DataTable_ApplyFilter]"
                               StartIcon="Icon.Funnel"
-                              Variant="ButtonVariant.Filled" />
-                    <TwButton Rounded="@Rounded" Id="@($"{filterPanelId}-clear")"
-                              Label="@localizer[TwStrings.DataTable_ClearFilter]"
-                              StartIcon="Icon.X_Circle"
-                              Variant="ButtonVariant.Outlined"
-                              OnClick="@ClearFilterAsync" />
+                              Variant="ButtonVariant.Filled"
+                              Color="Color.Primary"
+                              Dense />
                 </div>
             </form>
         </div>

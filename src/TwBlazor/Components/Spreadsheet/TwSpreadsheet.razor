@@ -479,9 +479,9 @@
                             {
                                 <section class="@theme.FilterSection" aria-labelledby="@($"{dialogId}-conditions-title")">
                                     <h3 id="@($"{dialogId}-conditions-title")" class="@theme.FilterSectionTitle">@localizer[TwStrings.Spreadsheet_FilterConditionHeading]</h3>
-                                    <TwColumnFilterEditor Id="@($"{dialogId}-conditions")"
-                                                          Class="@theme.FilterConditions"
+                                    <TwFilterEditor Id="@($"{dialogId}-conditions")"
                                                           Rounded="@Rounded"
+                                                          Dense
                                                           Filter="@filterConditionDraft"
                                                           Type="@filterType"
                                                           Operators="@FilterOperators" />

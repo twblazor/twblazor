@@ -106,6 +106,21 @@ public partial class TwDatePicker : TwPopoverPickerComponentBase
     [Parameter] public Expression<Func<string?>>? ValueExpression { get; set; }
 
     /// <summary>
+    /// Gets or sets whether the field can be left empty. Defaults to <see langword="false"/>.
+    /// </summary>
+    /// <remarks>
+    /// When set, an empty <see cref="Value"/> shows an empty field instead of <see cref="SelectedDate"/>, and
+    /// clearing the field raises <see cref="ValueChanged"/> with an empty string while <see cref="SelectedDate"/>
+    /// keeps its last date. A <see langword="null"/> <see cref="Value"/> always shows <see cref="SelectedDate"/>.
+    /// </remarks>
+    [Parameter] public bool Clearable { get; set; }
+
+    /// <summary>
+    /// Gets whether the field is shown empty: <see cref="Clearable"/> is set and <see cref="Value"/> is empty.
+    /// </summary>
+    private bool isEmpty => Clearable && Value is { Length: 0 };
+
+    /// <summary>
     /// The string format used to display the <see cref="SelectedDate"/>. Leave unset to fall back to
     /// <see cref="TwDatePickerTheme.DefaultFormat"/> (default 'dd/MM/yyyy').
     /// </summary>
@@ -229,7 +244,20 @@ public partial class TwDatePicker : TwPopoverPickerComponentBase
         }
         base.OnInitialized();
         anchorDate = SelectedDate;
-        Value = SelectedDate.ToString(effectiveFormat, effectiveCulture);
+        if (!isEmpty)
+        {
+            Value = SelectedDate.ToString(effectiveFormat, effectiveCulture);
+        }
+    }
+
+    /// <summary>
+    /// Shows <see cref="SelectedDate"/> whenever the parent passes no <see cref="Value"/>, so a field bound only to
+    /// <see cref="SelectedDate"/> follows it.
+    /// </summary>
+    protected override void OnParametersSet()
+    {
+        base.OnParametersSet();
+        Value ??= SelectedDate.ToString(effectiveFormat, effectiveCulture);
     }
 
     /// <summary>
@@ -258,7 +286,11 @@ public partial class TwDatePicker : TwPopoverPickerComponentBase
             UseNativePicker = PreferNativePicker ?? await DeviceDetector.PrefersNativePickerAsync(JSRuntime);
             if (UseNativePicker)
             {
-                Value = SelectedDate.ToString(NativeFormat, effectiveCulture);
+                if (!isEmpty)
+                {
+                    Value = SelectedDate.ToString(NativeFormat, effectiveCulture);
+                }
+
                 StateHasChanged();
             }
         }
@@ -309,6 +341,14 @@ public partial class TwDatePicker : TwPopoverPickerComponentBase
 
         if (string.IsNullOrWhiteSpace(date))
         {
+            if (Clearable)
+            {
+                Invalid = false;
+                ErrorMessage = string.Empty;
+                Value = string.Empty;
+                await ValueChanged.InvokeAsync(string.Empty);
+            }
+
             return;
         }
 

@@ -105,9 +105,23 @@ internal static class ColumnFilterEvaluator
     /// Compares a value with one condition. A condition whose value cannot be read for the column's type matches
     /// everything, so a half typed value never hides every row.
     /// </summary>
-    private static bool Evaluate(object? value, FilterCondition condition, FilterType type)
+    private static bool Evaluate(object? value, FilterCondition condition, FilterType type) =>
+        Evaluate(value, condition.Operator, condition.Value, type);
+
+    /// <summary>
+    /// Compares a value with a comparison and the value it compares with. The comparison must be active: it needs no
+    /// value, or <paramref name="target"/> is not empty. A target that cannot be read for <paramref name="type"/>
+    /// matches everything, so a half typed value never hides every row.
+    /// </summary>
+    /// <param name="value">The value being tested.</param>
+    /// <param name="op">The comparison.</param>
+    /// <param name="target">The value compared with, in the culture invariant format of
+    /// <see cref="FilterCondition.Value"/>.</param>
+    /// <param name="type">The kind of values being compared.</param>
+    /// <returns><see langword="true"/> when the value passes.</returns>
+    public static bool Evaluate(object? value, FilterOperator op, string? target, FilterType type)
     {
-        switch (condition.Operator)
+        switch (op)
         {
             case FilterOperator.IsEmpty:
                 return IsEmptyValue(value);
@@ -115,13 +129,13 @@ internal static class ColumnFilterEvaluator
                 return !IsEmptyValue(value);
         }
 
-        var target = condition.Value!.Trim();
-        return type switch
+        var trimmed = target!.Trim();
+        return (type == FilterType.Auto ? FilterType.Text : type) switch
         {
-            FilterType.Number => CompareNumber(value, target, condition.Operator),
-            FilterType.Date => CompareDate(value, target, condition.Operator),
-            FilterType.Boolean or FilterType.Enum => CompareChoice(value, target, condition.Operator),
-            _ => CompareText(value, target, condition.Operator),
+            FilterType.Number => CompareNumber(value, trimmed, op),
+            FilterType.Date => CompareDate(value, trimmed, op),
+            FilterType.Boolean or FilterType.Enum => CompareChoice(value, trimmed, op),
+            _ => CompareText(value, trimmed, op),
         };
     }
 

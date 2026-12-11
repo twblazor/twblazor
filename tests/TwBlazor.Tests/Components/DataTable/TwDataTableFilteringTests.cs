@@ -1,5 +1,6 @@
 using Bunit;
 using TwBlazor.Components;
+using TwBlazor.Configuration.Components;
 using TwBlazor.Enums;
 using TwBlazor.Models;
 
@@ -90,6 +91,25 @@ public class TwDataTableFilteringTests : TwBlazorTestBase
     }
 
     [Fact]
+    public void FilterButtons_ShowFilterAsTheFilledPrimaryAction_AfterClear()
+    {
+        // Arrange
+        var cut = Render();
+        var filled = Theme.Colors.SurfaceColors.Filled.Primary.Split(' ')[0];
+
+        // Act
+        OpenFilter(cut, "name");
+
+        // Assert
+        var buttons = cut.FindAll("#products-filter form button[id^='products-filter-']").Where(b => b.Id!.EndsWith("-apply") || b.Id!.EndsWith("-clear")).ToList();
+        Assert.Equal(["products-filter-clear", "products-filter-apply"], buttons.Select(b => b.Id));
+        Assert.Contains(filled, buttons[1].ClassList);
+        Assert.DoesNotContain(filled, buttons[0].ClassList);
+        Assert.Empty(buttons[0].QuerySelectorAll("i"));
+        Assert.Equal(Theme.Components.Require<TwTableTheme>().FilterActions, buttons[1].ParentElement!.ClassName);
+    }
+
+    [Fact]
     public void FilterButton_OpensANamedDialog_OutsideTheTable()
     {
         // Arrange
@@ -170,8 +190,8 @@ public class TwDataTableFilteringTests : TwBlazorTestBase
         // Act - switch to Or: over 40, or under 200, is every row.
         OpenFilter(cut, "price");
         cut.Find("#products-filter-or").Click();
-        Assert.Equal("true", cut.Find("#products-filter-or").GetAttribute("aria-pressed"));
-        Assert.Equal("false", cut.Find("#products-filter-and").GetAttribute("aria-pressed"));
+        Assert.Equal("true", cut.Find("#products-filter-or").GetAttribute("aria-checked"));
+        Assert.Equal("false", cut.Find("#products-filter-and").GetAttribute("aria-checked"));
         Apply(cut);
 
         // Assert
@@ -186,7 +206,7 @@ public class TwDataTableFilteringTests : TwBlazorTestBase
         OpenFilter(cut, "added");
 
         // Act
-        cut.Find("#products-filter-first-value").Input("2026-03-05");
+        cut.Find("#products-filter-first-value").Change("2026-03-05");
         Apply(cut);
 
         // Assert - the desk was added at 14:30 on the same day.

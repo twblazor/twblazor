@@ -174,4 +174,9 @@ public class TwTableTheme
     /// Gets or sets the classes for the heading at the top of a column filter.
     /// </summary>
     public string FilterHeading { get; set; } = string.Empty;
+
+    /// <summary>
+    /// Gets or sets the classes for the row holding a column filter's Filter and Clear buttons.
+    /// </summary>
+    public string FilterActions { get; set; } = string.Empty;
 }

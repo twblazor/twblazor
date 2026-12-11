@@ -1500,4 +1500,67 @@
   <data name="Spreadsheet_SearchValues" xml:space="preserve">
     <value>Buscar valores</value>
   </data>
+  <data name="Filter_Comparison" xml:space="preserve">
+    <value>Comparación</value>
+  </data>
+  <data name="Filter_Value" xml:space="preserve">
+    <value>Valor</value>
+  </data>
+  <data name="Filter_ValuePlaceholder" xml:space="preserve">
+    <value>Introduce un valor</value>
+  </data>
+  <data name="FilterBuilder_Label" xml:space="preserve">
+    <value>Filtro</value>
+  </data>
+  <data name="FilterBuilder_Field" xml:space="preserve">
+    <value>Campo</value>
+  </data>
+  <data name="FilterBuilder_ChooseField" xml:space="preserve">
+    <value>Elige un campo</value>
+  </data>
+  <data name="FilterBuilder_Condition" xml:space="preserve">
+    <value>Condición {0}</value>
+  </data>
+  <data name="FilterBuilder_Group" xml:space="preserve">
+    <value>Grupo {0}</value>
+  </data>
+  <data name="FilterBuilder_AddCondition" xml:space="preserve">
+    <value>Añadir condición</value>
+  </data>
+  <data name="FilterBuilder_AddGroup" xml:space="preserve">
+    <value>Añadir grupo</value>
+  </data>
+  <data name="FilterBuilder_AddConditionTo" xml:space="preserve">
+    <value>Añadir condición al grupo {0}</value>
+  </data>
+  <data name="FilterBuilder_AddGroupTo" xml:space="preserve">
+    <value>Añadir grupo al grupo {0}</value>
+  </data>
+  <data name="FilterBuilder_RemoveCondition" xml:space="preserve">
+    <value>Quitar condición {0}</value>
+  </data>
+  <data name="FilterBuilder_RemoveGroup" xml:space="preserve">
+    <value>Quitar grupo {0}</value>
+  </data>
+  <data name="FilterBuilder_Empty" xml:space="preserve">
+    <value>Aún no hay condiciones. Añade una condición para empezar a filtrar.</value>
+  </data>
+  <data name="FilterBuilder_ClearAll" xml:space="preserve">
+    <value>Borrar todo</value>
+  </data>
+  <data name="FilterBuilder_ConditionAdded" xml:space="preserve">
+    <value>Condición añadida</value>
+  </data>
+  <data name="FilterBuilder_ConditionRemoved" xml:space="preserve">
+    <value>Condición quitada</value>
+  </data>
+  <data name="FilterBuilder_GroupAdded" xml:space="preserve">
+    <value>Grupo añadido</value>
+  </data>
+  <data name="FilterBuilder_GroupRemoved" xml:space="preserve">
+    <value>Grupo quitado</value>
+  </data>
+  <data name="FilterBuilder_Cleared" xml:space="preserve">
+    <value>Se quitaron todas las condiciones</value>
+  </data>
 </root>

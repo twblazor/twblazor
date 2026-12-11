@@ -1,0 +1,180 @@
+@page "/filter-builder"
+@using System.Text.Json
+@using TwBlazor.Models
+
+<PageContainer Title="TwFilterBuilder" Path="/filter-builder" Beta Description="TwFilterBuilder is a Blazor query builder: filter on several fields with conditions such as is greater than 100, grouped and nested with And or Or." ThemeType="typeof(TwFilterBuilderTheme)">
+    <PageCard Title="Basic usage">
+        <Description>Pass the <code>Fields</code> a person can filter on, each a <code>FilterField</code> with a name, a title and a <code>FilterType</code>, and bind <code>Value</code>, a <code>FilterGroup</code>. Each condition picks a field, a comparison that suits it and a value. Once a group has two items, And or Or decides how they combine. <code>FilterGroup.Matches</code> tests an item with the same comparisons as a <code>TwDataTable</code> column filter; conditions with no value yet are ignored. The builder lays each condition out in a row once it is wide enough itself, and stacks the fields when it is narrow.</Description>
+
+        <CodeExample Name="FilterBuilderBasic" CSharpName="FilterBuilderBasicCode">
+            <div class="flex flex-col gap-6">
+                <TwFilterBuilder Fields="@productFields" @bind-Value="productFilter" />
+                <div>
+                    <p class="mb-2 text-sm font-medium text-gray-900 dark:text-white">@MatchingProducts(productFilter).Count() of @products.Length products</p>
+                    <ul class="flex flex-col gap-1 text-sm text-gray-700 dark:text-gray-300">
+                        @foreach (var product in MatchingProducts(productFilter))
+                        {
+                            <li>@product.Name, @product.Category, @product.Price.ToString("C", System.Globalization.CultureInfo.CurrentCulture)@(product.InStock ? string.Empty : ", out of stock")</li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </CodeExample>
+    </PageCard>
+
+    <PageCard Title="Nested groups">
+        <Description>Add group nests a group of conditions that counts as one condition of the group around it, such as "Category is Kitchen and (Price is less than 30 or Name contains kettle)". <code>MaxDepth</code> limits how many levels of groups there can be, counting the outermost one, and defaults to 3. Set it to 1 for a flat list of conditions.</Description>
+
+        <CodeExample Name="FilterBuilderNested" CSharpName="FilterBuilderNestedCode">
+            <div class="flex flex-col gap-6">
+                <TwFilterBuilder Fields="@productFields" @bind-Value="nestedFilter" MaxDepth="2" />
+                <p class="text-sm text-gray-700 dark:text-gray-300">Matches: <strong>@string.Join(", ", MatchingProducts(nestedFilter).Select(p => p.Name))</strong></p>
+            </div>
+        </CodeExample>
+    </PageCard>
+
+    <PageCard Title="Saving a filter">
+        <Description>A <code>FilterGroup</code> holds only plain values: each <code>FilterRule</code> names its field, its comparison and its value, written the same way in every culture. Save it as JSON, send it to a server to build a query, or load it back to show the builder as it was. <code>FilterGroup.Clone</code> makes a copy to edit, so changes can be cancelled.</Description>
+
+        <CodeExample Name="FilterBuilderSaving" CSharpName="FilterBuilderSavingCode">
+            <div class="grid gap-6 lg:grid-cols-2">
+                <TwFilterBuilder Fields="@productFields" @bind-Value="savedFilter" MaxDepth="2" />
+                <pre class="overflow-auto rounded-lg bg-gray-100 p-3 text-xs text-gray-800 dark:bg-gray-800 dark:text-gray-200"><code>@JsonSerializer.Serialize(savedFilter, _jsonOptions)</code></pre>
+            </div>
+        </CodeExample>
+    </PageCard>
+
+    <PageCard Title="Applying a filter">
+        <Description><code>ActionsContent</code> adds buttons of your own beside Clear all, such as one that applies the filter. Edit a copy and keep it only when it is applied, so the results do not change while a condition is half written. <code>Clearable</code> turns off the Clear all button.</Description>
+
+        <CodeExample Name="FilterBuilderApply" CSharpName="FilterBuilderApplyCode">
+            <div class="flex flex-col gap-6">
+                <TwFilterBuilder Fields="@productFields" @bind-Value="draftFilter">
+                    <ActionsContent>
+                        <TwButton Label="Apply filter" StartIcon="Icon.Funnel" Variant="ButtonVariant.Filled" Color="Color.Primary" Dense OnClick="@ApplyDraft" />
+                    </ActionsContent>
+                </TwFilterBuilder>
+                <p class="text-sm text-gray-700 dark:text-gray-300">Applied: <strong>@MatchingProducts(appliedFilter).Count() products</strong></p>
+            </div>
+        </CodeExample>
+    </PageCard>
+
+    <PageCard Title="Text, connectors and field style">
+        <Description><code>AddConditionText</code>, <code>AddGroupText</code>, <code>ClearText</code> and <code>EmptyText</code> change the builder's text, and <code>OperatorText</code> renames comparisons. <code>ShowConnectors</code> turns off the "and" or "or" shown between items. <code>Dense</code>, <code>Variant</code> and <code>ShowFieldLabels</code> style the fields as in <code>TwFilterEditor</code>, and <code>ValueTemplate</code> renders a value field of your own.</Description>
+
+        <CodeExample Name="FilterBuilderCustom" CSharpName="FilterBuilderCustomCode">
+            <TwFilterBuilder Fields="@productFields"
+                             @bind-Value="customFilter"
+                             MaxDepth="1"
+                             Dense
+                             ShowFieldLabels
+                             ShowConnectors="false"
+                             AddConditionText="Add rule"
+                             EmptyText="No rules yet: every product is shown."
+                             OperatorText="@(op => op == FilterOperator.IsEqualTo ? "is" : null)" />
+        </CodeExample>
+    </PageCard>
+
+    <PageCard Title="Accessibility">
+        <Description>
+            <ul class="list-disc ps-5 space-y-1">
+                <li>The builder is a group named "Filter", or by <code>AriaLabel</code> or <code>AriaLabelledBy</code>. Each nested group is a group named by its visible title, such as "Group 1", and each condition is a group named "Condition 1", "Condition 2" and so on.</li>
+                <li>A group's conditions are a list, so screen readers say how many there are. The "and" or "or" between them is hidden from screen readers, which hear the group's And or Or choice instead.</li>
+                <li>And and Or are a radio group: Tab reaches the chosen one and the arrow keys move between them.</li>
+                <li>Every field has a label, "Field", "Comparison" or "Value", read by screen readers even when hidden from view. The remove buttons name what they remove, such as "Remove condition 2", and the add buttons in a nested group say which group they add to.</li>
+                <li>Adding a condition or a group moves focus to its first field. Removing one moves focus to the next condition, or back to the group's add button, so focus is never lost. Each change is announced.</li>
+                <li>The layout follows right to left languages, and all of the builder's text is translated into the app's language.</li>
+            </ul>
+        </Description>
+    </PageCard>
+</PageContainer>
+
+@code {
+    #region CodeExample FilterBuilderBasicCode
+    private sealed record Product(string Name, string Category, decimal Price, bool InStock, DateOnly Added);
+
+    private readonly Product[] products =
+    [
+        new("Electric kettle", "Kitchen", 29.99m, true, new DateOnly(2026, 2, 3)),
+        new("Espresso machine", "Kitchen", 249m, true, new DateOnly(2026, 5, 18)),
+        new("Desk lamp", "Office", 24.5m, false, new DateOnly(2025, 11, 9)),
+        new("Standing desk", "Office", 399m, true, new DateOnly(2026, 8, 1)),
+        new("Toaster", "Kitchen", 34m, false, new DateOnly(2025, 12, 12)),
+        new("Office chair", "Office", 189m, true, new DateOnly(2026, 1, 20)),
+        new("Garden hose", "Garden", 19.99m, true, new DateOnly(2026, 4, 2)),
+    ];
+
+    private readonly FilterField[] productFields =
+    [
+        new() { Name = nameof(Product.Name) },
+        new() { Name = nameof(Product.Category), Type = FilterType.Enum, Choices = [new("Kitchen", "Kitchen"), new("Office", "Office"), new("Garden", "Garden")] },
+        new() { Name = nameof(Product.Price), Type = FilterType.Number },
+        new() { Name = nameof(Product.InStock), Title = "In stock", Type = FilterType.Boolean },
+        new() { Name = nameof(Product.Added), Title = "Date added", Type = FilterType.Date },
+    ];
+
+    private FilterGroup productFilter = new()
+    {
+        Rules = [new() { Field = nameof(Product.Price), Operator = FilterOperator.IsLessThan, Value = "200" }],
+    };
+
+    private IEnumerable<Product> MatchingProducts(FilterGroup filter) =>
+        products.Where(product => filter.Matches(field => field switch
+        {
+            nameof(Product.Name) => product.Name,
+            nameof(Product.Category) => product.Category,
+            nameof(Product.Price) => product.Price,
+            nameof(Product.InStock) => product.InStock,
+            nameof(Product.Added) => product.Added,
+            _ => null,
+        }, productFields));
+    #endregion
+
+    #region CodeExample FilterBuilderNestedCode
+    private FilterGroup nestedFilter = new()
+    {
+        Rules = [new() { Field = "Category", Operator = FilterOperator.IsEqualTo, Value = "Kitchen" }],
+        Groups =
+        [
+            new()
+            {
+                Logic = FilterLogic.Or,
+                Rules =
+                [
+                    new() { Field = "Price", Operator = FilterOperator.IsLessThan, Value = "30" },
+                    new() { Field = "Name", Operator = FilterOperator.Contains, Value = "espresso" },
+                ],
+            },
+        ],
+    };
+    #endregion
+
+    #region CodeExample FilterBuilderSavingCode
+    private FilterGroup savedFilter = new()
+    {
+        Rules =
+        [
+            new() { Field = "InStock", Operator = FilterOperator.IsEqualTo, Value = "true" },
+            new() { Field = "Added", Operator = FilterOperator.IsGreaterThanOrEqualTo, Value = "2026-01-01" },
+        ],
+    };
+
+    private static readonly JsonSerializerOptions _jsonOptions = new()
+    {
+        WriteIndented = true,
+        Converters = { new System.Text.Json.Serialization.JsonStringEnumConverter() },
+    };
+    #endregion
+
+    #region CodeExample FilterBuilderApplyCode
+    private FilterGroup draftFilter = new();
+
+    private FilterGroup appliedFilter = new();
+
+    private void ApplyDraft() => appliedFilter = draftFilter.Clone();
+    #endregion
+
+    #region CodeExample FilterBuilderCustomCode
+    private FilterGroup customFilter = new();
+    #endregion
+}

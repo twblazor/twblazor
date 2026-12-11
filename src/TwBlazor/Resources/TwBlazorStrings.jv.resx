@@ -1497,4 +1497,67 @@
   <data name="Spreadsheet_SearchValues" xml:space="preserve">
     <value>Golek nilai</value>
   </data>
+  <data name="Filter_Comparison" xml:space="preserve">
+    <value>Bandhingan</value>
+  </data>
+  <data name="Filter_Value" xml:space="preserve">
+    <value>Nilai</value>
+  </data>
+  <data name="Filter_ValuePlaceholder" xml:space="preserve">
+    <value>Lebokna nilai</value>
+  </data>
+  <data name="FilterBuilder_Label" xml:space="preserve">
+    <value>Saringan</value>
+  </data>
+  <data name="FilterBuilder_Field" xml:space="preserve">
+    <value>Kolom</value>
+  </data>
+  <data name="FilterBuilder_ChooseField" xml:space="preserve">
+    <value>Pilih kolom</value>
+  </data>
+  <data name="FilterBuilder_Condition" xml:space="preserve">
+    <value>Syarat {0}</value>
+  </data>
+  <data name="FilterBuilder_Group" xml:space="preserve">
+    <value>Grup {0}</value>
+  </data>
+  <data name="FilterBuilder_AddCondition" xml:space="preserve">
+    <value>Tambah syarat</value>
+  </data>
+  <data name="FilterBuilder_AddGroup" xml:space="preserve">
+    <value>Tambah grup</value>
+  </data>
+  <data name="FilterBuilder_AddConditionTo" xml:space="preserve">
+    <value>Tambah syarat menyang grup {0}</value>
+  </data>
+  <data name="FilterBuilder_AddGroupTo" xml:space="preserve">
+    <value>Tambah grup menyang grup {0}</value>
+  </data>
+  <data name="FilterBuilder_RemoveCondition" xml:space="preserve">
+    <value>Busak syarat {0}</value>
+  </data>
+  <data name="FilterBuilder_RemoveGroup" xml:space="preserve">
+    <value>Busak grup {0}</value>
+  </data>
+  <data name="FilterBuilder_Empty" xml:space="preserve">
+    <value>Durung ana syarat. Tambahna syarat kanggo miwiti nyaring.</value>
+  </data>
+  <data name="FilterBuilder_ClearAll" xml:space="preserve">
+    <value>Busak kabeh</value>
+  </data>
+  <data name="FilterBuilder_ConditionAdded" xml:space="preserve">
+    <value>Syarat ditambahake</value>
+  </data>
+  <data name="FilterBuilder_ConditionRemoved" xml:space="preserve">
+    <value>Syarat dibusak</value>
+  </data>
+  <data name="FilterBuilder_GroupAdded" xml:space="preserve">
+    <value>Grup ditambahake</value>
+  </data>
+  <data name="FilterBuilder_GroupRemoved" xml:space="preserve">
+    <value>Grup dibusak</value>
+  </data>
+  <data name="FilterBuilder_Cleared" xml:space="preserve">
+    <value>Kabeh syarat dibusak</value>
+  </data>
 </root>

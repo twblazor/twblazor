@@ -1497,4 +1497,67 @@
   <data name="Spreadsheet_SearchValues" xml:space="preserve">
     <value>मूल्ये शोधा</value>
   </data>
+  <data name="Filter_Comparison" xml:space="preserve">
+    <value>तुलना</value>
+  </data>
+  <data name="Filter_Value" xml:space="preserve">
+    <value>मूल्य</value>
+  </data>
+  <data name="Filter_ValuePlaceholder" xml:space="preserve">
+    <value>मूल्य प्रविष्ट करा</value>
+  </data>
+  <data name="FilterBuilder_Label" xml:space="preserve">
+    <value>फिल्टर</value>
+  </data>
+  <data name="FilterBuilder_Field" xml:space="preserve">
+    <value>फील्ड</value>
+  </data>
+  <data name="FilterBuilder_ChooseField" xml:space="preserve">
+    <value>फील्ड निवडा</value>
+  </data>
+  <data name="FilterBuilder_Condition" xml:space="preserve">
+    <value>अट {0}</value>
+  </data>
+  <data name="FilterBuilder_Group" xml:space="preserve">
+    <value>गट {0}</value>
+  </data>
+  <data name="FilterBuilder_AddCondition" xml:space="preserve">
+    <value>अट जोडा</value>
+  </data>
+  <data name="FilterBuilder_AddGroup" xml:space="preserve">
+    <value>गट जोडा</value>
+  </data>
+  <data name="FilterBuilder_AddConditionTo" xml:space="preserve">
+    <value>गट {0} मध्ये अट जोडा</value>
+  </data>
+  <data name="FilterBuilder_AddGroupTo" xml:space="preserve">
+    <value>गट {0} मध्ये गट जोडा</value>
+  </data>
+  <data name="FilterBuilder_RemoveCondition" xml:space="preserve">
+    <value>अट {0} काढा</value>
+  </data>
+  <data name="FilterBuilder_RemoveGroup" xml:space="preserve">
+    <value>गट {0} काढा</value>
+  </data>
+  <data name="FilterBuilder_Empty" xml:space="preserve">
+    <value>अद्याप कोणतीही अट नाही. फिल्टर सुरू करण्यासाठी अट जोडा.</value>
+  </data>
+  <data name="FilterBuilder_ClearAll" xml:space="preserve">
+    <value>सर्व साफ करा</value>
+  </data>
+  <data name="FilterBuilder_ConditionAdded" xml:space="preserve">
+    <value>अट जोडली</value>
+  </data>
+  <data name="FilterBuilder_ConditionRemoved" xml:space="preserve">
+    <value>अट काढली</value>
+  </data>
+  <data name="FilterBuilder_GroupAdded" xml:space="preserve">
+    <value>गट जोडला</value>
+  </data>
+  <data name="FilterBuilder_GroupRemoved" xml:space="preserve">
+    <value>गट काढला</value>
+  </data>
+  <data name="FilterBuilder_Cleared" xml:space="preserve">
+    <value>सर्व अटी काढल्या</value>
+  </data>
 </root>

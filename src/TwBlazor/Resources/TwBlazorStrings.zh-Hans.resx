@@ -1500,4 +1500,67 @@
   <data name="Spreadsheet_SearchValues" xml:space="preserve">
     <value>搜索值</value>
   </data>
+  <data name="Filter_Comparison" xml:space="preserve">
+    <value>比较方式</value>
+  </data>
+  <data name="Filter_Value" xml:space="preserve">
+    <value>值</value>
+  </data>
+  <data name="Filter_ValuePlaceholder" xml:space="preserve">
+    <value>输入值</value>
+  </data>
+  <data name="FilterBuilder_Label" xml:space="preserve">
+    <value>筛选</value>
+  </data>
+  <data name="FilterBuilder_Field" xml:space="preserve">
+    <value>字段</value>
+  </data>
+  <data name="FilterBuilder_ChooseField" xml:space="preserve">
+    <value>选择字段</value>
+  </data>
+  <data name="FilterBuilder_Condition" xml:space="preserve">
+    <value>条件 {0}</value>
+  </data>
+  <data name="FilterBuilder_Group" xml:space="preserve">
+    <value>组 {0}</value>
+  </data>
+  <data name="FilterBuilder_AddCondition" xml:space="preserve">
+    <value>添加条件</value>
+  </data>
+  <data name="FilterBuilder_AddGroup" xml:space="preserve">
+    <value>添加组</value>
+  </data>
+  <data name="FilterBuilder_AddConditionTo" xml:space="preserve">
+    <value>向组 {0} 添加条件</value>
+  </data>
+  <data name="FilterBuilder_AddGroupTo" xml:space="preserve">
+    <value>向组 {0} 添加组</value>
+  </data>
+  <data name="FilterBuilder_RemoveCondition" xml:space="preserve">
+    <value>删除条件 {0}</value>
+  </data>
+  <data name="FilterBuilder_RemoveGroup" xml:space="preserve">
+    <value>删除组 {0}</value>
+  </data>
+  <data name="FilterBuilder_Empty" xml:space="preserve">
+    <value>尚无条件。添加一个条件即可开始筛选。</value>
+  </data>
+  <data name="FilterBuilder_ClearAll" xml:space="preserve">
+    <value>全部清除</value>
+  </data>
+  <data name="FilterBuilder_ConditionAdded" xml:space="preserve">
+    <value>已添加条件</value>
+  </data>
+  <data name="FilterBuilder_ConditionRemoved" xml:space="preserve">
+    <value>已删除条件</value>
+  </data>
+  <data name="FilterBuilder_GroupAdded" xml:space="preserve">
+    <value>已添加组</value>
+  </data>
+  <data name="FilterBuilder_GroupRemoved" xml:space="preserve">
+    <value>已删除组</value>
+  </data>
+  <data name="FilterBuilder_Cleared" xml:space="preserve">
+    <value>已删除所有条件</value>
+  </data>
 </root>

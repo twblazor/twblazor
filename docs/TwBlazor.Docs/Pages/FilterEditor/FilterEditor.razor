@@ -1,0 +1,161 @@
+@page "/filter-editor"
+@using TwBlazor.Models
+
+<PageContainer Title="TwFilterEditor" Path="/filter-editor" Description="TwFilterEditor edits a column filter of one or two conditions, such as is greater than 100, the same filter TwDataTable and TwSpreadsheet use." ThemeType="typeof(TwFilterEditorTheme)">
+    <PageCard Title="Basic usage">
+        <Description>The editor changes a <code>ColumnFilter</code> in place: two conditions, each a comparison and a value, joined by And or Or. It is the filter <code>TwDataTable</code> and the table filters of <code>TwSpreadsheet</code> show, so you can build your own filter UI with the same conditions, for example in a side panel. <code>ColumnFilter.Matches</code> tests a value with the same rules those components use. A condition with no value is ignored, so a new filter lets everything through. The editor puts each comparison beside its value once it is wide enough itself, so it fits a narrow panel as well as a page.</Description>
+
+        <CodeExample Name="FilterEditorBasic" CSharpName="FilterEditorBasicCode">
+            <div class="grid gap-6 md:grid-cols-2">
+                <TwFilterEditor Filter="@nameFilter" OnChange="@StateHasChanged" />
+                <ul class="flex flex-col gap-1 text-sm">
+                    @foreach (var name in names.Where(n => nameFilter.Matches(n)))
+                    {
+                        <li>@name</li>
+                    }
+                </ul>
+            </div>
+        </CodeExample>
+    </PageCard>
+
+    <PageCard Title="Numbers, dates and choices">
+        <Description><code>Type</code> picks the comparisons offered and the field the value is typed into: <code>FilterType.Number</code> offers comparisons such as "is greater than" with a number field, <code>FilterType.Date</code> a <code>TwDatePicker</code> that starts empty, and <code>FilterType.Boolean</code> Yes and No. For <code>FilterType.Enum</code>, pass the values to choose from as <code>Choices</code>. Values are kept in one format whatever the culture: numbers with a <code>.</code> and dates as <code>yyyy-MM-dd</code>.</Description>
+
+        <CodeExample Name="FilterEditorNumber" CSharpName="FilterEditorNumberCode">
+            <div class="grid gap-6 md:grid-cols-2">
+                <TwFilterEditor Filter="@priceFilter" Type="FilterType.Number" OnChange="@StateHasChanged" />
+                <ul class="flex flex-col gap-1 text-sm">
+                    @foreach (var price in prices.Where(p => priceFilter.Matches(p, FilterType.Number)))
+                    {
+                        <li>@price.ToString("C", System.Globalization.CultureInfo.CurrentCulture)</li>
+                    }
+                </ul>
+            </div>
+        </CodeExample>
+    </PageCard>
+
+    <PageCard Title="Choosing and naming the comparisons">
+        <Description><code>Operators</code> lists the comparisons to offer, in order, in place of the ones that suit the type. The first one is where a new condition starts. <code>OperatorText</code> renames any of them, such as "is after" in place of "is greater than" for dates; return <code>null</code> to keep the translated name.</Description>
+
+        <CodeExample Name="FilterEditorOperators" CSharpName="FilterEditorOperatorsCode">
+            <div class="grid gap-6 md:grid-cols-2">
+                <TwFilterEditor Filter="@statusFilter" Type="FilterType.Enum" Operators="@statusOperators" Choices="@statusChoices" OnChange="@StateHasChanged" />
+                <TwFilterEditor Filter="@dateFilter" Type="FilterType.Date" Operators="@dateOperators" OperatorText="@DateOperatorText" OnChange="@StateHasChanged" />
+            </div>
+            <p class="mt-3 text-sm text-gray-600 dark:text-gray-400">Matches "Shipped": <strong>@statusFilter.Matches("Shipped", FilterType.Enum)</strong></p>
+        </CodeExample>
+    </PageCard>
+
+    <PageCard Title="One condition">
+        <Description>Turn off <code>ShowSecondCondition</code> for a filter of a single condition: the And or Or choice and the second condition are not shown, and no second condition is added to the filter. <code>FirstConditionLabel</code> and <code>SecondConditionLabel</code> change the heading above each condition, which also names its group for screen readers.</Description>
+
+        <CodeExample Name="FilterEditorSingle" CSharpName="FilterEditorSingleCode">
+            <div class="max-w-md">
+                <TwFilterEditor Filter="@singleFilter" ShowSecondCondition="false" FirstConditionLabel="Show products where the name" OnChange="@StateHasChanged" />
+            </div>
+        </CodeExample>
+    </PageCard>
+
+    <PageCard Title="Your own value field">
+        <Description><code>ValueTemplate</code> renders a field of your own for the value, such as an autocomplete of known values. Its <code>FilterValueContext</code> holds the id and label to give the field, the type, the comparison and the current value; call <code>ValueChanged</code> with the new value. It is not shown for comparisons that need no value, such as "is empty".</Description>
+
+        <CodeExample Name="FilterEditorValueTemplate" CSharpName="FilterEditorValueTemplateCode">
+            <div class="max-w-xl">
+                <TwFilterEditor Filter="@cityFilter" Operators="@cityOperators" ShowSecondCondition="false" OnChange="@StateHasChanged">
+                    <ValueTemplate>
+                        <TwAutocomplete T="string"
+                                        Id="@context.Id"
+                                        Label="@context.Label"
+                                        LabelClass="sr-only"
+                                        Values="@cities"
+                                        Disabled="@context.Disabled"
+                                        Placeholder="Start typing a city"
+                                        SelectedValue="@(context.Value ?? string.Empty)"
+                                        SelectedValueChanged="@(value => context.ValueChanged.InvokeAsync(value))" />
+                    </ValueTemplate>
+                </TwFilterEditor>
+            </div>
+        </CodeExample>
+    </PageCard>
+
+    <PageCard Title="Field style, labels and disabled">
+        <Description><code>Dense</code> uses the compact field height, as in the <code>TwDataTable</code> filter panel, and <code>Variant</code> picks the input style. Field labels such as "Comparison" and "Value" are read by screen readers but hidden from view; set <code>ShowFieldLabels</code> to show them too. <code>ValuePlaceholder</code> changes the hint in an empty value field, and <code>Disabled</code> turns every field off.</Description>
+
+        <CodeExample Name="FilterEditorStyle" CSharpName="FilterEditorStyleCode">
+            <div class="grid gap-6 md:grid-cols-2">
+                <TwFilterEditor Filter="@styledFilter" Dense ShowFieldLabels Variant="InputVariant.Filled" ValuePlaceholder="Search text" OnChange="@StateHasChanged" />
+                <TwFilterEditor Filter="@disabledFilter" Disabled />
+            </div>
+        </CodeExample>
+    </PageCard>
+
+    <PageCard Title="Accessibility">
+        <Description>
+            <ul class="list-disc ps-5 space-y-1">
+                <li>Each condition is a group named by its visible heading, such as "First condition", so screen readers say which condition a field belongs to.</li>
+                <li>Every field has a label, "Comparison" or "Value". Labels hidden from view are still read by screen readers; <code>ShowFieldLabels</code> shows them.</li>
+                <li>And and Or are a radio group named "Combine conditions": Tab reaches the chosen one, the arrow keys move between them, and the choice is announced as checked.</li>
+                <li>Pass <code>AriaLabel</code> or <code>AriaLabelledBy</code> to make the whole editor a named group, such as when a page has several.</li>
+                <li>The fields are the library's own select, numeric and text fields, so they work the same as anywhere else, and the layout follows right to left languages.</li>
+                <li>All of the editor's text is translated into the app's language.</li>
+            </ul>
+        </Description>
+    </PageCard>
+</PageContainer>
+
+@code {
+    #region CodeExample FilterEditorBasicCode
+    private readonly ColumnFilter nameFilter = new();
+
+    private readonly string[] names = ["Ada Lovelace", "Alan Turing", "Grace Hopper", "Katherine Johnson", "Linus Torvalds", "Margaret Hamilton"];
+    #endregion
+
+    #region CodeExample FilterEditorNumberCode
+    private readonly ColumnFilter priceFilter = new() { First = new() { Operator = FilterOperator.IsGreaterThan, Value = "20" } };
+
+    private readonly decimal[] prices = [4.99m, 12.50m, 24m, 39.99m, 120m];
+    #endregion
+
+    #region CodeExample FilterEditorOperatorsCode
+    private readonly ColumnFilter statusFilter = new() { First = new() { Operator = FilterOperator.IsEqualTo, Value = "Shipped" } };
+
+    private readonly FilterOperator[] statusOperators = [FilterOperator.IsEqualTo, FilterOperator.IsNotEqualTo];
+
+    private readonly KeyValuePair<string, string>[] statusChoices =
+    [
+        new("Pending", "Pending"),
+        new("Shipped", "Shipped"),
+        new("Delivered", "Delivered"),
+    ];
+
+    private readonly ColumnFilter dateFilter = new() { First = new() { Operator = FilterOperator.IsGreaterThan } };
+
+    private readonly FilterOperator[] dateOperators = [FilterOperator.IsGreaterThan, FilterOperator.IsLessThan, FilterOperator.IsEqualTo];
+
+    private static string? DateOperatorText(FilterOperator op) => op switch
+    {
+        FilterOperator.IsGreaterThan => "is after",
+        FilterOperator.IsLessThan => "is before",
+        FilterOperator.IsEqualTo => "is on",
+        _ => null,
+    };
+    #endregion
+
+    #region CodeExample FilterEditorSingleCode
+    private readonly ColumnFilter singleFilter = new() { First = new() { Operator = FilterOperator.StartsWith } };
+    #endregion
+
+    #region CodeExample FilterEditorValueTemplateCode
+    private readonly ColumnFilter cityFilter = new() { First = new() { Operator = FilterOperator.IsEqualTo } };
+
+    private readonly FilterOperator[] cityOperators = [FilterOperator.IsEqualTo, FilterOperator.IsNotEqualTo, FilterOperator.IsEmpty];
+
+    private readonly string[] cities = ["Amsterdam", "Berlin", "Cardiff", "Dublin", "Edinburgh", "Lisbon", "London", "Madrid", "Paris"];
+    #endregion
+
+    #region CodeExample FilterEditorStyleCode
+    private readonly ColumnFilter styledFilter = new();
+
+    private readonly ColumnFilter disabledFilter = new() { First = new() { Operator = FilterOperator.Contains, Value = "tea" } };
+    #endregion
+}

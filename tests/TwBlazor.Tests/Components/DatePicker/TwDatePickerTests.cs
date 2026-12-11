@@ -1155,4 +1155,49 @@ public class TwDatePickerTests : TwBlazorTestBase
         // Assert
         Assert.DoesNotContain(TestContext.JSInterop.Invocations, i => i.Identifier == "twPicker.unregisterOutsideClick");
     }
+
+    [Fact]
+    public void Clearable_WithAnEmptyValue_StartsEmpty_AndReportsBeingCleared()
+    {
+        string? reported = null;
+        var cut = TestContext.Render<TwDatePicker>(p => p
+            .Add(x => x.Clearable, true)
+            .Add(x => x.SelectedDate, new DateTime(2026, 1, 2))
+            .Add(x => x.Value, string.Empty)
+            .Add(x => x.ValueChanged, value => reported = value));
+
+        Assert.Equal(string.Empty, cut.Find("input").GetAttribute("value") ?? string.Empty);
+
+        cut.Find("input").Change("18/11/2025");
+        Assert.Equal("18/11/2025", reported);
+
+        cut.Find("input").Change(string.Empty);
+        Assert.Equal(string.Empty, reported);
+        Assert.False(cut.Instance.Invalid);
+    }
+
+    [Fact]
+    public void NotClearable_IgnoresAnEmptyField_AndShowsTheSelectedDate()
+    {
+        var changes = 0;
+        var cut = TestContext.Render<TwDatePicker>(p => p
+            .Add(x => x.SelectedDate, new DateTime(2026, 1, 2))
+            .Add(x => x.Value, string.Empty)
+            .Add(x => x.ValueChanged, _ => changes++));
+
+        Assert.Equal("02/01/2026", cut.Find("input").GetAttribute("value"));
+
+        cut.Find("input").Change(string.Empty);
+        Assert.Equal(0, changes);
+    }
+
+    [Fact]
+    public void ANullValue_FollowsTheSelectedDate()
+    {
+        var cut = TestContext.Render<TwDatePicker>(p => p.Add(x => x.SelectedDate, new DateTime(2026, 1, 2)));
+
+        cut.Render(p => p.Add(x => x.SelectedDate, new DateTime(2026, 4, 5)).Add(x => x.Value, (string?)null));
+
+        Assert.Equal("05/04/2026", cut.Find("input").GetAttribute("value"));
+    }
 }
