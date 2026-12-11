@@ -44,13 +44,20 @@ public partial class TwDataTable<TItem>
 
     private bool showGroupBySelect => hasColumns && !usesProvider && Columns!.Any(c => c.Groupable && c.PropertySelector is not null);
 
-    private List<GroupOption> groupOptions =>
+    private List<GroupOption> GetGroupOptions() =>
     [
         new(null, localizer[TwStrings.DataTable_NoGrouping]),
         .. Columns!.Where(c => c.Groupable && c.PropertySelector is not null).Select(c => new GroupOption(c.Name, c.Title))
     ];
 
-    private GroupOption selectedGroupOption => groupOptions.FirstOrDefault(o => o.Name == currentGroupBy) ?? groupOptions[0];
+    private GroupOption selectedGroupOption
+    {
+        get
+        {
+            var groupOptions = GetGroupOptions();
+            return groupOptions.FirstOrDefault(o => o.Name == currentGroupBy) ?? groupOptions[0];
+        }
+    }
 
     private string groupByColumnClasses => theme.GroupByColumn;
 

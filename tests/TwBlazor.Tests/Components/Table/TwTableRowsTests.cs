@@ -347,6 +347,23 @@ public class TwTableRowsTests : TwBlazorTestBase
         Assert.Equal(["Fruit 01", "Fruit 02", "Fruit 03", "Fruit 04", "Fruit 05"], rows.CurrentItems);
     }
 
+    [Fact]
+    public void CurrentItems_ReturnsTheSameList_UntilTheViewChanges()
+    {
+        // Arrange
+        TwTableRows<string>? rows = null;
+        var cut = Render(Rows(capture: r => rows = r), p => p.Add(x => x.EnablePagination, true).Add(x => x.PageSize, 5));
+        var firstPage = rows!.CurrentItems;
+
+        // Act
+        var firstPageAgain = rows.CurrentItems;
+        NextPage(cut);
+
+        // Assert
+        Assert.Same(firstPage, firstPageAgain);
+        Assert.Equal(["Fruit 06", "Fruit 07", "Fruit 08", "Fruit 09", "Fruit 10"], rows.CurrentItems);
+    }
+
     private sealed class Server
     {
         public List<TwTableRowsRequest> Requests { get; } = [];

@@ -13,7 +13,7 @@
                     <TwSelect Rounded="@Rounded" T="GroupOption"
                               Id="@($"{Id}-group-by")"
                               Label="@effectiveGroupByLabel"
-                              Values="@groupOptions"
+                              Values="@GetGroupOptions()"
                               PropertyName="Title"
                               Required
                               SelectedValue="@selectedGroupOption"

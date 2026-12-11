@@ -89,7 +89,7 @@ public partial class TwDatePickerDayView : TwBlazorComponentBase, IAsyncDisposab
     /// <c>title</c>), starting from the localized first day of the week to match
     /// <see cref="GetWeekRows"/>'s column order.
     /// </summary>
-    private IReadOnlyList<(string Abbreviation, string FullName)> weekdayHeaders =>
+    private IReadOnlyList<(string Abbreviation, string FullName)> GetWeekdayHeaders() =>
         [.. localizer.Formats.GetWeekdayHeaders().Zip(localizer.Formats.GetWeekdayNames())];
 
     /// <summary>

@@ -116,6 +116,9 @@
         <CodeExample Name="EmptySearch">
             <div class="flex flex-col gap-4">
                 <TwTextfield T="string" Label="Search fruit" @bind-Value="query" BindEvent="oninput" />
+                @{
+                    var matches = GetMatches();
+                }
                 @if (matches.Count == 0)
                 {
                     <TwEmpty Live Size="Size.Sm" Icon="Icon.Search" Title="No results" Description="@($"Nothing matches \"{query}\".")" SecondaryActionText="Clear search" OnSecondaryAction="@(() => query = string.Empty)">
@@ -149,5 +152,5 @@
 
     private static readonly string[] fruit = ["Apple", "Banana", "Cherry", "Mango", "Orange", "Pear"];
 
-    private List<string> matches => [.. fruit.Where(f => f.Contains(query ?? string.Empty, StringComparison.OrdinalIgnoreCase))];
+    private List<string> GetMatches() => [.. fruit.Where(f => f.Contains(query ?? string.Empty, StringComparison.OrdinalIgnoreCase))];
 }

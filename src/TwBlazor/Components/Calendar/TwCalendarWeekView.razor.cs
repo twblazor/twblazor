@@ -116,7 +116,7 @@ public partial class TwCalendarWeekView<T> : TwBlazorComponentBase, IAsyncDispos
 
     private DateTime weekStart => localizer.Formats.GetStartOfWeek(Date);
 
-    private IReadOnlyList<DateTime> weekDays => [.. Enumerable.Range(0, daysPerWeek).Select(i => weekStart.AddDays(i))];
+    private IReadOnlyList<DateTime> GetWeekDays() => [.. Enumerable.Range(0, daysPerWeek).Select(i => weekStart.AddDays(i))];
 
     /// <summary>
     /// The timed events that touch <paramref name="day"/>, including ones that started the day before,
@@ -160,14 +160,14 @@ public partial class TwCalendarWeekView<T> : TwBlazorComponentBase, IAsyncDispos
     private string nowOffsetStyle => $"top:{TwCalendarTimeGrid.GetOffsetRem(now.TimeOfDay.TotalMinutes).ToString(System.Globalization.CultureInfo.InvariantCulture)}rem;";
 
     /// <summary>
-    /// The 0-based (Monday = 0) index of today's column within <see cref="weekDays"/>, or
+    /// The 0-based (Monday = 0) index of today's column within <see cref="GetWeekDays"/>, or
     /// <see langword="null"/> when today isn't in the displayed week.
     /// </summary>
     private int? todayColumnIndex
     {
         get
         {
-            var index = weekDays.ToList().FindIndex(d => d.Date == DateTime.Today);
+            var index = GetWeekDays().ToList().FindIndex(d => d.Date == DateTime.Today);
             return index >= 0 ? index : null;
         }
     }
