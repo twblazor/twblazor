@@ -100,7 +100,7 @@ public partial class TwCalendarDayView<T> : TwBlazorComponentBase, IAsyncDisposa
     /// The timed events that touch <see cref="Date"/>, including ones that started the day before, which
     /// the day column clips to midnight. All-day and day-long events go in the strip above instead.
     /// </summary>
-    private List<Schedule<T>> dayEvents => [.. Schedules.Where(e => !TwCalendarSpans.IsBanner(e) && TwCalendarSpans.OverlapsDay(e, Date))];
+    private List<Schedule<T>> GetDayEvents() => [.. Schedules.Where(e => !TwCalendarSpans.IsBanner(e) && TwCalendarSpans.OverlapsDay(e, Date))];
 
     private IReadOnlyList<DateTime> allDayDays => [Date.Date];
 

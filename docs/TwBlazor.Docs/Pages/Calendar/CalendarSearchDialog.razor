@@ -1,6 +1,10 @@
 @typeparam T
 @using TwBlazor.Services
 
+@{
+    var matches = GetMatches();
+}
+
 <TwTextfield T="string" Label="Search events" Value="@query" ValueChanged="@((v) => query = v ?? string.Empty)" BindEvent="oninput" AriaLabel="Search events" Class="mb-4" />
 
 <ul class="flex flex-col gap-1 max-h-80 overflow-y-auto">
@@ -29,7 +33,7 @@
 
     private string query = string.Empty;
 
-    private List<Schedule<T>> matches => [.. string.IsNullOrWhiteSpace(query)
+    private List<Schedule<T>> GetMatches() => [.. string.IsNullOrWhiteSpace(query)
         ? Schedules.OrderBy(e => e.DateTimeStart)
         : Schedules.Where(e => e.Name?.Contains(query, StringComparison.OrdinalIgnoreCase) == true).OrderBy(e => e.DateTimeStart)];
 

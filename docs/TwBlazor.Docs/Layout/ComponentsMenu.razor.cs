@@ -33,7 +33,7 @@ public partial class ComponentsMenu : IDisposable
 
     private bool isSearching => trimmedQuery.Length > 0;
 
-    private List<(MenuCategory Category, MenuLink Link)> matches => [.. _categories
+    private List<(MenuCategory Category, MenuLink Link)> GetMatches() => [.. _categories
         .SelectMany(category => category.Groups.SelectMany(group => group.Links).Select(link => (category, link)))
         .Where(match => match.link.Label.Contains(trimmedQuery, StringComparison.OrdinalIgnoreCase))];
 

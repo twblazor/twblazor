@@ -27,7 +27,7 @@
         <div id="components-menu-body" class="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 max-h-[min(30rem,calc(100dvh-14rem))]">
             @if (isSearching)
             {
-                var found = matches;
+                var found = GetMatches();
                 <p class="sr-only" role="status" aria-live="polite">@CountLabel(found.Count)</p>
                 @if (found.Count == 0)
                 {

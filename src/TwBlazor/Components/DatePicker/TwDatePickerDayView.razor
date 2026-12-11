@@ -7,7 +7,7 @@
 <table class="@gridClasses" role="grid" aria-label="@localizer.Formats.Format(Value, localizer.Formats.MonthYear)" @ref="gridRef" @onkeydown="OnGridKeyDown">
     <thead>
         <tr role="row">
-            @foreach (var (abbreviation, fullName) in weekdayHeaders)
+            @foreach (var (abbreviation, fullName) in GetWeekdayHeaders())
             {
                 <th scope="col" role="columnheader" class="@theme.DayHeaderCellPadding"><span class="@dayHeaderClasses"><abbr title="@fullName" class="@theme.DayAbbreviation">@abbreviation</abbr></span></th>
             }

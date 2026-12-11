@@ -267,17 +267,24 @@ public partial class TwCalendar<T> : TwBlazorComponentBase, IDisposable
     /// The enabled views in switcher order (Day, Week, Month), all of them when <see cref="EnabledViews"/>
     /// is unset or empty.
     /// </summary>
-    private TwCalendarView[] enabledViews =>
+    private TwCalendarView[] GetEnabledViews() =>
         EnabledViews is { Count: > 0 } ? [.. TwCalendarTimings.allViews.Where(EnabledViews.Contains)] : TwCalendarTimings.allViews;
 
     /// <summary>
     /// The view actually shown: <see cref="View"/>, or the first enabled view when it isn't enabled.
     /// </summary>
-    private TwCalendarView currentView => enabledViews.Length == 0 || enabledViews.Contains(View) ? View : enabledViews[0];
+    private TwCalendarView currentView
+    {
+        get
+        {
+            var enabledViews = GetEnabledViews();
+            return enabledViews.Length == 0 || enabledViews.Contains(View) ? View : enabledViews[0];
+        }
+    }
 
-    private bool IsViewEnabled(TwCalendarView view) => enabledViews.Contains(view);
+    private bool IsViewEnabled(TwCalendarView view) => GetEnabledViews().Contains(view);
 
-    private bool showViewSwitcher => enabledViews.Length > 1;
+    private bool showViewSwitcher => GetEnabledViews().Length > 1;
 
     private async Task SetViewAsync(TwCalendarView view)
     {

@@ -86,7 +86,7 @@ public partial class TwFooter : TwBlazorComponentBase
 
     private string footerClasses => new ClassBuilder(theme.Footer).AddClass(Class).Build();
 
-    private List<FooterSection> visibleSections =>
+    private List<FooterSection> GetVisibleSections() =>
         [.. Sections.Where(section => !string.IsNullOrWhiteSpace(section.Title) && GetVisibleLinks(section.Links).Count > 0)];
 
     private List<FooterLink> visibleBottomLinks => GetVisibleLinks(BottomLinks);
