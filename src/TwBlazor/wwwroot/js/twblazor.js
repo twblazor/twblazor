@@ -1031,9 +1031,9 @@ globalThis.twOtp = {
 
         root.querySelectorAll('[data-otp-slot]').forEach((slot, i) => {
             if (i >= from && i <= to) {
-                slot.setAttribute('data-active', mode);
+                slot.dataset.active = mode;
             } else {
-                slot.removeAttribute('data-active');
+                delete slot.dataset.active;
             }
         });
     },
@@ -1047,7 +1047,7 @@ globalThis.twOtp = {
 
         slots.forEach((slot, i) => {
             const rect = slot.getBoundingClientRect();
-            const distance = clientX < rect.left ? rect.left - clientX : clientX > rect.right ? clientX - rect.right : 0;
+            const distance = Math.max(rect.left - clientX, clientX - rect.right, 0);
             if (distance < nearestDistance) {
                 nearest = i;
                 nearestDistance = distance;
