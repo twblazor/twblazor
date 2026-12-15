@@ -741,6 +741,18 @@
   <data name="Rating_ReadOnly" xml:space="preserve">
     <value>평점 {1}점 중 {0}점</value>
   </data>
+  <data name="Otp_Label" xml:space="preserve">
+    <value>인증 코드</value>
+  </data>
+  <data name="Otp_DigitsHint" xml:space="preserve">
+    <value>{0}자리 숫자 코드</value>
+  </data>
+  <data name="Otp_LettersHint" xml:space="preserve">
+    <value>{0}자리 문자 코드</value>
+  </data>
+  <data name="Otp_CharactersHint" xml:space="preserve">
+    <value>{0}자리 코드</value>
+  </data>
   <data name="Numeric_Increase" xml:space="preserve">
     <value>값 늘리기</value>
   </data>

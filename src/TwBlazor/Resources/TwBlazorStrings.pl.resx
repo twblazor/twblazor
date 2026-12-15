@@ -744,6 +744,18 @@
   <data name="Rating_ReadOnly" xml:space="preserve">
     <value>Ocena {0} z {1}</value>
   </data>
+  <data name="Otp_Label" xml:space="preserve">
+    <value>Kod weryfikacyjny</value>
+  </data>
+  <data name="Otp_DigitsHint" xml:space="preserve">
+    <value>Kod cyfrowy (długość: {0})</value>
+  </data>
+  <data name="Otp_LettersHint" xml:space="preserve">
+    <value>Kod literowy (długość: {0})</value>
+  </data>
+  <data name="Otp_CharactersHint" xml:space="preserve">
+    <value>Kod (długość: {0})</value>
+  </data>
   <data name="Numeric_Increase" xml:space="preserve">
     <value>Zwiększ wartość</value>
   </data>

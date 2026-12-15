@@ -126,14 +126,14 @@ public class NavigationTests : DocsTestBase
     }
 
     [Fact]
-    public void Sidebar_ShowsOneNewBadge_OnTheChatSection_AndNoneOnItsComponents()
+    public void Sidebar_ShowsNoNewBadge_OnASectionThatIsNotNew_OrItsComponents()
     {
         // Arrange & Act
         var cut = TestContext.Render<Navigation>();
 
         // Assert
         var toggle = cut.Find("nav[aria-label='sidebar navigation'] button#chat");
-        Assert.Single(toggle.QuerySelectorAll("[aria-label='New']"));
+        Assert.Empty(toggle.QuerySelectorAll("[aria-label='New']"));
 
         var panel = cut.Find("#" + toggle.GetAttribute("aria-controls"));
         Assert.NotEmpty(panel.QuerySelectorAll("a"));
@@ -147,7 +147,8 @@ public class NavigationTests : DocsTestBase
         var cut = TestContext.Render<Navigation>();
 
         // Assert
-        Assert.Single(cut.FindAll("a[href='/numeric'] [aria-label='New']"));
+        Assert.Single(cut.FindAll("a[href='/otp'] [aria-label='New']"));
+        Assert.Empty(cut.FindAll("a[href='/numeric'] [aria-label='New']"));
         Assert.Empty(cut.FindAll("a[href='/card'] [aria-label='New']"));
     }
 }

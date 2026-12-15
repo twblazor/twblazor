@@ -738,6 +738,18 @@
   <data name="Rating_ReadOnly" xml:space="preserve">
     <value>रेटिंग {1} पैकी {0}</value>
   </data>
+  <data name="Otp_Label" xml:space="preserve">
+    <value>पडताळणी कोड</value>
+  </data>
+  <data name="Otp_DigitsHint" xml:space="preserve">
+    <value>{0} अंकी कोड</value>
+  </data>
+  <data name="Otp_LettersHint" xml:space="preserve">
+    <value>{0} अक्षरी कोड</value>
+  </data>
+  <data name="Otp_CharactersHint" xml:space="preserve">
+    <value>{0} वर्णांचा कोड</value>
+  </data>
   <data name="Numeric_Increase" xml:space="preserve">
     <value>मूल्य वाढवा</value>
   </data>

@@ -741,6 +741,18 @@
   <data name="Rating_ReadOnly" xml:space="preserve">
     <value>ریٹنگ {1} میں سے {0}</value>
   </data>
+  <data name="Otp_Label" xml:space="preserve">
+    <value>تصدیقی کوڈ</value>
+  </data>
+  <data name="Otp_DigitsHint" xml:space="preserve">
+    <value>{0} ہندسوں کا کوڈ</value>
+  </data>
+  <data name="Otp_LettersHint" xml:space="preserve">
+    <value>{0} حروف کا کوڈ</value>
+  </data>
+  <data name="Otp_CharactersHint" xml:space="preserve">
+    <value>{0} علامتوں کا کوڈ</value>
+  </data>
   <data name="Numeric_Increase" xml:space="preserve">
     <value>قدر بڑھائیں</value>
   </data>

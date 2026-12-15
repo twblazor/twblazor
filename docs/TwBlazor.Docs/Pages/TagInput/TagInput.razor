@@ -3,7 +3,7 @@
 @using Microsoft.AspNetCore.Components.Forms
 @using TwBlazor.Models
 
-<PageContainer Title="TwTagInput" Path="/tag-input" Beta Description="TwTagInput is a Blazor tag input for lists of free-form tags. Add tags with Enter or a comma, paste a whole list and get suggestions as you type." ThemeType="typeof(TwTagInputTheme)">
+<PageContainer Title="TwTagInput" Path="/tag-input" Description="TwTagInput is a Blazor tag input for lists of free-form tags. Add tags with Enter or a comma, paste a whole list and get suggestions as you type." ThemeType="typeof(TwTagInputTheme)">
     <PageCard Title="Basic usage">
         <Description>Bind the tags with <code>@@bind-Value</code> to an <code>IReadOnlyList&lt;string&gt;</code>. Type a tag and press <code>Enter</code> or type a comma to add it. Each tag is a removable <code>TwChip</code>: click its remove button, or press <code>Backspace</code> in the empty field to remove the last tag. Surrounding spaces are trimmed and empty tags are ignored.</Description>
 

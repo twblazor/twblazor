@@ -61,14 +61,35 @@ public class ComponentCatalogTests
     }
 
     [Fact]
-    public void LoadLeafEntries_TreatsEveryEntryOfANewCategoryAsNew()
+    public void InheritIsNew_TreatsEveryEntryOfANewCategoryOrGroupAsNew()
     {
-        // "Chat" is flagged isNew once, on the category, rather than on each component.
-        var categories = ComponentCatalog.LoadCategories();
-        var entries = ComponentCatalog.LoadLeafEntries().ToList();
+        // A whole section can be flagged isNew once, on the category or group, rather than on each component.
+        List<ComponentCategory> categories =
+        [
+            new() { Category = "Chat", IsNew = true, Items = [new() { Name = "TwBubble" }, new() { Name = "TwMarker" }] },
+            new()
+            {
+                Category = "Forms",
+                Items =
+                [
+                    new() { Name = "TwButton" },
+                    new() { Id = "pickers", IsNew = true, Items = [new() { Name = "TwDatePicker" }] }
+                ]
+            }
+        ];
 
-        Assert.True(Assert.Single(categories, c => c.Category == "Chat").IsNew);
-        Assert.All(entries.Where(e => e.Category == "Chat"), e => Assert.True(e.Entry.IsNew));
-        Assert.False(Assert.Single(entries, e => e.Entry.Name == "TwCard").Entry.IsNew);
+        ComponentCatalog.InheritIsNew(categories);
+
+        Assert.All(categories[0].Items, entry => Assert.True(entry.IsNew));
+        Assert.False(categories[1].Items[0].IsNew);
+        Assert.True(categories[1].Items[1].Items[0].IsNew);
+    }
+
+    [Fact]
+    public void LoadLeafEntries_FlagsOnlyTheComponentsMarkedNew()
+    {
+        var newComponents = ComponentCatalog.LoadLeafEntries().Where(e => e.Entry.IsNew).Select(e => e.Entry.Name);
+
+        Assert.Equal(["TwMaskedInput", "TwOtp", "TwSpreadsheet", "TwTextEditor"], newComponents.Order());
     }
 }

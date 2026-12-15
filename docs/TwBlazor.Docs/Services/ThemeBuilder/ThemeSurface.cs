@@ -63,6 +63,21 @@ internal static partial class ThemeSurface
     [GeneratedRegex(@"[^\s""{}$]*\[oklch\([^\]]*\)\][^\s""{}]*", RegexOptions.None, matchTimeoutMilliseconds: 5000)]
     private static partial Regex ColorTokenRegex();
 
+    // A class that colors one or two sides of a border, such as border-t-purple-600 or dark:border-x-transparent.
+    // Widths (border-t-2, border-s-[3px]) start with a digit or bracket, so they never match.
+    [GeneratedRegex(@"(?<![^\s""])(?:[\w\-\[\]&=]+:)*border-(?<side>[trblxyse])-[a-z][\w\-/]*(?=[\s""])", RegexOptions.None, matchTimeoutMilliseconds: 5000)]
+    private static partial Regex SideColorTokenRegex();
+
+    // Each physical side, with the side letters of the classes that color it. A logical side (s or e) colors a
+    // left or right side depending on the direction, so it counts for both.
+    private static readonly (string Side, string Letters)[] _borderSides =
+    [
+        ("top", "ty"),
+        ("right", "rxse"),
+        ("bottom", "by"),
+        ("left", "lxse")
+    ];
+
     /// <summary>
     /// Backgrounds faintly tinted toward a hue: a near-white for light mode and the default dark background's
     /// lightness for dark mode, so the theme's text keeps its contrast while the page takes on a little color.
@@ -182,10 +197,11 @@ internal static partial class ThemeSurface
             return string.Empty;
 
         var sb = new StringBuilder("@layer utilities {\n");
+        var sideColors = SideColorTokens(template);
 
         foreach (var token in SurfaceTokens(template))
         {
-            if (Translate(token, surfaces) is { } rule)
+            if (Translate(token, surfaces, sideColors) is { } rule)
                 sb.Append(rule).Append('\n');
         }
 
@@ -199,11 +215,9 @@ internal static partial class ThemeSurface
     /// <param name="template">The default theme.</param>
     public static IReadOnlyList<string> SurfaceTokens(ThemeTemplate template)
     {
-        var text = string.Join('\n', template.Statements.Select(s => s.Text).Concat(template.Blocks.Select(b => b.Text)).Append(template.ReturnPrefix).Append(template.ReturnSuffix));
-
         return
         [
-            .. ColorTokenRegex().Matches(text)
+            .. ColorTokenRegex().Matches(Text(template))
                 .Select(m => m.Value)
                 .Where(token => SurfaceValueRegex().IsMatch(token))
                 .Distinct(StringComparer.Ordinal)
@@ -214,12 +228,25 @@ internal static partial class ThemeSurface
     }
 
     /// <summary>
+    /// Every distinct class in the default theme that colors only some sides of a border, such as the
+    /// <c>border-t-purple-600</c> that draws a spinner's arc over its track.
+    /// </summary>
+    /// <param name="template">The default theme.</param>
+    public static IReadOnlyList<string> SideColorTokens(ThemeTemplate template) =>
+        [.. SideColorTokenRegex().Matches(Text(template)).Select(m => m.Value).Distinct(StringComparer.Ordinal)];
+
+    private static string Text(ThemeTemplate template) =>
+        string.Join('\n', template.Statements.Select(s => s.Text).Concat(template.Blocks.Select(b => b.Text)).Append(template.ReturnPrefix).Append(template.ReturnSuffix));
+
+    /// <summary>
     /// Translates one surface class into the rule that recolors it on the page, or <see langword="null"/> when
     /// the class uses a variant or utility this does not know.
     /// </summary>
     /// <param name="token">The class, e.g. <c>dark:hover:bg-[oklch(23.26%_0.014_253.1)]</c>.</param>
     /// <param name="surfaces">The picked backgrounds.</param>
-    public static string? Translate(string token, ThemeSurfaces surfaces)
+    /// <param name="sideColors">Classes that color only some sides of a border (see <see cref="SideColorTokens"/>).
+    /// A border recolor leaves those sides alone on an element that carries one, as Tailwind does.</param>
+    public static string? Translate(string token, ThemeSurfaces surfaces, IReadOnlyList<string>? sideColors = null)
     {
         var (variants, utility) = SplitVariants(token);
         var value = SurfaceValueRegex().Match(utility);
@@ -251,10 +278,43 @@ internal static partial class ThemeSurface
         if (name == "divide")
             selector = $":where({selector} > :not(:last-child))";
 
-        var rule = $":where({scope}) {selector} {{ {property}: {color}{(important ? " !important" : string.Empty)}; }}";
+        var declaration = $"{color}{(important ? " !important" : string.Empty)}";
+        var rule = name == "border" && sideColors is { Count: > 0 }
+            ? BorderRules(selector, declaration, sideColors)
+            : $":where({scope}) {selector} {{ {property}: {declaration}; }}";
 
         return wrappers.Aggregate(rule, (inner, wrapper) => $"{wrapper} {{ {inner} }}");
     }
+
+    /// <summary>
+    /// Builds the rules that recolor a whole border without painting over a side that another class colors.
+    /// </summary>
+    /// <remarks>
+    /// Tailwind places side colors such as <c>border-t-purple-600</c> after <c>border-color</c>, so the side wins.
+    /// These rules come after the whole compiled stylesheet, so a plain <c>border-color</c> would paint over the
+    /// side instead, and turn a spinner's arc into the color of its track. An element without a side color gets
+    /// the usual rule; one with a side color gets a rule per side, skipping the sides its own classes color. The
+    /// extra conditions sit inside <c>:where()</c>, so the rules keep the specificity of the class they replace,
+    /// and a focus or hover border still wins over them.
+    /// </remarks>
+    private static string BorderRules(string selector, string declaration, IReadOnlyList<string> sideColors)
+    {
+        var anySide = string.Join(", ", sideColors.Select(Attribute));
+        var rules = new StringBuilder($":where({scope}) {selector}:where(:not({anySide})) {{ border-color: {declaration}; }}");
+
+        foreach (var (side, letters) in _borderSides)
+        {
+            var colored = sideColors.Where(token => letters.Contains(SideLetter(token))).Select(Attribute).ToList();
+            var skip = colored.Count > 0 ? $":where(:not({string.Join(", ", colored)}))" : string.Empty;
+            rules.Append($" :where({scope}) {selector}:where({anySide}){skip} {{ border-{side}-color: {declaration}; }}");
+        }
+
+        return rules.ToString();
+    }
+
+    private static string Attribute(string token) => $"[class~=\"{token}\"]";
+
+    private static char SideLetter(string token) => SplitVariants(token).Utility["border-".Length];
 
     private static bool ApplyVariant(string variant, ref string selector, List<string> wrappers)
     {

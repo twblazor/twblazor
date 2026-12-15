@@ -945,6 +945,270 @@ globalThis.twMaskedInput = {
     }
 };
 
+// One-time code input: a single native <input> laid over a row of decorative slots ([data-otp-slot]).
+// - Every input and paste is filtered to the allowed characters and cut to the code's length, so pasting
+//   "123 456" fills a six-digit code. Digits from other scripts (Arabic-Indic, Devanagari, ...) become 0-9.
+// - The slot being typed into is marked data-active="caret" (empty, shows the caret) or data-active="char"
+//   (its character is selected, so typing replaces it). This runs on the client, so it keeps up with fast typing.
+// - Clicking a slot, the arrow keys, Home and End move between slots instead of the caret moving through
+//   the hidden text; Backspace and Delete keep their native behaviour.
+// - A read-only code marks no slot: nothing can be typed, so a caret would mislead. Its keyboard focus ring is
+//   drawn around the whole field by the theme instead.
+globalThis.twOtp = {
+    // Turns a digit of any script into '0'-'9': Unicode lays every script's digits out as consecutive runs of ten,
+    // starting at zero, so the digit is its distance from the start of its run, modulo ten.
+    _digit: function (character) {
+        if (!/\p{Nd}/u.test(character)) return null;
+        const codePoint = character.codePointAt(0);
+        let offset = 0;
+        while (/\p{Nd}/u.test(String.fromCodePoint(codePoint - offset - 1))) offset++;
+        return String(offset % 10);
+    },
+
+    _filter: function (value, characters, length) {
+        let code = '';
+        for (const character of value || '') {
+            if (code.length >= length) break;
+
+            if (characters !== 'letters') {
+                const digit = globalThis.twOtp._digit(character);
+                if (digit !== null) {
+                    code += digit;
+                    continue;
+                }
+            }
+
+            if (characters !== 'digits' && /^[A-Za-z]$/.test(character)) code += character;
+        }
+        return code;
+    },
+
+    // Selects the character in slot `index` so typing replaces it, or puts the caret in the first empty slot.
+    // A full code with the caret past its end selects the last character instead, since nothing can be added.
+    _place: function (el, index) {
+        const length = el.__twOtpState.length;
+        const filled = el.value.length;
+        const target = Math.max(0, Math.min(index, filled));
+
+        if (target < filled) {
+            el.setSelectionRange(target, target + 1);
+        } else if (filled >= length) {
+            el.setSelectionRange(length - 1, length);
+        } else {
+            el.setSelectionRange(filled, filled);
+        }
+    },
+
+    // The slot range to mark, as [from, to, caret]; from is -1 when no slot is marked.
+    _active: function (filled, length, start, end, focused) {
+        if (!focused || length < 1) return [-1, -1, false];
+
+        if (start === end) {
+            const index = Math.min(start, length - 1);
+            return [index, index, start >= filled && filled < length];
+        }
+
+        return [start, Math.min(end, length) - 1, false];
+    },
+
+    render: function (el) {
+        const state = el?.__twOtpState;
+        if (!state) return;
+
+        const root = el.closest('[data-tw-otp]');
+        if (!root) return;
+
+        // While a pointer is pressed the browser's own caret is where it landed, not where the click will put it,
+        // so marking it would flash the wrong slot.
+        if (el.__twOtpPointer) return;
+
+        const focused = document.activeElement === el && !el.disabled && !el.readOnly;
+        const filled = el.value.length;
+        const start = el.selectionStart ?? filled;
+        const end = el.selectionEnd ?? filled;
+        const [from, to, caret] = globalThis.twOtp._active(filled, state.length, start, end, focused);
+        const mode = caret ? 'caret' : 'char';
+
+        root.querySelectorAll('[data-otp-slot]').forEach((slot, i) => {
+            if (i >= from && i <= to) {
+                slot.setAttribute('data-active', mode);
+            } else {
+                slot.removeAttribute('data-active');
+            }
+        });
+    },
+
+    // The slot under a pointer: the one it is over, or else the nearest.
+    _slotAt: function (el, clientX) {
+        const root = el.closest('[data-tw-otp]');
+        const slots = root ? Array.from(root.querySelectorAll('[data-otp-slot]')) : [];
+        let nearest = 0;
+        let nearestDistance = Infinity;
+
+        slots.forEach((slot, i) => {
+            const rect = slot.getBoundingClientRect();
+            const distance = clientX < rect.left ? rect.left - clientX : clientX > rect.right ? clientX - rect.right : 0;
+            if (distance < nearestDistance) {
+                nearest = i;
+                nearestDistance = distance;
+            }
+        });
+
+        return nearest;
+    },
+
+    // Writes a filtered value, keeping the caret after the characters that were already before it.
+    _apply: function (el, raw, caret) {
+        const state = el.__twOtpState;
+        const value = globalThis.twOtp._filter(raw, state.characters, state.length);
+        const position = globalThis.twOtp._filter(raw.slice(0, caret), state.characters, state.length).length;
+        if (el.value !== value) el.value = value;
+        el.setSelectionRange(position, position);
+        return position;
+    },
+
+    attach: function (el, characters, length) {
+        if (!el) return;
+        globalThis.twOtp.update(el, characters, length);
+        if (el.__twOtp) return;
+
+        const twOtp = globalThis.twOtp;
+        const render = () => twOtp.render(el);
+        const releasePointer = function () {
+            el.__twOtpPointer = false;
+        };
+
+        const handlers = {
+            input: function (e) {
+                if (e.isComposing) return;
+                const position = twOtp._apply(el, el.value, el.selectionStart ?? el.value.length);
+
+                // Typing over a filled slot moves on to select the next character, so a code can be corrected
+                // by typing straight over it. Deleting leaves the caret where it is.
+                if (e.inputType?.startsWith('insert') && position < el.value.length) {
+                    el.setSelectionRange(position, position + 1);
+                }
+                render();
+            },
+
+            paste: function (e) {
+                const pasted = e.clipboardData?.getData('text') ?? '';
+                const state = el.__twOtpState;
+                const code = twOtp._filter(pasted, state.characters, state.length);
+                e.preventDefault();
+                if (el.readOnly || !code) return;
+
+                // A whole code replaces what is there; a part of one goes in at the selection.
+                const start = el.selectionStart ?? el.value.length;
+                const end = el.selectionEnd ?? el.value.length;
+                const raw = code.length >= state.length ? code : el.value.slice(0, start) + code + el.value.slice(end);
+                const caret = code.length >= state.length ? code.length : start + code.length;
+
+                twOtp._apply(el, raw, caret);
+                el.dispatchEvent(new Event('input', { bubbles: true }));
+            },
+
+            keydown: function (e) {
+                if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || el.readOnly) return;
+
+                const start = el.selectionStart ?? el.value.length;
+                let target;
+
+                if (e.key === 'ArrowLeft') target = start - 1;
+                else if (e.key === 'ArrowRight') target = start + 1;
+                else if (e.key === 'Home') target = 0;
+                else if (e.key === 'End') target = el.value.length;
+                else return;
+
+                e.preventDefault();
+                twOtp._place(el, Math.max(target, 0));
+                render();
+            },
+
+            pointerdown: function () {
+                el.__twOtpPointer = true;
+            },
+
+            // A press that never becomes a click, such as a drag off the field, still has to let go.
+            pointerup: function () {
+                setTimeout(function () {
+                    if (!el.__twOtpPointer) return;
+                    releasePointer();
+                    render();
+                }, 0);
+            },
+
+            pointercancel: function () {
+                releasePointer();
+                render();
+            },
+
+            click: function (e) {
+                releasePointer();
+                if (!el.readOnly) twOtp._place(el, twOtp._slotAt(el, e.clientX));
+                render();
+            },
+
+            focus: function () {
+                // Focus from the keyboard carries on where the code ends; a click places the caret itself.
+                if (el.__twOtpPointer || el.readOnly) return render();
+
+                twOtp._place(el, el.value.length);
+                render();
+
+                // Some browsers select all of a field's text once keyboard focus has landed; undo that.
+                setTimeout(function () {
+                    const all = el.selectionStart === 0 && el.selectionEnd === el.value.length && el.value.length > 1;
+                    if (document.activeElement === el && all) {
+                        twOtp._place(el, el.value.length);
+                        render();
+                    }
+                }, 0);
+            },
+
+            blur: render,
+            select: render,
+            selectionchange: render,
+            keyup: render
+        };
+
+        // Not every browser fires selectionchange on the input itself, so the document's is watched too.
+        const documentSelection = function () {
+            if (document.activeElement === el) render();
+        };
+
+        for (const [type, handler] of Object.entries(handlers)) el.addEventListener(type, handler);
+        document.addEventListener('selectionchange', documentSelection);
+        el.__twOtp = handlers;
+        el.__twOtpDocumentSelection = documentSelection;
+        render();
+    },
+
+    update: function (el, characters, length) {
+        if (!el) return;
+        el.__twOtpState = {
+            characters: characters || 'digits',
+            length: Math.max(1, length | 0)
+        };
+        if (el.__twOtp) globalThis.twOtp.render(el);
+    },
+
+    // Re-marks the active slot after the value was changed from .NET rather than by the user.
+    sync: function (el) {
+        globalThis.twOtp.render(el);
+    },
+
+    detach: function (el) {
+        if (!el?.__twOtp) return;
+        for (const [type, handler] of Object.entries(el.__twOtp)) el.removeEventListener(type, handler);
+        document.removeEventListener('selectionchange', el.__twOtpDocumentSelection);
+        delete el.__twOtp;
+        delete el.__twOtpDocumentSelection;
+        delete el.__twOtpPointer;
+        delete el.__twOtpState;
+    }
+};
+
 // Tabs: prevents native scroll for the WAI-ARIA APG tablist navigation keys (arrows, Home, End)
 // without ever preventDefault-ing Tab, whose default action (moving focus out) must stay intact.
 // Runs alongside Blazor's own keydown binding (which does the actual tab-switching in C#); a

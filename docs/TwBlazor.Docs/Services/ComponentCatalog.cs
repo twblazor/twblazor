@@ -110,13 +110,22 @@ internal static class ComponentCatalog
             ?? throw new InvalidOperationException("Embedded resource 'components.json' was not found.");
 
         var loaded = JsonSerializer.Deserialize<List<ComponentCategory>>(stream, JsonSerializerOptions.Web) ?? [];
+        InheritIsNew(loaded);
 
-        foreach (var category in loaded)
+        return loaded;
+    }
+
+    /// <summary>
+    /// Marks every entry of a new category or group as new too, so a whole section is flagged once in
+    /// <c>components.json</c> instead of on every entry.
+    /// </summary>
+    /// <param name="categories">The categories as read from <c>components.json</c>.</param>
+    internal static void InheritIsNew(List<ComponentCategory> categories)
+    {
+        foreach (var category in categories)
         {
             InheritIsNew(category.Items, category.IsNew);
         }
-
-        return loaded;
     }
 
     private static void InheritIsNew(List<ComponentEntry> entries, bool parentIsNew)
