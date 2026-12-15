@@ -744,6 +744,18 @@
   <data name="Rating_ReadOnly" xml:space="preserve">
     <value>امتیاز {0} از {1}</value>
   </data>
+  <data name="Otp_Label" xml:space="preserve">
+    <value>کد تأیید</value>
+  </data>
+  <data name="Otp_DigitsHint" xml:space="preserve">
+    <value>کد {0} رقمی</value>
+  </data>
+  <data name="Otp_LettersHint" xml:space="preserve">
+    <value>کد {0} حرفی</value>
+  </data>
+  <data name="Otp_CharactersHint" xml:space="preserve">
+    <value>کد {0} نویسه‌ای</value>
+  </data>
   <data name="Numeric_Increase" xml:space="preserve">
     <value>افزایش مقدار</value>
   </data>

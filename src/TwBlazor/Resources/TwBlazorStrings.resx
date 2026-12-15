@@ -892,6 +892,22 @@
     <value>Rated {0} out of {1}</value>
     <comment>{0} = the rating, for example 3.5. {1} = the highest rating, for example 5. Read out for a rating that cannot be changed.</comment>
   </data>
+  <data name="Otp_Label" xml:space="preserve">
+    <value>Verification code</value>
+    <comment>Read out as the name of a one-time code input, such as a code sent by text message, when the page gives it no label.</comment>
+  </data>
+  <data name="Otp_DigitsHint" xml:space="preserve">
+    <value>{0}-digit code</value>
+    <comment>{0} = how many digits the code has, for example 6. Read out with a one-time code input to say how long the code is.</comment>
+  </data>
+  <data name="Otp_LettersHint" xml:space="preserve">
+    <value>{0}-letter code</value>
+    <comment>{0} = how many letters the code has, for example 6. Read out with a one-time code input to say how long the code is.</comment>
+  </data>
+  <data name="Otp_CharactersHint" xml:space="preserve">
+    <value>{0}-character code</value>
+    <comment>{0} = how many letters and digits the code has, for example 6. Read out with a one-time code input to say how long the code is.</comment>
+  </data>
   <data name="Numeric_Increase" xml:space="preserve">
     <value>Increase value</value>
     <comment>Read out for the button that raises a numeric field's value by one step.</comment>

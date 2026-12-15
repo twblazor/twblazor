@@ -738,6 +738,18 @@
   <data name="Rating_ReadOnly" xml:space="preserve">
     <value>Rating {0} saka {1}</value>
   </data>
+  <data name="Otp_Label" xml:space="preserve">
+    <value>Kode verifikasi</value>
+  </data>
+  <data name="Otp_DigitsHint" xml:space="preserve">
+    <value>Kode {0} digit</value>
+  </data>
+  <data name="Otp_LettersHint" xml:space="preserve">
+    <value>Kode {0} aksara</value>
+  </data>
+  <data name="Otp_CharactersHint" xml:space="preserve">
+    <value>Kode {0} karakter</value>
+  </data>
   <data name="Numeric_Increase" xml:space="preserve">
     <value>Tambah nilai</value>
   </data>

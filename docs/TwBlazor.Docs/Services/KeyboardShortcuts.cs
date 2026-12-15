@@ -282,6 +282,17 @@ internal static class KeyboardShortcuts
             Key("Moves the caret through the text.", left, right, home, end),
             Key("Commits the typed value, when the field binds on change.", enter)),
 
+        ["/otp"] = Guide(
+            "A one-time code input is a single text field drawn as a row of slots, so it is one Tab stop and screen readers "
+            + "announce one field along with how long the code is. The slots stay in left to right order in a right to left layout, "
+            + "since codes are read that way in every language. A read-only code is still a Tab stop, with one focus ring around the whole code.",
+            Key("Moves focus into the field, after the last character typed, or out of it.", tab, shiftTab),
+            Key("Fills the active slot and moves on to the next. Over a filled slot, replaces its character. Characters the code does not allow are ignored.", "Any character"),
+            Key("Moves to the previous or next slot and selects its character, so typing replaces it.", left, right),
+            Key("Moves to the first slot, or to the first empty slot.", home, end),
+            Key("Deletes the character before the caret, or the selected character, and moves back.", backspace),
+            Key("Pastes a code. Spaces, dashes and other characters the code does not allow are dropped.", "Ctrl + V")),
+
         ["/tag-input"] = Guide(
             "Each tag is a chip in a list before the text field. The arrow keys move between the tags, so Tab stops only on the text field, and the remove buttons are not Tab stops. Additions and removals are announced to screen readers.",
             Key("Moves focus into or out of the field.", tab, shiftTab),

@@ -738,6 +738,18 @@
   <data name="Rating_ReadOnly" xml:space="preserve">
     <value>Được đánh giá {0} trên {1}</value>
   </data>
+  <data name="Otp_Label" xml:space="preserve">
+    <value>Mã xác minh</value>
+  </data>
+  <data name="Otp_DigitsHint" xml:space="preserve">
+    <value>Mã gồm {0} chữ số</value>
+  </data>
+  <data name="Otp_LettersHint" xml:space="preserve">
+    <value>Mã gồm {0} chữ cái</value>
+  </data>
+  <data name="Otp_CharactersHint" xml:space="preserve">
+    <value>Mã gồm {0} ký tự</value>
+  </data>
   <data name="Numeric_Increase" xml:space="preserve">
     <value>Tăng giá trị</value>
   </data>

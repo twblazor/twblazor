@@ -741,6 +741,18 @@
   <data name="Rating_ReadOnly" xml:space="preserve">
     <value>Puan: {1} üzerinden {0}</value>
   </data>
+  <data name="Otp_Label" xml:space="preserve">
+    <value>Doğrulama kodu</value>
+  </data>
+  <data name="Otp_DigitsHint" xml:space="preserve">
+    <value>{0} haneli kod</value>
+  </data>
+  <data name="Otp_LettersHint" xml:space="preserve">
+    <value>{0} harfli kod</value>
+  </data>
+  <data name="Otp_CharactersHint" xml:space="preserve">
+    <value>{0} karakterli kod</value>
+  </data>
   <data name="Numeric_Increase" xml:space="preserve">
     <value>Değeri artır</value>
   </data>

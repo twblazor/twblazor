@@ -1,0 +1,165 @@
+@page "/otp"
+@using System.ComponentModel.DataAnnotations
+
+<PageContainer Title="TwOtp" Path="/otp" Beta Description="TwOtp is a Blazor one-time code input with one slot per character, paste and SMS autofill support, grouping, masking and full keyboard support." ThemeType="typeof(TwOtpTheme)">
+    <PageCard Title="Basic usage">
+        <Description>Bind the code with <code>@@bind-Value</code>. Typing moves on to the next slot by itself, and pasting a code fills every slot at once. The slots are drawn over a single native text input, so the field is one Tab stop, screen readers announce one field and how long the code is, and phones offer a code they have just received by text message.</Description>
+
+        <CodeExample Name="OtpBasic" CSharpName="OtpBasicCode">
+            <TwOtp Label="Verification code" @bind-Value="basicCode" />
+            <p class="mt-2 text-sm text-gray-600 dark:text-gray-400">Value: <strong>@(string.IsNullOrEmpty(basicCode) ? "(empty)" : basicCode)</strong></p>
+        </CodeExample>
+    </PageCard>
+
+    <PageCard Title="Completing the code">
+        <Description><code>OnComplete</code> runs with the code as soon as its last slot is filled, by typing, pasting or autofill, so the code can be checked without a submit button. Try <code>123456</code>, then any other code.</Description>
+
+        <CodeExample Name="OtpComplete" CSharpName="OtpCompleteCode">
+            <div class="space-y-3">
+                <TwOtp Label="Enter the code we sent to your phone"
+                       @bind-Value="completeCode"
+                       @bind-Value:after="ResetVerification"
+                       OnComplete="@VerifyAsync"
+                       Invalid="@(verified == false)"
+                       ErrorMessage="That code is not right. Check the message and try again." />
+                <div role="status">
+                    @if (verified == true)
+                    {
+                        <TwAlert Color="Color.Success" Text="Code verified." />
+                    }
+                </div>
+            </div>
+        </CodeExample>
+    </PageCard>
+
+    <PageCard Title="Length and groups">
+        <Description><code>Length</code> sets how many characters the code has, and so how many slots there are (6 by default). <code>GroupSize</code> splits the slots into groups with a dash between them, which makes a long code easier to copy from a message.</Description>
+
+        <CodeExample Name="OtpLength" CSharpName="OtpLengthCode">
+            <div class="space-y-6">
+                <TwOtp Label="Four-digit PIN" Length="4" @bind-Value="shortCode" />
+                <TwOtp Label="Six digits in two groups" GroupSize="3" @bind-Value="groupedCode" />
+                <TwOtp Label="Eight digits in two groups" Length="8" GroupSize="4" Size="Size.Sm" @bind-Value="longCode" />
+            </div>
+        </CodeExample>
+    </PageCard>
+
+    <PageCard Title="Letters and digits">
+        <Description><code>Characters</code> picks what the code is made of: <code>Digits</code> (the default, which brings up a number pad on phones), <code>Letters</code> or <code>Alphanumeric</code>. Anything else is dropped as it is typed or pasted, so pasting <code>ab-12 cd</code> into an alphanumeric code gives <code>ab12cd</code>. Digits typed on an Arabic, Persian or Hindi keyboard become 0 to 9.</Description>
+
+        <CodeExample Name="OtpCharacters" CSharpName="OtpCharactersCode">
+            <div class="space-y-6">
+                <TwOtp Label="Recovery code" Characters="OtpCharacters.Alphanumeric" GroupSize="3" @bind-Value="recoveryCode" />
+                <TwOtp Label="Letters only" Characters="OtpCharacters.Letters" Length="5" @bind-Value="letterCode" />
+            </div>
+        </CodeExample>
+    </PageCard>
+
+    <PageCard Title="Masked">
+        <Description>Set <code>Masked</code> to show each character as a dot, as for a PIN. The native input becomes a password field, so screen readers do not read the code aloud either.</Description>
+
+        <CodeExample Name="OtpMasked" CSharpName="OtpMaskedCode">
+            <TwOtp Label="PIN" Length="4" Masked @bind-Value="pin" />
+        </CodeExample>
+    </PageCard>
+
+    <PageCard Title="Sizes and rounding">
+        <Description>Use <code>Size</code> to pick small, medium (the default) or large slots. The medium slots are 44 pixels wide, a comfortable target for a finger. <code>Rounded</code> follows the theme, and <code>Rounded.Full</code> draws round slots.</Description>
+
+        <CodeExample Name="OtpSizes" CSharpName="OtpSizesCode">
+            <div class="space-y-6">
+                <TwOtp Label="Small" Size="Size.Sm" Length="4" @bind-Value="sizeCode" />
+                <TwOtp Label="Medium" Size="Size.Md" Length="4" @bind-Value="sizeCode" />
+                <TwOtp Label="Large" Size="Size.Lg" Length="4" @bind-Value="sizeCode" />
+                <TwOtp Label="Round slots" Length="4" Rounded="Rounded.Full" @bind-Value="sizeCode" />
+            </div>
+        </CodeExample>
+    </PageCard>
+
+    <PageCard Title="Disabled & readonly">
+        <Description><code>Disabled</code> dims the slots and takes the field out of the tab order. <code>ReadOnly</code> keeps the code readable and focusable, but it cannot be changed: no slot is highlighted and no caret is drawn, and reaching it with the keyboard draws one focus ring around the whole code.</Description>
+
+        <CodeExample Name="OtpDisabledReadonly" CSharpName="OtpDisabledReadonlyCode">
+            <div class="space-y-6">
+                <TwOtp Label="Disabled" Value="482" Disabled />
+                <TwOtp Label="Readonly" Value="905173" ReadOnly />
+            </div>
+        </CodeExample>
+    </PageCard>
+
+    <PageCard Title="Forms and validation">
+        <Description>Inside a <code>TwForm</code> or <code>EditForm</code>, a code bound with <code>@@bind-Value</code> is validated like any other field, and its message is tied to the input with <code>aria-describedby</code>. Set <code>Required</code> and <code>Name</code> for a plain HTML form.</Description>
+
+        <CodeExample Name="OtpForm" CSharpName="OtpFormCode">
+            <TwForm Model="@signIn" OnValidSubmit="@SignIn">
+                <div class="space-y-4">
+                    <TwOtp Label="Authenticator code" @bind-Value="signIn.Code" Required Name="code" />
+                    <div>
+                        <TwButton Type="submit" Variant="ButtonVariant.Filled" Color="Color.Primary" Label="Verify" />
+                    </div>
+                    @if (signedIn)
+                    {
+                        <p role="status" class="text-sm text-green-800 dark:text-green-300">Code accepted. You are signed in.</p>
+                    }
+                </div>
+            </TwForm>
+        </CodeExample>
+    </PageCard>
+</PageContainer>
+
+@code {
+    #region CodeExample OtpBasicCode
+    private string basicCode = string.Empty;
+    #endregion
+
+    #region CodeExample OtpCompleteCode
+    private string completeCode = string.Empty;
+    private bool? verified;
+
+    private void ResetVerification()
+    {
+        if (completeCode.Length < 6)
+            verified = null;
+    }
+
+    private async Task VerifyAsync(string code)
+    {
+        // Stand-in for a call to your server.
+        await Task.Delay(300);
+        verified = code == "123456";
+    }
+    #endregion
+
+    #region CodeExample OtpLengthCode
+    private string shortCode = string.Empty;
+    private string groupedCode = string.Empty;
+    private string longCode = string.Empty;
+    #endregion
+
+    #region CodeExample OtpCharactersCode
+    private string recoveryCode = string.Empty;
+    private string letterCode = string.Empty;
+    #endregion
+
+    #region CodeExample OtpMaskedCode
+    private string pin = string.Empty;
+    #endregion
+
+    #region CodeExample OtpSizesCode
+    private string sizeCode = "27";
+    #endregion
+
+    #region CodeExample OtpFormCode
+    private readonly SignInModel signIn = new();
+    private bool signedIn;
+
+    private void SignIn() => signedIn = true;
+
+    private sealed class SignInModel
+    {
+        [Required(ErrorMessage = "Enter the code from your authenticator app.")]
+        [StringLength(6, MinimumLength = 6, ErrorMessage = "Enter all 6 digits of the code.")]
+        public string Code { get; set; } = string.Empty;
+    }
+    #endregion
+}
