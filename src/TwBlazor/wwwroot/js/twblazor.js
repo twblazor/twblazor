@@ -1188,7 +1188,7 @@ globalThis.twOtp = {
         if (!el) return;
         el.__twOtpState = {
             characters: characters || 'digits',
-            length: Math.max(1, length | 0)
+            length: Math.max(1, Math.trunc(length) || 0)
         };
         if (el.__twOtp) globalThis.twOtp.render(el);
     },

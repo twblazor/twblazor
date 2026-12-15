@@ -357,5 +357,6 @@ public partial class TwOtp : TwBlazorInputComponentBase
         }
 
         await base.DisposeAsync();
+        GC.SuppressFinalize(this);
     }
 }
