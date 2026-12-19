@@ -102,7 +102,7 @@ public partial class LlmsTxtTests
     {
         var routes = _generated.Value.Routes.Select(r => r.Route).ToHashSet(StringComparer.Ordinal);
         var files = generatedOutput.Pages.Keys.Select(path => "/" + path)
-            .Concat(["/llms.txt", "/llms-full.txt", $"/skills/{LlmsGenerator.SkillsBundleName}.zip"])
+            .Concat(["/llms.txt", "/llms-full.txt", $"/skills/{LlmsGenerator.SkillsBundleName}.zip", $"/skills/{LlmsGenerator.SkillManifestName}"])
             .Concat(generatedOutput.Skills.Select(s => $"/skills/{s.Name}/SKILL.md"))
             .ToHashSet(StringComparer.Ordinal);
 
@@ -194,7 +194,11 @@ public partial class LlmsTxtTests
             Assert.Equal("---", lines[0]);
             Assert.Equal($"name: {skill.Name}", lines[1]);
             Assert.StartsWith("description: \"", lines[2]);
-            Assert.Equal("---", lines[3]);
+            Assert.Equal("metadata:", lines[3]);
+            Assert.Matches(@"^  version: ""\d+\.\d+\.\d+[^""]*""$", lines[4]);
+            Assert.Equal($"  revision: \"{skill.Revision}\"", lines[5]);
+            Assert.Equal("---", lines[6]);
+            Assert.Contains("## Check for updates", skill.Files["SKILL.md"]);
             Assert.InRange(skill.Description.Length, 1, LlmsGenerator.MaxSkillDescriptionLength);
             Assert.DoesNotContain("{{", skill.Files["SKILL.md"]);
         });

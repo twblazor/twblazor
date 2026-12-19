@@ -212,8 +212,9 @@ static class Program
             Console.WriteLine($"Generated: llms.txt, llms-full.txt and {output.Pages.Count} Markdown pages in {wwwroot}");
 
             WriteSkills(skillsRoot, output.Skills);
+            File.WriteAllText(Path.Combine(skillsRoot, LlmsGenerator.SkillManifestName), output.SkillManifest);
             File.WriteAllText(Path.Combine(Paths.GeneratedPath, "AgentSkills.cs"), CodeGenerator.GenerateAgentSkillsClass(output.Skills));
-            Console.WriteLine($"Generated: {output.Skills.Count} agent skills and their zips in {skillsRoot}");
+            Console.WriteLine($"Generated: {output.Skills.Count} agent skills, their zips and {LlmsGenerator.SkillManifestName} in {skillsRoot}");
 
             return true;
         }
