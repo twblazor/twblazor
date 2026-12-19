@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Components.Web;
 using Microsoft.JSInterop;
 using System.Linq.Expressions;
 using System.Text;
+using TwBlazor.Extensions;
 
 namespace TwBlazor.Components;
 
@@ -429,22 +430,9 @@ public partial class TwMaskedInput : TwBlazorTextInputComponentBase
             return;
         }
 
-        try
-        {
-            await jsRuntime.InvokeVoidAsync("twMaskedInput.detach", textfield.InputRef);
-        }
-        catch (JSDisconnectedException)
-        {
-            // The circuit is already gone; nothing left to clean up.
-        }
-        catch (InvalidOperationException)
-        {
-            // JS interop unavailable during teardown; safe to ignore.
-        }
-        finally
-        {
-            GC.SuppressFinalize(this);
-        }
+        await jsRuntime.TryInvokeVoidAsync("twMaskedInput.detach", textfield.InputRef);
+
+        GC.SuppressFinalize(this);
     }
 
     /// <summary>

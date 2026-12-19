@@ -10,6 +10,7 @@ using System.Linq.Expressions;
 using System.Text;
 using TwBlazor.Configuration.Components;
 using TwBlazor.Enums;
+using TwBlazor.Extensions;
 using TwBlazor.Localization;
 using TwBlazor.Utilities;
 
@@ -778,22 +779,9 @@ public partial class TwNumeric<T> : TwBlazorTextInputComponentBase
             return;
         }
 
-        try
-        {
-            await jsRuntime.InvokeVoidAsync("twNumeric.detach", textfield.InputRef);
-        }
-        catch (JSDisconnectedException)
-        {
-            // The circuit is already gone; nothing left to clean up.
-        }
-        catch (InvalidOperationException)
-        {
-            // JS interop unavailable during teardown; safe to ignore.
-        }
-        finally
-        {
-            GC.SuppressFinalize(this);
-        }
+        await jsRuntime.TryInvokeVoidAsync("twNumeric.detach", textfield.InputRef);
+
+        GC.SuppressFinalize(this);
     }
 
     // The +/- buttons sit inside the field, so they are one step tighter than the field's own corners.

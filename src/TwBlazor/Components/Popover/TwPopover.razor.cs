@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
 using TwBlazor.Configuration.Components;
 using TwBlazor.Enums;
+using TwBlazor.Extensions;
 using TwBlazor.Models;
 using TwBlazor.Utilities;
 
@@ -300,21 +301,8 @@ public partial class TwPopover : TwBlazorComponentBase, IAsyncDisposable
         await InvokeScriptAsync("twPopover.close", rootRef, panelRef);
     }
 
-    private async Task InvokeScriptAsync(string identifier, params object?[] args)
-    {
-        try
-        {
-            await jsRuntime.InvokeVoidAsync(identifier, args);
-        }
-        catch (JSDisconnectedException)
-        {
-            // The circuit disconnected before the script could run.
-        }
-        catch (InvalidOperationException)
-        {
-            // JS interop is not available (prerendering).
-        }
-    }
+    private async Task InvokeScriptAsync(string identifier, params object?[] args) =>
+        await jsRuntime.TryInvokeVoidAsync(identifier, args);
 
     /// <summary>
     /// Removes the popover's listeners and releases the reference the script held to it.

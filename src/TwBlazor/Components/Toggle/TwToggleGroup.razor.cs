@@ -7,6 +7,7 @@ using Microsoft.JSInterop;
 using TwBlazor.Builders;
 using TwBlazor.Configuration.Components;
 using TwBlazor.Enums;
+using TwBlazor.Extensions;
 using TwBlazor.Utilities;
 using Color = TwBlazor.Enums.Color;
 
@@ -389,24 +390,11 @@ public partial class TwToggleGroup<T> : TwBlazorComponentBase, IAsyncDisposable
     /// </summary>
     public async ValueTask DisposeAsync()
     {
-        try
+        if (keydownGuardRegistered)
         {
-            if (keydownGuardRegistered)
-            {
-                await jsRuntime.InvokeVoidAsync("twTabs.unregisterKeydownGuard", groupElement);
-            }
+            await jsRuntime.TryInvokeVoidAsync("twTabs.unregisterKeydownGuard", groupElement);
         }
-        catch (JSDisconnectedException)
-        {
-            // The circuit is already gone; nothing left to clean up.
-        }
-        catch (InvalidOperationException)
-        {
-            // JS interop unavailable during teardown (e.g. prerendering); safe to ignore.
-        }
-        finally
-        {
-            GC.SuppressFinalize(this);
-        }
+
+        GC.SuppressFinalize(this);
     }
 }
