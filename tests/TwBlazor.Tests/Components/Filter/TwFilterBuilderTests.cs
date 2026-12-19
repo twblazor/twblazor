@@ -36,7 +36,7 @@ public class TwFilterBuilderTests : TwBlazorTestBase
     private string? LastFocused() =>
         TestContext.JSInterop.Invocations.LastOrDefault(i => i.Identifier == "twFocus.focusById").Arguments?[0] as string;
 
-    private string Status(IRenderedComponent<TwFilterBuilder> cut) => cut.Find("[role='status']").TextContent;
+    private static string Status(IRenderedComponent<TwFilterBuilder> cut) => cut.Find("[role='status']").TextContent;
 
     /// <summary>
     /// The id of a condition's or group's fields: the builder numbers them as it first renders them.

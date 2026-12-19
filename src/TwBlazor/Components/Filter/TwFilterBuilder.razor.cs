@@ -172,7 +172,10 @@ public partial class TwFilterBuilder : TwFilterComponentBase
 
         Value ??= new FilterGroup();
         Fields ??= [];
+        // The suggested [with(StringComparer.Ordinal)] form needs C# 15, which the net10.0 build does not have.
+#pragma warning disable IDE0028
         fieldInfos = new Dictionary<string, FieldInfo>(StringComparer.Ordinal);
+#pragma warning restore IDE0028
         foreach (var field in Fields)
         {
             var type = field.Type == FilterType.Auto ? FilterType.Text : field.Type;
