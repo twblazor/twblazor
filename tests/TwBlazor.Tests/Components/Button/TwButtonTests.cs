@@ -1092,4 +1092,33 @@ public class TwButtonTests : TwBlazorTestBase
         Assert.Contains("py-1", classes);
         Assert.Contains("text-center", classes);
     }
+
+    [Fact]
+    public void TwButton_IconOnly_KeepsTheIconCentred_WithNoGap()
+    {
+        var cut = TestContext.Render<TwButton>(parameters => parameters
+            .Add(p => p.IconButton, true)
+            .Add(p => p.StartIcon, Icons.X_Lg)
+            .Add(p => p.EndIcon, Icons.X_Lg)
+            .Add(p => p.AriaLabel, "Remove"));
+
+        Assert.All(cut.FindAll("i"), icon =>
+        {
+            Assert.DoesNotContain("me-2", icon.ClassList);
+            Assert.DoesNotContain("ms-2", icon.ClassList);
+        });
+    }
+
+    [Fact]
+    public void TwButton_WithALabel_SpacesItsIconsFromTheText()
+    {
+        var cut = TestContext.Render<TwButton>(parameters => parameters
+            .Add(p => p.Label, "Add")
+            .Add(p => p.StartIcon, Icons.Plus_Lg)
+            .Add(p => p.EndIcon, Icons.Plus_Lg));
+
+        var icons = cut.FindAll("i");
+        Assert.Contains("me-2", icons[0].ClassList);
+        Assert.Contains("ms-2", icons[1].ClassList);
+    }
 }

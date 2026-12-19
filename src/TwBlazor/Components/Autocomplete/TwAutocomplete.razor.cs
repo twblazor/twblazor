@@ -377,18 +377,7 @@ public partial class TwAutocomplete<T> : TwPopoverPickerComponentBase
     {
         CancelSearch();
 
-        try
-        {
-            await JSRuntime.InvokeVoidAsync("twAutocomplete.detach", inputRef);
-        }
-        catch (JSDisconnectedException)
-        {
-            // The circuit is gone, and the listeners with it.
-        }
-        catch (InvalidOperationException)
-        {
-            // JS interop is unavailable during teardown (e.g. prerendering).
-        }
+        await JSRuntime.TryInvokeVoidAsync("twAutocomplete.detach", inputRef);
 
         autocompleteDotNetRef?.Dispose();
         autocompleteDotNetRef = null;

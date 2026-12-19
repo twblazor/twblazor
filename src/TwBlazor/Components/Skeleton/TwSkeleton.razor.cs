@@ -6,6 +6,7 @@ using Microsoft.JSInterop;
 using System.Globalization;
 using TwBlazor.Configuration.Components;
 using TwBlazor.Enums;
+using TwBlazor.Extensions;
 using TwBlazor.Localization;
 using TwBlazor.Models;
 using TwBlazor.Utilities;
@@ -178,18 +179,7 @@ public partial class TwSkeleton : TwBlazorComponentBase, IAsyncDisposable
         isObserving = false;
         measuredRects = [];
 
-        try
-        {
-            await jSRuntime.InvokeVoidAsync("twSkeleton.unobserve", measureRef);
-        }
-        catch (JSDisconnectedException)
-        {
-            // The circuit is already gone; nothing left to clean up.
-        }
-        catch (InvalidOperationException)
-        {
-            // JS interop unavailable during teardown (e.g. prerendering); safe to ignore.
-        }
+        await jSRuntime.TryInvokeVoidAsync("twSkeleton.unobserve", measureRef);
     }
 
     /// <summary>
@@ -211,18 +201,7 @@ public partial class TwSkeleton : TwBlazorComponentBase, IAsyncDisposable
     {
         if (isObserving)
         {
-            try
-            {
-                await jSRuntime.InvokeVoidAsync("twSkeleton.unobserve", measureRef);
-            }
-            catch (JSDisconnectedException)
-            {
-                // The circuit is already gone; nothing left to clean up.
-            }
-            catch (InvalidOperationException)
-            {
-                // JS interop unavailable during teardown (e.g. prerendering); safe to ignore.
-            }
+            await jSRuntime.TryInvokeVoidAsync("twSkeleton.unobserve", measureRef);
         }
 
         selfReference?.Dispose();

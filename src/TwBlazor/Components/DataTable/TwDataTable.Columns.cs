@@ -4,6 +4,7 @@
 using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
 using TwBlazor.Enums;
+using TwBlazor.Extensions;
 using TwBlazor.Localization;
 using TwBlazor.Utilities;
 
@@ -314,21 +315,8 @@ public partial class TwDataTable<TItem> : IAsyncDisposable
         }
     }
 
-    private async Task InvokeScriptAsync(string identifier, params object?[] args)
-    {
-        try
-        {
-            await jsRuntime.InvokeVoidAsync(identifier, args);
-        }
-        catch (JSDisconnectedException)
-        {
-            // The circuit disconnected before the script could run.
-        }
-        catch (InvalidOperationException)
-        {
-            // JS interop is not available (prerendering).
-        }
-    }
+    private async Task InvokeScriptAsync(string identifier, params object?[] args) =>
+        await jsRuntime.TryInvokeVoidAsync(identifier, args);
 
     /// <summary>
     /// Removes the listeners the table registered for an open filter or an edited row, and releases the reference

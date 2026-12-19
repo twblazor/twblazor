@@ -127,6 +127,18 @@ public static class TwStrings
     /// <summary>The key for "Rated {0} out of {1}", the accessible name of a read-only rating.</summary>
     public const string Rating_ReadOnly = "Rating_ReadOnly";
 
+    /// <summary>The key for "Verification code", the accessible name of a one-time code input that has no label.</summary>
+    public const string Otp_Label = "Otp_Label";
+
+    /// <summary>The key for "{0}-digit code", read out with a one-time code input of digits to say how long it is.</summary>
+    public const string Otp_DigitsHint = "Otp_DigitsHint";
+
+    /// <summary>The key for "{0}-letter code", read out with a one-time code input of letters to say how long it is.</summary>
+    public const string Otp_LettersHint = "Otp_LettersHint";
+
+    /// <summary>The key for "{0}-character code", read out with a one-time code input of letters and digits to say how long it is.</summary>
+    public const string Otp_CharactersHint = "Otp_CharactersHint";
+
     /// <summary>The key for "Increase value", the accessible name of a numeric field's increase button.</summary>
     public const string Numeric_Increase = "Numeric_Increase";
 
@@ -1541,4 +1553,67 @@ public static class TwStrings
 
     /// <summary>The key for "Search values". Label of the field that narrows the list of values in a table column filter.</summary>
     public const string Spreadsheet_SearchValues = "Spreadsheet_SearchValues";
+
+    /// <summary>The key for "Comparison". Label of the list that picks how a filter condition compares, such as "contains".</summary>
+    public const string Filter_Comparison = "Filter_Comparison";
+
+    /// <summary>The key for "Value". Label of the field holding the value a filter condition compares with.</summary>
+    public const string Filter_Value = "Filter_Value";
+
+    /// <summary>The key for "Enter a value". Placeholder of the value field of a filter condition.</summary>
+    public const string Filter_ValuePlaceholder = "Filter_ValuePlaceholder";
+
+    /// <summary>The key for "Filter". Name screen readers give a filter builder.</summary>
+    public const string FilterBuilder_Label = "FilterBuilder_Label";
+
+    /// <summary>The key for "Field". Label of the list that picks the field a filter builder condition tests.</summary>
+    public const string FilterBuilder_Field = "FilterBuilder_Field";
+
+    /// <summary>The key for "Choose a field". Placeholder of the field list of a filter builder condition.</summary>
+    public const string FilterBuilder_ChooseField = "FilterBuilder_ChooseField";
+
+    /// <summary>The key for "Condition {0}". Name of one condition in a filter builder, where {0} is its number in its group.</summary>
+    public const string FilterBuilder_Condition = "FilterBuilder_Condition";
+
+    /// <summary>The key for "Group {0}". Title of a nested group of conditions in a filter builder, where {0} is its number.</summary>
+    public const string FilterBuilder_Group = "FilterBuilder_Group";
+
+    /// <summary>The key for "Add condition". Button that adds a condition to a filter builder group.</summary>
+    public const string FilterBuilder_AddCondition = "FilterBuilder_AddCondition";
+
+    /// <summary>The key for "Add group". Button that adds a nested group of conditions to a filter builder.</summary>
+    public const string FilterBuilder_AddGroup = "FilterBuilder_AddGroup";
+
+    /// <summary>The key for "Add condition to group {0}". Screen reader name of the button that adds a condition to nested group number {0}.</summary>
+    public const string FilterBuilder_AddConditionTo = "FilterBuilder_AddConditionTo";
+
+    /// <summary>The key for "Add group to group {0}". Screen reader name of the button that adds a group inside nested group number {0}.</summary>
+    public const string FilterBuilder_AddGroupTo = "FilterBuilder_AddGroupTo";
+
+    /// <summary>The key for "Remove condition {0}". Button that removes condition number {0} from a filter builder group.</summary>
+    public const string FilterBuilder_RemoveCondition = "FilterBuilder_RemoveCondition";
+
+    /// <summary>The key for "Remove group {0}". Button that removes nested group number {0} from a filter builder.</summary>
+    public const string FilterBuilder_RemoveGroup = "FilterBuilder_RemoveGroup";
+
+    /// <summary>The key for "No conditions yet. Add a condition to start filtering.". Shown in a filter builder group with no conditions.</summary>
+    public const string FilterBuilder_Empty = "FilterBuilder_Empty";
+
+    /// <summary>The key for "Clear all". Button that removes every condition from a filter builder.</summary>
+    public const string FilterBuilder_ClearAll = "FilterBuilder_ClearAll";
+
+    /// <summary>The key for "Condition added". Announced after a condition is added to a filter builder.</summary>
+    public const string FilterBuilder_ConditionAdded = "FilterBuilder_ConditionAdded";
+
+    /// <summary>The key for "Condition removed". Announced after a condition is removed from a filter builder.</summary>
+    public const string FilterBuilder_ConditionRemoved = "FilterBuilder_ConditionRemoved";
+
+    /// <summary>The key for "Group added". Announced after a group is added to a filter builder.</summary>
+    public const string FilterBuilder_GroupAdded = "FilterBuilder_GroupAdded";
+
+    /// <summary>The key for "Group removed". Announced after a group is removed from a filter builder.</summary>
+    public const string FilterBuilder_GroupRemoved = "FilterBuilder_GroupRemoved";
+
+    /// <summary>The key for "All conditions removed". Announced after every condition is removed from a filter builder.</summary>
+    public const string FilterBuilder_Cleared = "FilterBuilder_Cleared";
 }

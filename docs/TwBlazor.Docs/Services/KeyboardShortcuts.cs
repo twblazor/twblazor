@@ -282,6 +282,17 @@ internal static class KeyboardShortcuts
             Key("Moves the caret through the text.", left, right, home, end),
             Key("Commits the typed value, when the field binds on change.", enter)),
 
+        ["/otp"] = Guide(
+            "A one-time code input is a single text field drawn as a row of slots, so it is one Tab stop and screen readers "
+            + "announce one field along with how long the code is. The slots stay in left to right order in a right to left layout, "
+            + "since codes are read that way in every language. A read-only code is still a Tab stop, with one focus ring around the whole code.",
+            Key("Moves focus into the field, after the last character typed, or out of it.", tab, shiftTab),
+            Key("Fills the active slot and moves on to the next. Over a filled slot, replaces its character. Characters the code does not allow are ignored.", "Any character"),
+            Key("Moves to the previous or next slot and selects its character, so typing replaces it.", left, right),
+            Key("Moves to the first slot, or to the first empty slot.", home, end),
+            Key("Deletes the character before the caret, or the selected character, and moves back.", backspace),
+            Key("Pastes a code. Spaces, dashes and other characters the code does not allow are dropped.", "Ctrl + V")),
+
         ["/tag-input"] = Guide(
             "Each tag is a chip in a list before the text field. The arrow keys move between the tags, so Tab stops only on the text field, and the remove buttons are not Tab stops. Additions and removals are announced to screen readers.",
             Key("Moves focus into or out of the field.", tab, shiftTab),
@@ -293,11 +304,14 @@ internal static class KeyboardShortcuts
             Key("Opens the suggestions and highlights the first or last one, or moves through them.", down, up),
             Key("Closes the suggestions. Focus stays in the field.", escape)),
 
-        ["/column-filter-editor"] = Guide(
-            "The editor is a set of ordinary fields: each comparison is a list, each value a text, number or date field, and And and Or are two buttons in a labelled group.",
-            Key("Moves between the fields and buttons.", tab, shiftTab),
-            Key("On a comparison list: opens it and moves through the comparisons.", enter, space, down),
-            Key("On the And or Or button: chooses how the two conditions combine.", enter, space)),
+        ["/filter-builder"] = Guide(
+            "The builder is a set of ordinary fields and buttons. The builder, each nested group and each condition are named groups, and each group's conditions are a list. Adding or removing a condition or a group moves focus and announces the change.",
+            Key("Moves between the fields, the And or Or choice of each group, and the add, remove and clear buttons, in the order they are shown.", tab, shiftTab),
+            Key("On a field, comparison or value list: opens it and moves through its options.", enter, space, down),
+            Key("On And or Or: moves to the other one and chooses it. Reversed in a right to left layout.", left, right, up, down),
+            Key("On Add condition or Add group: adds one and moves focus to its first field.", enter, space),
+            Key("On a remove button: removes the condition or group, then moves focus to the next condition's field, or to the group's Add condition button.", enter, space),
+            Key("On Clear all: removes every condition and moves focus to Add condition.", enter, space)),
 
         ["/spreadsheet"] = Guide(
             "The grid is a single Tab stop that follows the ARIA grid pattern: screen readers read the active cell as it moves, and a selected range is announced. The toolbar, the cell reference box, the formula bar and the sheet tabs are each reached with Tab.",

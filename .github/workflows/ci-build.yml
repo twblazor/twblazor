@@ -6,10 +6,17 @@ on:
       - main
       - develop
 
+permissions:
+  contents: read
+
 jobs:
   build:
     name: Build and Test (push)
     uses: ./.github/workflows/build-and-test.yml
+    permissions:
+      checks: write
+      contents: read
+      actions: read
     with:
       configuration: Release
       run-accessibility-tests: true
