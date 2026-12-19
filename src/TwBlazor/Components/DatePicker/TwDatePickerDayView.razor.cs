@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
 using Microsoft.JSInterop;
 using TwBlazor.Configuration.Components;
+using TwBlazor.Extensions;
 using TwBlazor.Localization;
 using TwBlazor.Utilities;
 
@@ -278,22 +279,9 @@ public partial class TwDatePickerDayView : TwBlazorComponentBase, IAsyncDisposab
             return;
         }
 
-        try
-        {
-            await JSRuntime.InvokeVoidAsync("twTabs.unregisterKeydownGuard", gridRef);
-        }
-        catch (JSDisconnectedException)
-        {
-            // The circuit is already gone; nothing left to clean up.
-        }
-        catch (InvalidOperationException)
-        {
-            // JS interop unavailable during teardown (e.g. prerendering); safe to ignore.
-        }
-        finally
-        {
-            GC.SuppressFinalize(this);
-        }
+        await JSRuntime.TryInvokeVoidAsync("twTabs.unregisterKeydownGuard", gridRef);
+
+        GC.SuppressFinalize(this);
     }
 
     /// <summary>

@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Components.Web;
 using Microsoft.JSInterop;
 using TwBlazor.Configuration.Components;
 using TwBlazor.Enums;
+using TwBlazor.Extensions;
 using TwBlazor.Utilities;
 
 namespace TwBlazor.Components;
@@ -284,30 +285,17 @@ public partial class TwTabContainer : TwBlazorComponentBase, IAsyncDisposable
             return;
         }
 
-        try
+        if (keydownGuardRegistered)
         {
-            if (keydownGuardRegistered)
-            {
-                await jSRuntime.InvokeVoidAsync("twTabs.unregisterKeydownGuard", tablistElement);
-            }
+            await jSRuntime.TryInvokeVoidAsync("twTabs.unregisterKeydownGuard", tablistElement);
+        }
 
-            if (scrollRegistered)
-            {
-                await jSRuntime.InvokeVoidAsync("twTabs.unregisterScroll", scrollContainerElement);
-            }
-        }
-        catch (JSDisconnectedException)
+        if (scrollRegistered)
         {
-            // The circuit is already gone; nothing left to clean up.
+            await jSRuntime.TryInvokeVoidAsync("twTabs.unregisterScroll", scrollContainerElement);
         }
-        catch (InvalidOperationException)
-        {
-            // JS interop unavailable during teardown (e.g. prerendering); safe to ignore.
-        }
-        finally
-        {
-            GC.SuppressFinalize(this);
-        }
+
+        GC.SuppressFinalize(this);
     }
 
     /// <summary>

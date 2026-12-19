@@ -1022,20 +1022,9 @@ public partial class TwTextEditor : TwBlazorTextInputComponentBase
     /// <inheritdoc />
     public override async ValueTask DisposeAsync()
     {
-        try
+        if (attached)
         {
-            if (attached)
-            {
-                await jsRuntime.InvokeVoidAsync("twTextEditor.detach", contentRef);
-            }
-        }
-        catch (JSDisconnectedException)
-        {
-            // The circuit is already gone; nothing left to clean up.
-        }
-        catch (InvalidOperationException)
-        {
-            // JS interop unavailable during teardown (e.g. prerendering); safe to ignore.
+            await jsRuntime.TryInvokeVoidAsync("twTextEditor.detach", contentRef);
         }
 
         dotNetRef?.Dispose();

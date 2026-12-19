@@ -148,21 +148,8 @@ public partial class TwOnThisPage : TwBlazorComponentBase, IAsyncDisposable
     /// </summary>
     public async ValueTask DisposeAsync()
     {
-        try
-        {
-            await StopObservingAsync();
-        }
-        catch (JSDisconnectedException)
-        {
-            // The circuit is already gone, so the listener went with the page.
-        }
-        catch (InvalidOperationException)
-        {
-            // JS interop unavailable during teardown (e.g. prerendering); safe to ignore.
-        }
-        finally
-        {
-            GC.SuppressFinalize(this);
-        }
+        await StopObservingAsync();
+
+        GC.SuppressFinalize(this);
     }
 }

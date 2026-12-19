@@ -8,6 +8,7 @@ using System.Globalization;
 using TwBlazor.Charting;
 using TwBlazor.Configuration.Components;
 using TwBlazor.Enums;
+using TwBlazor.Extensions;
 using TwBlazor.Localization;
 using TwBlazor.Utilities;
 
@@ -364,18 +365,7 @@ public abstract partial class TwChartBase : TwBlazorComponentBase, IAsyncDisposa
 
         if (keydownGuardRegistered)
         {
-            try
-            {
-                await jsRuntime.InvokeVoidAsync("twTabs.unregisterKeydownGuard", plotRef);
-            }
-            catch (JSDisconnectedException)
-            {
-                // The circuit is already gone; nothing left to clean up.
-            }
-            catch (InvalidOperationException)
-            {
-                // JS interop unavailable during teardown (e.g. prerendering); safe to ignore.
-            }
+            await jsRuntime.TryInvokeVoidAsync("twTabs.unregisterKeydownGuard", plotRef);
         }
 
         GC.SuppressFinalize(this);

@@ -8,6 +8,7 @@ using System.Linq.Expressions;
 using System.Text;
 using TwBlazor.Configuration.Components;
 using TwBlazor.Enums;
+using TwBlazor.Extensions;
 using TwBlazor.Localization;
 using TwBlazor.Utilities;
 
@@ -342,18 +343,7 @@ public partial class TwOtp : TwBlazorInputComponentBase
     {
         if (jsAttached)
         {
-            try
-            {
-                await jsRuntime.InvokeVoidAsync("twOtp.detach", inputRef);
-            }
-            catch (JSDisconnectedException)
-            {
-                // The circuit is gone, and the element with it.
-            }
-            catch (InvalidOperationException)
-            {
-                // JS interop is unavailable; there is nothing to detach.
-            }
+            await jsRuntime.TryInvokeVoidAsync("twOtp.detach", inputRef);
         }
 
         await base.DisposeAsync();

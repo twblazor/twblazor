@@ -544,19 +544,8 @@ public partial class TwTagInput : TwPopoverPickerComponentBase
     {
         CancelSearch();
 
-        try
-        {
-            await JSRuntime.InvokeVoidAsync("twTagInput.detach", inputRef);
-            await JSRuntime.InvokeVoidAsync("twAutocomplete.detach", inputRef);
-        }
-        catch (JSDisconnectedException)
-        {
-            // The circuit is gone, and the listeners with it.
-        }
-        catch (InvalidOperationException)
-        {
-            // JS interop is unavailable during teardown (e.g. prerendering).
-        }
+        await JSRuntime.TryInvokeVoidAsync("twTagInput.detach", inputRef);
+        await JSRuntime.TryInvokeVoidAsync("twAutocomplete.detach", inputRef);
 
         tagInputDotNetRef?.Dispose();
         tagInputDotNetRef = null;
