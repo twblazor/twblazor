@@ -4256,9 +4256,6 @@
     .hover\:bg-red-50:hover {
       background-color: var(--color-red-50);
     }
-    .hover\:bg-red-200:hover {
-      background-color: var(--color-red-200);
-    }
     .hover\:bg-red-800:hover {
       background-color: var(--color-red-800);
     }
@@ -4287,6 +4284,9 @@
     }
     .hover\:text-grocerblue-700:hover {
       color: var(--color-grocerblue-700);
+    }
+    .hover\:text-red-700:hover {
+      color: var(--color-red-700);
     }
     .hover\:no-underline:hover {
       text-decoration-line: none;
@@ -4522,8 +4522,8 @@
   .active\:bg-grocerred-900:active {
     background-color: var(--color-grocerred-900);
   }
-  .active\:bg-red-300:active {
-    background-color: var(--color-red-300);
+  .active\:bg-red-100:active {
+    background-color: var(--color-red-100);
   }
   .active\:bg-red-900:active {
     background-color: var(--color-red-900);
@@ -5991,6 +5991,9 @@
     .\@xl\:grid {
       display: grid;
     }
+    .\@xl\:grid-cols-\[minmax\(0\,1fr\)_minmax\(0\,1\.25fr\)_auto\] {
+      grid-template-columns: minmax(0,1fr) minmax(0,1.25fr) auto;
+    }
     .\@xl\:grid-cols-\[minmax\(0\,1fr\)_minmax\(0\,1fr\)_minmax\(0\,1\.25fr\)_auto\] {
       grid-template-columns: minmax(0,1fr) minmax(0,1fr) minmax(0,1.25fr) auto;
     }
@@ -6358,12 +6361,6 @@
   .dark\:bg-red-500:where(.dark, .dark *):not(:where(.theme-light, .theme-light *)) {
     background-color: var(--color-red-500);
   }
-  .dark\:bg-red-500\/15:where(.dark, .dark *):not(:where(.theme-light, .theme-light *)) {
-    background-color: color-mix(in srgb, oklch(63.7% 0.237 25.331) 15%, transparent);
-    @supports (color: color-mix(in lab, red, red)) {
-      background-color: color-mix(in oklab, var(--color-red-500) 15%, transparent);
-    }
-  }
   .dark\:bg-red-500\/25:where(.dark, .dark *):not(:where(.theme-light, .theme-light *)) {
     background-color: color-mix(in srgb, oklch(63.7% 0.237 25.331) 25%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
@@ -6596,9 +6593,6 @@
   }
   .dark\:text-red-200:where(.dark, .dark *):not(:where(.theme-light, .theme-light *)) {
     color: var(--color-red-200);
-  }
-  .dark\:text-red-300:where(.dark, .dark *):not(:where(.theme-light, .theme-light *)) {
-    color: var(--color-red-300);
   }
   .dark\:text-red-400:where(.dark, .dark *):not(:where(.theme-light, .theme-light *)) {
     color: var(--color-red-400);
@@ -6838,12 +6832,12 @@
         background-color: color-mix(in oklab, var(--color-grocerred-900) 20%, transparent);
       }
     }
-    .dark\:hover\:bg-red-500\/25:where(.dark, .dark *):not(:where(.theme-light, .theme-light *)):hover {
-      background-color: color-mix(in srgb, oklch(63.7% 0.237 25.331) 25%, transparent);
+    .dark\:hover\:bg-red-500\/15:where(.dark, .dark *):not(:where(.theme-light, .theme-light *)):hover {
+      background-color: color-mix(in srgb, oklch(63.7% 0.237 25.331) 15%, transparent);
     }
     @supports (color: color-mix(in lab, red, red)) {
-      .dark\:hover\:bg-red-500\/25:where(.dark, .dark *):not(:where(.theme-light, .theme-light *)):hover {
-        background-color: color-mix(in oklab, var(--color-red-500) 25%, transparent);
+      .dark\:hover\:bg-red-500\/15:where(.dark, .dark *):not(:where(.theme-light, .theme-light *)):hover {
+        background-color: color-mix(in oklab, var(--color-red-500) 15%, transparent);
       }
     }
     .dark\:hover\:bg-red-900\/20:where(.dark, .dark *):not(:where(.theme-light, .theme-light *)):hover {
@@ -6889,6 +6883,9 @@
     }
     .dark\:hover\:text-grocerblue-400:where(.dark, .dark *):not(:where(.theme-light, .theme-light *)):hover {
       color: var(--color-grocerblue-400);
+    }
+    .dark\:hover\:text-red-300:where(.dark, .dark *):not(:where(.theme-light, .theme-light *)):hover {
+      color: var(--color-red-300);
     }
     .dark\:hover\:ring-\[oklch\(97\.807\%_0\.018_255\)\]\/25:where(.dark, .dark *):not(:where(.theme-light, .theme-light *)):hover {
       --tw-ring-color: color-mix(in oklab, oklch(97.807% 0.018 255) 25%, transparent);
@@ -6960,10 +6957,10 @@
     content: var(--tw-content);
     background-color: var(--color-grocerblue-300);
   }
-  .dark\:active\:bg-red-500\/35:where(.dark, .dark *):not(:where(.theme-light, .theme-light *)):active {
-    background-color: color-mix(in srgb, oklch(63.7% 0.237 25.331) 35%, transparent);
+  .dark\:active\:bg-red-500\/25:where(.dark, .dark *):not(:where(.theme-light, .theme-light *)):active {
+    background-color: color-mix(in srgb, oklch(63.7% 0.237 25.331) 25%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
-      background-color: color-mix(in oklab, var(--color-red-500) 35%, transparent);
+      background-color: color-mix(in oklab, var(--color-red-500) 25%, transparent);
     }
   }
   .dark\:has-\[\:focus-visible\]\:border-grocerblue-400:where(.dark, .dark *):not(:where(.theme-light, .theme-light *)):has(:is(:focus-visible)) {
@@ -7158,6 +7155,11 @@
       content: var(--tw-content);
       background-color: Highlight;
     }
+    @media (hover: hover) {
+      .forced-colors\:hover\:text-\[Highlight\]:hover {
+        color: Highlight;
+      }
+    }
     .forced-colors\:disabled\:text-\[GrayText\]:disabled {
       color: GrayText;
     }
@@ -7183,14 +7185,6 @@
     }
     .forced-colors\:data-\[active\]\:outline-\[Highlight\][data-active] {
       outline-color: Highlight;
-    }
-  }
-  @media (pointer: coarse) {
-    .pointer-coarse\:h-4 {
-      height: calc(var(--spacing) * 4);
-    }
-    .pointer-coarse\:w-4 {
-      width: calc(var(--spacing) * 4);
     }
   }
   @media (pointer: coarse) {
@@ -7313,6 +7307,10 @@
   .\[\&_h3\]\:font-semibold h3 {
     --tw-font-weight: var(--font-weight-semibold);
     font-weight: var(--font-weight-semibold);
+  }
+  .\[\&_i\]\:text-sm i {
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
   }
   .\[\&_i\]\:text-current i {
     color: currentcolor;

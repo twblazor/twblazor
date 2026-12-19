@@ -33,6 +33,42 @@
         </CodeExample>
     </PageCard>
 
+    <PageCard Title="One field">
+        <Description>Pass a single field to filter one value, such as a single column of your own table. The field list is hidden, so each condition is just a comparison and a value, and the builder is named "Filter Price" for screen readers; give it a visible heading with <code>AriaLabelledBy</code> when the page has several. Set <code>MaxDepth</code> to 1 for a flat list of conditions, the same choices a <code>TwDataTable</code> column filter offers. <code>FilterField.Operators</code> picks the comparisons offered, in order, and the first one is where a new condition starts.</Description>
+
+        <CodeExample Name="FilterBuilderSingle" CSharpName="FilterBuilderSingleCode">
+            <div class="flex flex-col gap-6">
+                <div>
+                    <h3 id="price-filter-title" class="mb-2 text-sm font-medium text-gray-900 dark:text-white">Price</h3>
+                    <TwFilterBuilder Fields="@priceFields" @bind-Value="priceFilter" MaxDepth="1" AriaLabelledBy="price-filter-title" />
+                </div>
+                <p class="text-sm text-gray-700 dark:text-gray-300">Matches: <strong>@string.Join(", ", MatchingProducts(priceFilter).Select(p => p.Name))</strong></p>
+            </div>
+        </CodeExample>
+    </PageCard>
+
+    <PageCard Title="Your own value field">
+        <Description><code>ValueTemplate</code> renders a field of your own for a condition's value, such as an autocomplete of known values. Its <code>FilterValueContext</code> holds the id and label to give the field, the field being filtered, its type, the comparison and the current value; call <code>ValueChanged</code> with the new value. It is not shown for comparisons that need no value, such as "is empty".</Description>
+
+        <CodeExample Name="FilterBuilderValueTemplate" CSharpName="FilterBuilderValueTemplateCode">
+            <div>
+                <TwFilterBuilder Fields="@nameFields" @bind-Value="nameFilter" MaxDepth="1">
+                    <ValueTemplate>
+                        <TwAutocomplete T="string"
+                                        Id="@context.Id"
+                                        Label="@context.Label"
+                                        LabelClass="sr-only"
+                                        Values="@productNames"
+                                        Disabled="@context.Disabled"
+                                        Placeholder="Start typing a product"
+                                        SelectedValue="@(context.Value ?? string.Empty)"
+                                        SelectedValueChanged="@(value => context.ValueChanged.InvokeAsync(value))" />
+                    </ValueTemplate>
+                </TwFilterBuilder>
+            </div>
+        </CodeExample>
+    </PageCard>
+
     <PageCard Title="Saving a filter">
         <Description>A <code>FilterGroup</code> holds only plain values: each <code>FilterRule</code> names its field, its comparison and its value, written the same way in every culture. Save it as JSON, send it to a server to build a query, or load it back to show the builder as it was. <code>FilterGroup.Clone</code> makes a copy to edit, so changes can be cancelled.</Description>
 
@@ -60,7 +96,7 @@
     </PageCard>
 
     <PageCard Title="Text, connectors and field style">
-        <Description><code>AddConditionText</code>, <code>AddGroupText</code>, <code>ClearText</code> and <code>EmptyText</code> change the builder's text, and <code>OperatorText</code> renames comparisons. <code>ShowConnectors</code> turns off the "and" or "or" shown between items. <code>Dense</code>, <code>Variant</code> and <code>ShowFieldLabels</code> style the fields as in <code>TwFilterEditor</code>, and <code>ValueTemplate</code> renders a value field of your own.</Description>
+        <Description><code>AddConditionText</code>, <code>AddGroupText</code>, <code>ClearText</code> and <code>EmptyText</code> change the builder's text, and <code>OperatorText</code> renames comparisons. <code>ShowConnectors</code> turns off the "and" or "or" shown between items. <code>Dense</code> uses the compact field height and <code>Variant</code> picks the input style. Field labels such as "Field", "Comparison" and "Value" are read by screen readers but hidden from view; set <code>ShowFieldLabels</code> to show them too. <code>ValuePlaceholder</code> changes the hint in an empty value field, and <code>Disabled</code> turns every field and button off.</Description>
 
         <CodeExample Name="FilterBuilderCustom" CSharpName="FilterBuilderCustomCode">
             <TwFilterBuilder Fields="@productFields"
@@ -78,11 +114,11 @@
     <PageCard Title="Accessibility">
         <Description>
             <ul class="list-disc ps-5 space-y-1">
-                <li>The builder is a group named "Filter", or by <code>AriaLabel</code> or <code>AriaLabelledBy</code>. Each nested group is a group named by its visible title, such as "Group 1", and each condition is a group named "Condition 1", "Condition 2" and so on.</li>
+                <li>The builder is a group named "Filter", or "Filter Price" when it has a single field, or by <code>AriaLabel</code> or <code>AriaLabelledBy</code>. Each nested group is a group named by its visible title, such as "Group 1", and each condition is a group named "Condition 1", "Condition 2" and so on.</li>
                 <li>A group's conditions are a list, so screen readers say how many there are. The "and" or "or" between them is hidden from screen readers, which hear the group's And or Or choice instead.</li>
                 <li>And and Or are a radio group: Tab reaches the chosen one and the arrow keys move between them.</li>
                 <li>Every field has a label, "Field", "Comparison" or "Value", read by screen readers even when hidden from view. The remove buttons name what they remove, such as "Remove condition 2", and the add buttons in a nested group say which group they add to.</li>
-                <li>Adding a condition or a group moves focus to its first field. Removing one moves focus to the next condition, or back to the group's add button, so focus is never lost. Each change is announced.</li>
+                <li>Adding a condition or a group moves focus to its first field, which is the comparison when the builder has a single field. Removing one moves focus to the next condition, or back to the group's add button, so focus is never lost. Each change is announced.</li>
                 <li>The layout follows right to left languages, and all of the builder's text is translated into the app's language.</li>
             </ul>
         </Description>
@@ -147,6 +183,39 @@
             },
         ],
     };
+    #endregion
+
+    #region CodeExample FilterBuilderSingleCode
+    private readonly FilterField[] priceFields =
+    [
+        new()
+        {
+            Name = nameof(Product.Price),
+            Type = FilterType.Number,
+            Operators = [FilterOperator.IsLessThan, FilterOperator.IsGreaterThan, FilterOperator.IsEqualTo],
+        },
+    ];
+
+    private FilterGroup priceFilter = new()
+    {
+        Logic = FilterLogic.Or,
+        Rules =
+        [
+            new() { Field = nameof(Product.Price), Operator = FilterOperator.IsLessThan, Value = "25" },
+            new() { Field = nameof(Product.Price), Operator = FilterOperator.IsGreaterThan, Value = "300" },
+        ],
+    };
+    #endregion
+
+    #region CodeExample FilterBuilderValueTemplateCode
+    private readonly FilterField[] nameFields =
+    [
+        new() { Name = nameof(Product.Name), Title = "Product", Operators = [FilterOperator.IsEqualTo, FilterOperator.IsNotEqualTo] },
+    ];
+
+    private FilterGroup nameFilter = new();
+
+    private string[] productNames => [.. products.Select(p => p.Name)];
     #endregion
 
     #region CodeExample FilterBuilderSavingCode

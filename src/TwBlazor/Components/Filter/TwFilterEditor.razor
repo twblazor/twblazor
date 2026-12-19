@@ -1,4 +1,5 @@
-@namespace TwBlazor.Components
+@namespace TwBlazor.Components.Internal
+@using TwBlazor.Components
 @inherits TwFilterComponentBase
 @using TwBlazor.Enums
 @using TwBlazor.Localization
@@ -20,7 +21,6 @@
                            Class="@theme.LogicGroup"
                            AriaLabel="@logicLabel"
                            Variant="ToggleVariant.Text"
-                           Color="Color.Primary"
                            Size="Size.Sm"
                            Rounded="@Rounded"
                            Disabled="@Disabled"

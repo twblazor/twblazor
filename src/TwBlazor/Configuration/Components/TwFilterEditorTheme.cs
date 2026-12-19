@@ -6,9 +6,9 @@ using System.Diagnostics.CodeAnalysis;
 namespace TwBlazor.Configuration.Components;
 
 /// <summary>
-/// Theme configuration for the filter editor (<see cref="TwBlazor.Components.TwFilterEditor"/>), also
-/// shown in the column filters of <see cref="TwBlazor.Components.TwDataTable{TItem}"/> and the table filters of
-/// <see cref="TwBlazor.Components.TwSpreadsheet"/>. Override any property to customize the editor globally.
+/// Theme configuration for the conditions shown in the column filters of
+/// <see cref="TwBlazor.Components.TwDataTable{TItem}"/> and the table filters of
+/// <see cref="TwBlazor.Components.TwSpreadsheet"/>. Override any property to customize them globally.
 /// </summary>
 /// <remarks>
 /// The root is a size container (<c>@container</c>), so <see cref="Fields"/> can put a comparison and its value side

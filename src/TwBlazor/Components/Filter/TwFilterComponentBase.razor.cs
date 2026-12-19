@@ -10,8 +10,9 @@ using TwBlazor.Models;
 namespace TwBlazor.Components;
 
 /// <summary>
-/// The parts <see cref="TwFilterEditor"/> and <see cref="TwFilterBuilder"/> share: the parameters that style
-/// their fields, and the comparison and value fields of one condition.
+/// The parts <see cref="TwFilterBuilder"/> and the column filters of <see cref="TwDataTable{TItem}"/> and
+/// <see cref="TwSpreadsheet"/> share: the parameters that style their fields, and the comparison and value fields of
+/// one condition.
 /// </summary>
 public abstract partial class TwFilterComponentBase : TwBlazorComponentBase
 {

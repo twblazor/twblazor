@@ -83,6 +83,12 @@ public class TwFilterBuilderTheme
     public required string Rule { get; set; }
 
     /// <summary>
+    /// Gets or sets the classes added to a condition's row when the builder has a single field, so it shows no field
+    /// list, such as columns for only the comparison, the value and the remove button.
+    /// </summary>
+    public required string RuleSingleField { get; set; }
+
+    /// <summary>
     /// Gets or sets the classes for the root of a condition's field list.
     /// </summary>
     public string FieldSelect { get; set; } = string.Empty;

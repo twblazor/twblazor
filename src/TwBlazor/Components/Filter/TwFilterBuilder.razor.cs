@@ -22,7 +22,8 @@ namespace TwBlazor.Components;
 /// The builder edits <see cref="Value"/> in place and raises <see cref="ValueChanged"/> after every change, so
 /// <c>@bind-Value</c> works. A <see cref="FilterGroup"/> holds only plain values: save it, send it to a server, or test
 /// items against it with <see cref="FilterGroup.Matches"/>, which compares values the same way as
-/// <see cref="TwDataTable{TItem}"/> column filters. For one column's filter, use <see cref="TwFilterEditor"/>.
+/// <see cref="TwDataTable{TItem}"/> column filters. Given a single field, the builder hides its field list, so pass one
+/// field with <see cref="MaxDepth"/> set to 1 to filter one value, such as a single column.
 /// </para>
 /// <para>
 /// Accessibility: the builder, each nested group and each condition are groups with their own names, such as
@@ -38,7 +39,9 @@ public partial class TwFilterBuilder : TwFilterComponentBase
     private TwFilterBuilderTheme theme => options.Theme.Components.Require<TwFilterBuilderTheme>();
 
     /// <summary>
-    /// Gets or sets the fields a person can filter on. The first one is where a new condition starts.
+    /// Gets or sets the fields a person can filter on. The first one is where a new condition starts. With a single
+    /// field, no field list is shown and the builder is named "Filter {field}" for screen readers, unless
+    /// <see cref="TwBlazorComponentBase.AriaLabel"/> or <see cref="TwBlazorComponentBase.AriaLabelledBy"/> names it.
     /// </summary>
     [Parameter, EditorRequired] public IReadOnlyList<FilterField> Fields { get; set; } = [];
 
@@ -136,7 +139,19 @@ public partial class TwFilterBuilder : TwFilterComponentBase
 
     private bool showClear => Clearable && Value.Rules.Count + Value.Groups.Count > 0;
 
-    private string? rootLabel => AriaLabel ?? (string.IsNullOrEmpty(AriaLabelledBy) ? localizer[TwStrings.FilterBuilder_Label] : null);
+    /// <summary>
+    /// Gets the builder's accessible name: <see cref="TwBlazorComponentBase.AriaLabel"/>, none when
+    /// <see cref="TwBlazorComponentBase.AriaLabelledBy"/> names it, "Filter {field}" with a single field, whose name is
+    /// otherwise shown nowhere, or "Filter".
+    /// </summary>
+    private string? rootLabel => AriaLabel ?? (!string.IsNullOrEmpty(AriaLabelledBy) ? null
+        : singleField is { } only ? localizer[TwStrings.DataTable_FilterColumn, only.DisplayTitle]
+        : localizer[TwStrings.FilterBuilder_Label]);
+
+    /// <summary>
+    /// Gets the only field the builder offers, or <see langword="null"/> when it offers none or several.
+    /// </summary>
+    private FilterField? singleField => Fields.Count == 1 ? Fields[0] : null;
 
     private string logicLabel => LogicLabel ?? localizer[TwStrings.DataTable_FilterLogic];
 
@@ -183,6 +198,20 @@ public partial class TwFilterBuilder : TwFilterComponentBase
     private string IdOf(object item) => _ids.GetValue(item, _ => $"{Id}-{nextId++}");
 
     private FieldInfo? FieldInfoFor(string name) => fieldInfos.GetValueOrDefault(name);
+
+    /// <summary>
+    /// Gets whether a condition shows the field list. With a single field it is hidden, unless the condition names a
+    /// field the builder does not offer, such as one loaded from an older saved filter, so it can be changed.
+    /// </summary>
+    private bool ShowsFieldSelect(FilterRule rule) => singleField is null || FieldInfoFor(rule.Field) is null;
+
+    /// <summary>
+    /// Gets the id of a condition's first field, which takes focus when the condition is added or another is removed.
+    /// </summary>
+    private string FirstFieldId(FilterRule rule) => $"{IdOf(rule)}-{(ShowsFieldSelect(rule) ? "field" : "operator")}";
+
+    private string RuleClasses(FilterRule rule) => new ClassBuilder(theme.Rule)
+        .AddClass(theme.RuleSingleField, !ShowsFieldSelect(rule)).Build();
 
     /// <summary>
     /// Gets the classes of the visible group titles, uppercased when <see cref="TwFilterComponentBase.UppercaseLabels"/> or the theme asks.
@@ -257,7 +286,7 @@ public partial class TwFilterBuilder : TwFilterComponentBase
     {
         var rule = NewRule();
         group.Rules.Add(rule);
-        pendingFocusId = $"{IdOf(rule)}-field";
+        pendingFocusId = FirstFieldId(rule);
         Announce(localizer[TwStrings.FilterBuilder_ConditionAdded]);
         return NotifyAsync();
     }
@@ -266,7 +295,7 @@ public partial class TwFilterBuilder : TwFilterComponentBase
     {
         var rule = NewRule();
         parent.Groups.Add(new FilterGroup { Rules = [rule] });
-        pendingFocusId = $"{IdOf(rule)}-field";
+        pendingFocusId = FirstFieldId(rule);
         Announce(localizer[TwStrings.FilterBuilder_GroupAdded]);
         return NotifyAsync();
     }
@@ -281,7 +310,7 @@ public partial class TwFilterBuilder : TwFilterComponentBase
         rules.RemoveAt(context.Index);
 
         pendingFocusId = rules.Count > 0
-            ? $"{IdOf(rules[Math.Min(context.Index, rules.Count - 1)])}-field"
+            ? FirstFieldId(rules[Math.Min(context.Index, rules.Count - 1)])
             : $"{IdOf(context.Group)}-add-condition";
         Announce(localizer[TwStrings.FilterBuilder_ConditionRemoved]);
         return NotifyAsync();

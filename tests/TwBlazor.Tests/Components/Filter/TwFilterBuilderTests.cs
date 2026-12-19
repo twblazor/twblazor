@@ -243,7 +243,7 @@ public class TwFilterBuilderTests : TwBlazorTestBase
     }
 
     [Fact]
-    public void Buttons_FollowAnActionHierarchy_WithFilledRemoveButtonsShapedLikeTheFields()
+    public void Buttons_FollowAnActionHierarchy_WithPlainCrossRemoveButtonsShapedLikeTheFields()
     {
         var cut = Render(new FilterGroup { Rules = [new() { Field = "Name", Value = "a" }], Groups = [new()] });
         var builderTheme = Theme.Components.Require<TwFilterBuilderTheme>();
@@ -263,16 +263,25 @@ public class TwFilterBuilderTests : TwBlazorTestBase
 
         Assert.Contains("rounded-lg", remove.ClassList);
         Assert.DoesNotContain("rounded-full", remove.ClassList);
+        Assert.Contains("bi-x-lg", remove.InnerHtml);
+        Assert.DoesNotContain("bi-trash", cut.Markup);
+        Assert.DoesNotContain(filledPrimary, remove.ClassList);
+        Assert.Contains(Localizer[TwStrings.FilterBuilder_RemoveCondition, 1], remove.GetAttribute("aria-label"));
     }
 
     [Fact]
-    public void Logic_UsesThePrimaryColour_ForTheChosenOption()
+    public void Logic_RaisesTheChosenOption_OffTheTrack_SoItStandsOutInLightMode()
     {
         var cut = Render(new FilterGroup { Rules = [new() { Field = "Name" }, new() { Field = "Sku" }] });
-        var pressed = Theme.Components.Require<TwToggleTheme>().Colors.Primary.Split(' ')[0];
+        var toggleTheme = Theme.Components.Require<TwToggleTheme>();
 
-        Assert.Contains(pressed, cut.Find("#fb-0-and").ClassList);
-        Assert.DoesNotContain(pressed, cut.Find("#fb-0-or").ClassList);
+        foreach (var token in toggleTheme.GroupPressed.Split(' ', StringSplitOptions.RemoveEmptyEntries))
+        {
+            Assert.Contains(token, cut.Find("#fb-0-and").ClassList);
+        }
+
+        Assert.DoesNotContain(toggleTheme.GroupPressed.Split(' ')[0], cut.Find("#fb-0-or").ClassList);
+        Assert.DoesNotContain(toggleTheme.Colors.Primary.Split(' ')[0], cut.Find("#fb-0-and").ClassList);
     }
 
     [Fact]
@@ -393,5 +402,95 @@ public class TwFilterBuilderTests : TwBlazorTestBase
 
         builderTheme.LabelUppercase = true;
         Assert.Contains(builderTheme.Uppercase, Title(Render(new FilterGroup { Groups = [new()] })));
+    }
+
+    private static readonly FilterField[] _priceOnly = [new() { Name = "Price", Type = FilterType.Number }];
+
+    private IRenderedComponent<TwFilterBuilder> RenderSingle(FilterGroup value, Action<ComponentParameterCollectionBuilder<TwFilterBuilder>>? configure = null) =>
+        TestContext.Render<TwFilterBuilder>(p =>
+        {
+            p.Add(x => x.Id, "fb");
+            p.Add(x => x.Fields, _priceOnly);
+            p.Add(x => x.Value, value);
+            configure?.Invoke(p);
+        });
+
+    [Fact]
+    public void SingleField_HidesTheFieldList_UsesTheNarrowerRow_AndNamesTheBuilderAfterTheField()
+    {
+        var builderTheme = Theme.Components.Require<TwFilterBuilderTheme>();
+        var cut = RenderSingle(new FilterGroup { Rules = [new() { Field = "Price", Operator = FilterOperator.IsGreaterThan }] });
+
+        Assert.Empty(cut.FindAll("[id$='-field']"));
+        Assert.Single(cut.FindAll("[id$='-operator']"));
+        Assert.Contains(builderTheme.RuleSingleField, cut.Find("li [role='group']").ClassName);
+        Assert.DoesNotContain("minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.25fr)", cut.Find("li [role='group']").ClassName);
+        Assert.Equal(Localizer[TwStrings.DataTable_FilterColumn, "Price"], cut.Find("#fb").GetAttribute("aria-label"));
+    }
+
+    [Fact]
+    public void SingleField_NameGivesWayToAriaLabelAndAriaLabelledBy()
+    {
+        Assert.Equal("Price range", RenderSingle(new FilterGroup(), p => p.Add(x => x.AriaLabel, "Price range")).Find("#fb").GetAttribute("aria-label"));
+
+        var labelled = RenderSingle(new FilterGroup(), p => p.Add(x => x.AriaLabelledBy, "price-title")).Find("#fb");
+        Assert.Null(labelled.GetAttribute("aria-label"));
+        Assert.Equal("price-title", labelled.GetAttribute("aria-labelledby"));
+    }
+
+    [Fact]
+    public void SingleField_AddingAndRemovingConditions_FocusesTheComparison()
+    {
+        var value = new FilterGroup();
+        var cut = RenderSingle(value);
+
+        cut.FindAll("button").First(b => b.TextContent.Contains(Localizer[TwStrings.FilterBuilder_AddCondition])).Click();
+        cut.FindAll("button").First(b => b.TextContent.Contains(Localizer[TwStrings.FilterBuilder_AddCondition])).Click();
+
+        Assert.All(value.Rules, rule => Assert.Equal("Price", rule.Field));
+        var operators = cut.FindAll("[id$='-operator']").Select(e => e.Id!).ToList();
+        Assert.Equal(2, operators.Count);
+        Assert.Equal(operators[1], LastFocused());
+
+        cut.Find($"#{operators[0].Replace("-operator", "-remove")}").Click();
+        Assert.Equal(operators[1], LastFocused());
+    }
+
+    [Fact]
+    public void SingleField_AnUnknownField_StillShowsTheFieldList_SoItCanBeChanged()
+    {
+        var builderTheme = Theme.Components.Require<TwFilterBuilderTheme>();
+        var value = new FilterGroup { Rules = [new() { Field = "Gone" }] };
+        var cut = RenderSingle(value);
+        var id = cut.Find("[id$='-field']").Id!.Replace("-field", string.Empty);
+
+        Assert.DoesNotContain(builderTheme.RuleSingleField, cut.Find("li [role='group']").ClassName);
+
+        Choose(cut, $"{id}-field", "Price");
+
+        Assert.Equal("Price", value.Rules[0].Field);
+        Assert.Empty(cut.FindAll("[id$='-field']"));
+        Assert.Equal(Localizer[TwStrings.DataTable_FilterColumn, "Price"], cut.Find("#fb").GetAttribute("aria-label"));
+    }
+
+    [Fact]
+    public void SingleField_WithMaxDepthOne_IsAFlatListOfConditionsOnOneValue()
+    {
+        var value = new FilterGroup
+        {
+            Logic = FilterLogic.Or,
+            Rules =
+            [
+                new() { Field = "Price", Operator = FilterOperator.IsLessThan, Value = "10" },
+                new() { Field = "Price", Operator = FilterOperator.IsGreaterThan, Value = "100" },
+            ],
+        };
+        var cut = RenderSingle(value, p => p.Add(x => x.MaxDepth, 1));
+
+        Assert.Empty(cut.FindAll("[id$='-add-group']"));
+        Assert.Single(cut.FindAll("[role='radiogroup']"));
+        Assert.True(value.Matches(_ => 5m, _priceOnly));
+        Assert.False(value.Matches(_ => 50m, _priceOnly));
+        Assert.True(value.Matches(_ => 500m, _priceOnly));
     }
 }

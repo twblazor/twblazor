@@ -1,6 +1,7 @@
 using Bunit;
 using Microsoft.AspNetCore.Components;
 using TwBlazor.Components;
+using TwBlazor.Components.Internal;
 using TwBlazor.Configuration.Components;
 using TwBlazor.Enums;
 using TwBlazor.Localization;
@@ -40,6 +41,20 @@ public class TwFilterEditorTests : TwBlazorTestBase
         Assert.Equal("radio", cut.Find("#f-and").GetAttribute("role"));
         Assert.Equal("true", cut.Find("#f-and").GetAttribute("aria-checked"));
         Assert.Equal("false", cut.Find("#f-or").GetAttribute("aria-checked"));
+    }
+
+    [Fact]
+    public void Logic_RaisesTheChosenOption_OffTheTrack_SoItStandsOutInLightMode()
+    {
+        var cut = Render(new ColumnFilter());
+        var toggleTheme = Theme.Components.Require<TwToggleTheme>();
+
+        foreach (var token in toggleTheme.GroupPressed.Split(' ', StringSplitOptions.RemoveEmptyEntries))
+        {
+            Assert.Contains(token, cut.Find("#f-and").ClassList);
+        }
+
+        Assert.DoesNotContain(toggleTheme.Colors.Primary.Split(' ')[0], cut.Find("#f-and").ClassList);
     }
 
     [Fact]

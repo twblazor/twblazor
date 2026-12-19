@@ -1,6 +1,7 @@
 // Copyright (c) 2025 Jack Shuter @ TwBlazor - twblazor.com
 // Licensed under the MIT License. See LICENSE.txt in the project root for license information.
 
+using System.ComponentModel;
 using Microsoft.AspNetCore.Components;
 using TwBlazor.Configuration.Components;
 using TwBlazor.Enums;
@@ -8,19 +9,19 @@ using TwBlazor.Localization;
 using TwBlazor.Models;
 using TwBlazor.Utilities;
 
-namespace TwBlazor.Components;
+namespace TwBlazor.Components.Internal;
 
 /// <summary>
 /// Edits a <see cref="ColumnFilter"/>: one or two conditions, each a comparison and the value to compare with, joined
-/// by And or Or. <see cref="TwDataTable{TItem}"/> and <see cref="TwSpreadsheet"/> show it in their filters, each with
-/// its own buttons to apply or clear the filter.
+/// by And or Or. Used only by the column filters of <see cref="TwDataTable{TItem}"/> and the table filters of
+/// <see cref="TwSpreadsheet"/>, which add their own buttons to apply or clear the filter. Not supported for direct use:
+/// apps use <see cref="TwFilterBuilder"/>, which filters a single field when given one.
 /// </summary>
 /// <remarks>
 /// <para>
-/// The filter is edited in place, so pass a copy and keep it only when the filter is applied. Use it to build your own
-/// filter UI around the same conditions, such as in a dialog or a side panel, and test values against the filter with
-/// <see cref="ColumnFilter.Matches"/> or an <see cref="TwDataTable{TItem}.ItemsProvider"/>. To filter on several fields
-/// with nested groups, use <see cref="TwFilterBuilder"/>.
+/// Razor components cannot be internal, so the editor is hidden instead: it lives in a namespace apps do not import
+/// and is marked <see cref="EditorBrowsableState.Never"/>. The filter is edited in place, so the hosts pass a copy and
+/// keep it only when the filter is applied.
 /// </para>
 /// <para>
 /// Accessibility: each condition is a group named by its visible heading, and its fields keep their labels for screen
@@ -28,6 +29,7 @@ namespace TwBlazor.Components;
 /// group: Tab reaches the chosen one, and the arrow keys move between them.
 /// </para>
 /// </remarks>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public partial class TwFilterEditor : TwFilterComponentBase
 {
     private TwFilterEditorTheme theme => options.Theme.Components.Require<TwFilterEditorTheme>();

@@ -304,13 +304,6 @@ internal static class KeyboardShortcuts
             Key("Opens the suggestions and highlights the first or last one, or moves through them.", down, up),
             Key("Closes the suggestions. Focus stays in the field.", escape)),
 
-        ["/filter-editor"] = Guide(
-            "The editor is a set of ordinary fields: each condition is a named group holding a comparison list and a text, number, date or list field for the value, and And and Or are a radio group between the two conditions.",
-            Key("Moves between the fields and the And or Or choice, which is a single Tab stop.", tab, shiftTab),
-            Key("On a comparison list: opens it and moves through the comparisons.", enter, space, down),
-            Key("On And or Or: moves to the other one and chooses it. Reversed in a right to left layout.", left, right, up, down),
-            Key("On And or Or: chooses the first or last of them.", home, end)),
-
         ["/filter-builder"] = Guide(
             "The builder is a set of ordinary fields and buttons. The builder, each nested group and each condition are named groups, and each group's conditions are a list. Adding or removing a condition or a group moves focus and announces the change.",
             Key("Moves between the fields, the And or Or choice of each group, and the add, remove and clear buttons, in the order they are shown.", tab, shiftTab),

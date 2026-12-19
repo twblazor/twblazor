@@ -444,13 +444,6 @@
         "theme": "TwSpreadsheetTheme"
       },
       {
-        "id": "filter-editor-navitem",
-        "display": "Filter Editor",
-        "name": "TwFilterEditor",
-        "url": "/filter-editor",
-        "theme": "TwFilterEditorTheme"
-      },
-      {
         "id": "filter-builder-navitem",
         "display": "Filter Builder",
         "name": "TwFilterBuilder",

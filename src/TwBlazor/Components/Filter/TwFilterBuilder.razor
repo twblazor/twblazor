@@ -42,7 +42,6 @@
                                        Class="@theme.LogicGroup"
                                        AriaLabel="@logicLabel"
                                        Variant="ToggleVariant.Text"
-                                       Color="Color.Primary"
                                        Size="Size.Sm"
                                        Rounded="@Rounded"
                                        Disabled="@Disabled"
@@ -57,8 +56,8 @@
                         <TwButton Id="@($"{groupId}-remove")"
                                   Class="@removeButtonClasses"
                                   IconButton
-                                  StartIcon="Icon.Trash"
-                                  Variant="ButtonVariant.Filled"
+                                  StartIcon="Icon.X_Lg"
+                                  Variant="ButtonVariant.Text"
                                   Dense="@Dense"
                                   Rounded="@removeButtonRounded"
                                   Disabled="@Disabled"
@@ -157,22 +156,25 @@
         var info = FieldInfoFor(item.Field);
         var number = context.Index + 1;
 
-        return @<div class="@theme.Rule" role="group" aria-label="@localizer[TwStrings.FilterBuilder_Condition, number]">
-            <TwSelect T="FilterField"
-                      Id="@($"{ruleId}-field")"
-                      RootClass="@theme.FieldSelect"
-                      Label="@localizer[TwStrings.FilterBuilder_Field]"
-                      LabelClass="@fieldLabelClass"
-                      Placeholder="@localizer[TwStrings.FilterBuilder_ChooseField]"
-                      Values="@Fields"
-                      PropertyName="@nameof(FilterField.DisplayTitle)"
-                      Required
-                      Dense="@Dense"
-                      Variant="@Variant"
-                      Rounded="@Rounded"
-                      Disabled="@Disabled"
-                      SelectedValue="@(info?.Field!)"
-                      SelectedValueChanged="@(chosen => SetFieldAsync(item, chosen))" />
+        return @<div class="@RuleClasses(item)" role="group" aria-label="@localizer[TwStrings.FilterBuilder_Condition, number]">
+            @if (ShowsFieldSelect(item))
+            {
+                <TwSelect T="FilterField"
+                          Id="@($"{ruleId}-field")"
+                          RootClass="@theme.FieldSelect"
+                          Label="@localizer[TwStrings.FilterBuilder_Field]"
+                          LabelClass="@fieldLabelClass"
+                          Placeholder="@localizer[TwStrings.FilterBuilder_ChooseField]"
+                          Values="@Fields"
+                          PropertyName="@nameof(FilterField.DisplayTitle)"
+                          Required
+                          Dense="@Dense"
+                          Variant="@Variant"
+                          Rounded="@Rounded"
+                          Disabled="@Disabled"
+                          SelectedValue="@(info?.Field!)"
+                          SelectedValueChanged="@(chosen => SetFieldAsync(item, chosen))" />
+            }
             @if (info is not null)
             {
                 @conditionFields(new ConditionFields(
@@ -193,8 +195,8 @@
                 <TwButton Id="@($"{ruleId}-remove")"
                           Class="@removeButtonClasses"
                           IconButton
-                          StartIcon="Icon.Trash"
-                          Variant="ButtonVariant.Filled"
+                          StartIcon="Icon.X_Lg"
+                          Variant="ButtonVariant.Text"
                           Dense="@Dense"
                           Rounded="@removeButtonRounded"
                           Disabled="@Disabled"
