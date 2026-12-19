@@ -12,10 +12,17 @@ concurrency:
   group: "pages"
   cancel-in-progress: false
 
+permissions:
+  contents: read
+
 jobs:
   build-and-test:
     name: Build and Test (docs deploy gate)
     uses: ./.github/workflows/build-and-test.yml
+    permissions:
+      checks: write
+      contents: read
+      actions: read
     with:
       configuration: Release
 
