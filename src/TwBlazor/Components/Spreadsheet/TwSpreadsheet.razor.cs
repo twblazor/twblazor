@@ -576,25 +576,14 @@ public partial class TwSpreadsheet : TwBlazorComponentBase, IAsyncDisposable
     /// <inheritdoc />
     public async ValueTask DisposeAsync()
     {
-        try
+        if (attached)
         {
-            if (attached)
+            if (FullScreen)
             {
-                if (FullScreen)
-                {
-                    await jsRuntime.InvokeVoidAsync("twSpreadsheet.setFullScreen", gridRef, false);
-                }
-
-                await jsRuntime.InvokeVoidAsync("twSpreadsheet.detach", gridRef);
+                await jsRuntime.TryInvokeVoidAsync("twSpreadsheet.setFullScreen", gridRef, false);
             }
-        }
-        catch (JSDisconnectedException)
-        {
-            // The circuit is already gone; nothing left to clean up.
-        }
-        catch (InvalidOperationException)
-        {
-            // JS interop unavailable during teardown (e.g. prerendering); safe to ignore.
+
+            await jsRuntime.TryInvokeVoidAsync("twSpreadsheet.detach", gridRef);
         }
 
         dotNetRef?.Dispose();

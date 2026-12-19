@@ -6,6 +6,7 @@
 
 using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
+using TwBlazor.Extensions;
 using TwBlazor.Models;
 using TwBlazor.Services;
 
@@ -113,21 +114,14 @@ public sealed partial class TwDialogProvider : IDisposable
         if (jsRuntime is null)
             return;
 
-        try
+        if (wasLastDialog)
         {
-            if (wasLastDialog)
-            {
-                await jsRuntime.InvokeVoidAsync("twDialog.clearBackgroundInert", inertOwner);
-            }
-
-            if (_focusRestoreTokens.Remove(reference.Id, out var token) && !string.IsNullOrEmpty(token))
-            {
-                await jsRuntime.InvokeVoidAsync("twDialog.restoreFocus", token);
-            }
+            await jsRuntime.TryInvokeVoidAsync("twDialog.clearBackgroundInert", inertOwner);
         }
-        catch (JSDisconnectedException)
+
+        if (_focusRestoreTokens.Remove(reference.Id, out var token) && !string.IsNullOrEmpty(token))
         {
-            // The circuit disconnected mid-call; nothing more to do.
+            await jsRuntime.TryInvokeVoidAsync("twDialog.restoreFocus", token);
         }
     }
 
@@ -167,19 +161,6 @@ public sealed partial class TwDialogProvider : IDisposable
         GC.SuppressFinalize(this);
     }
 
-    private async Task ClearBackgroundInertBestEffortAsync()
-    {
-        try
-        {
-            await jsRuntime!.InvokeVoidAsync("twDialog.clearBackgroundInert", inertOwner);
-        }
-        catch (JSDisconnectedException)
-        {
-            // The circuit disconnected mid-call; nothing more to do.
-        }
-        catch (InvalidOperationException)
-        {
-            // JS interop unavailable during teardown (e.g. prerendering); safe to ignore.
-        }
-    }
+    private async Task ClearBackgroundInertBestEffortAsync() =>
+        await jsRuntime!.TryInvokeVoidAsync("twDialog.clearBackgroundInert", inertOwner);
 }

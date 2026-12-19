@@ -176,8 +176,7 @@
             "id": "autocomplete-navitem",
             "display": "Autocomplete",
             "name": "TwAutocomplete",
-            "url": "/autocomplete",
-            "isNew": true
+            "url": "/autocomplete"
           },
           {
             "id": "checkbox-navitem",
@@ -229,7 +228,6 @@
             "display": "Input Group",
             "name": "TwInputGroup",
             "url": "/input-group",
-            "isNew": true,
             "theme": "TwInputGroupTheme"
           },
           {
@@ -237,7 +235,6 @@
             "display": "Numeric",
             "name": "TwNumeric",
             "url": "/numeric",
-            "isNew": true,
             "theme": "TwNumericTheme"
           },
           {
@@ -246,6 +243,14 @@
             "name": "TwMaskedInput",
             "url": "/masked-input",
             "isNew": true
+          },
+          {
+            "id": "otp-navitem",
+            "display": "OTP Input",
+            "name": "TwOtp",
+            "url": "/otp",
+            "isNew": true,
+            "theme": "TwOtpTheme"
           },
           {
             "id": "radio-button-navitem",
@@ -259,7 +264,6 @@
             "display": "Range Slider",
             "name": "TwRangeSlider",
             "url": "/range-slider",
-            "isNew": true,
             "theme": "TwRangeSliderTheme"
           },
           {
@@ -267,7 +271,6 @@
             "display": "Rating",
             "name": "TwRating",
             "url": "/rating",
-            "isNew": true,
             "theme": "TwRatingTheme"
           },
           {
@@ -295,7 +298,6 @@
             "display": "Tag Input",
             "name": "TwTagInput",
             "url": "/tag-input",
-            "isNew": true,
             "theme": "TwTagInputTheme"
           },
           {
@@ -442,10 +444,12 @@
         "theme": "TwSpreadsheetTheme"
       },
       {
-        "id": "column-filter-editor-navitem",
-        "display": "Column Filter Editor",
-        "name": "TwColumnFilterEditor",
-        "url": "/column-filter-editor"
+        "id": "filter-builder-navitem",
+        "display": "Filter Builder",
+        "name": "TwFilterBuilder",
+        "url": "/filter-builder",
+        "isNew": true,
+        "theme": "TwFilterBuilderTheme"
       },
       {
         "id": "pagination-navitem",
@@ -909,7 +913,6 @@
   },
   {
     "category": "Chat",
-    "isNew": true,
     "items": [
       {
         "id": "bubble-navitem",

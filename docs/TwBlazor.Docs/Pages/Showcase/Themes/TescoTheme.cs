@@ -1852,6 +1852,36 @@ public static class TescoTheme
                     SourceInput = $"font-mono {typography.Size.Sm} leading-6 !rounded-none !border-0 !bg-transparent !px-4 !py-3 !shadow-none focus:!ring-0",
                     HelperText = $"{spacing.MarginTop[2]} {spacing.MarginStart[1]} {typography.Size.Sm} leading-4 {neutralText.Secondary}"
                 },
+                new TwFilterBuilderTheme
+                {
+                    Base = $"@container {display.Flex} {flexbox.Col} {spacing.Gap[3]} {sizing.MinWidthNone}",
+                    Group = $"{display.Flex} {flexbox.Col} {spacing.Gap[3]} {sizing.MinWidthNone}",
+                    NestedGroup = $"{display.Flex} {flexbox.Col} {spacing.Gap[3]} {sizing.MinWidthNone} {rounded.Lg} {borderWidth.Thin} {neutralSurface.Border} {neutralSurface.BackgroundSubtle} {spacing.Padding[3]}",
+                    GroupHeader = $"{display.Flex} {flexbox.Wrap} {flexbox.Align.Center} {spacing.Gap[2]} min-h-8",
+                    GroupTitle = $"me-auto {typography.Size.Sm} {typography.Weight.Medium} {neutralText.Secondary}",
+                    Uppercase = "uppercase tracking-wide",
+                    LogicGroup = flexbox.ShrinkNone,
+                    List = $"{tokens.ListReset} {display.Flex} {flexbox.Col} {spacing.Gap[2]} border-s-2 {neutralSurface.Border} {spacing.PaddingStart[3]} forced-colors:border-[CanvasText]",
+                    Item = $"{display.Flex} {flexbox.Col} {spacing.Gap[2]} {sizing.MinWidthNone}",
+                    Connector = $"{flexbox.AlignSelf.Start} {rounded.Full} {spacing.PaddingX[2]} {spacing.PaddingY[0.5]} {typography.Size.Xs} {typography.Weight.Semibold} uppercase tracking-wide {tokens.Track} {neutralText.Secondary} forced-colors:border forced-colors:border-[CanvasText]",
+                    Rule = $"{display.Flex} {flexbox.Col} {spacing.Gap[2]} {sizing.MinWidthNone} @xl:grid @xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.25fr)_auto] @xl:items-end",
+                    RuleSingleField = "@xl:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)_auto]",
+                    FieldSelect = sizing.MinWidthNone,
+                    OperatorField = sizing.MinWidthNone,
+                    ValueField = sizing.MinWidthNone,
+                    ValueSpacer = $"{display.Hidden} @xl:block",
+                    RemoveButton = $"{display.InlineFlex} {anchor.Center} {flexbox.ShrinkNone} {tokens.Transparent} {neutralText.Muted} [&_i]:text-sm hover:bg-red-50 hover:text-red-700 active:bg-red-100 dark:hover:bg-red-500/15 dark:hover:text-red-300 dark:active:bg-red-500/25 forced-colors:text-[ButtonText] forced-colors:hover:text-[Highlight]",
+                    RemoveButtonSize = $"{tokens.InputHeight} aspect-square",
+                    RemoveButtonDenseSize = $"{tokens.InputDenseHeight} aspect-square",
+                    RemoveCell = $"{display.Flex} {flexbox.Justify.End}",
+                    Actions = $"{display.Flex} {flexbox.Wrap} {flexbox.Align.Center} {spacing.Gap[2]}",
+                    Footer = $"ms-auto {display.Flex} {flexbox.Wrap} {flexbox.Align.Center} {spacing.Gap[2]}",
+                    Empty = $"{rounded.Lg} {borderWidth.Thin} border-dashed {neutralSurface.Border} {spacing.PaddingX[3]} {spacing.PaddingY[4]} {typography.Size.Sm} {typography.AlignCenter} {neutralText.Muted}",
+                    ColumnFilterCondition = $"{display.Flex} {flexbox.Col} {spacing.Gap[1.5]} {sizing.MinWidthNone}",
+                    ColumnFilterConditionLabel = $"{typography.Size.Sm} {typography.Weight.Medium} {neutralText.Secondary}",
+                    ColumnFilterFields = $"{display.Grid} {spacing.Gap[2]} @xs:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] @xs:items-start",
+                    ColumnFilterLogic = $"{display.Flex} {flexbox.Align.Center} {spacing.Gap[3]} {neutralSurface.Border} before:flex-1 before:border-t before:border-inherit after:flex-1 after:border-t after:border-inherit forced-colors:before:border-[CanvasText] forced-colors:after:border-[CanvasText]"
+                },
                 new TwSpreadsheetTheme
                 {
                     Root = $"{positioning.Relative} {display.Flex} {flexbox.Col} {sizing.FullWidth} {sizing.MinWidthNone} text-start {rounded.Lg} {borderWidth.Thin} {neutralSurface.Border} {neutralSurface.Background} {neutralText.Heading}",
@@ -1921,7 +1951,6 @@ public static class TescoTheme
                     FilterDialog = "sm:max-w-lg",
                     FilterSection = $"{display.Flex} {flexbox.Col} gap-2 pt-4 border-t {neutralSurface.Border} first:pt-0 first:border-t-0",
                     FilterSectionTitle = $"{typography.Size.Xs} {typography.Weight.Semibold} uppercase tracking-wide {neutralText.Muted}",
-                    FilterConditions = "sm:[&>div:not([role=group])]:grid sm:[&>div:not([role=group])]:grid-cols-2 sm:[&>div:not([role=group])]:items-end",
                     FilterSearch = $"{sizing.FullWidth} h-11 sm:h-9 {rounded.Md} {borderWidth.Thin} {neutralSurface.BorderStrong} {tokens.Transparent} px-3 text-base sm:text-sm {neutralText.Heading} {interaction.FocusOutlineNone} focus-visible:border-grocerblue-600 dark:focus-visible:border-grocerblue-400 {tokens.FocusRing}",
                     FilterItem = $"{rounded.Sm} px-2 py-1.5 {tokens.RowHover}",
                     FilterFooter = $"mt-6 {display.Flex} flex-col-reverse sm:flex-row sm:items-center gap-2",
@@ -2187,6 +2216,29 @@ public static class TescoTheme
                     Medium = "text-2xl",
                     Large = "text-4xl"
                 },
+                new TwOtpTheme
+                {
+                    Field = $"{positioning.Relative} {display.InlineFlex} {flexbox.ShrinkNone} max-w-full select-none touch-manipulation",
+                    Slots = $"{display.Flex} {flexbox.Align.Center} {spacing.Gap[2]}",
+                    Slot = $"group/otp-slot {positioning.Relative} {display.Flex} {flexbox.Align.Center} {flexbox.Justify.Center} {flexbox.ShrinkNone} {borderWidth.Thin} {neutralSurface.BorderStrong} {neutralSurface.Background} {neutralText.Heading} {typography.Weight.Semibold} tabular-nums leading-none {transition.ColorsFast} {transition.EaseInOut}",
+                    SlotActive = "data-[active]:z-10 data-[active]:border-grocerblue-600 dark:data-[active]:border-grocerblue-400 data-[active]:ring-2 data-[active]:ring-grocerblue-500 dark:data-[active]:ring-grocerblue-400 forced-colors:data-[active]:outline-2 forced-colors:data-[active]:outline-[Highlight]",
+                    SlotFilled = "border-[oklch(21%_0.006_285.885)]/70 dark:border-[oklch(97.807%_0.029_256.847)]/65",
+                    SlotInvalid = "border-red-700 dark:border-rose-300",
+                    SlotReadOnly = neutralSurface.BackgroundSubtle,
+                    ReadOnlyFocusRing = "has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-4 has-[input:focus-visible]:outline-grocerblue-500 dark:has-[input:focus-visible]:outline-grocerblue-400 forced-colors:has-[input:focus-visible]:outline-[Highlight]",
+                    Character = interaction.PointerEventsNone,
+                    Caret = $"{display.Hidden} h-[1.1em] w-px bg-current animate-pulse motion-reduce:animate-none {interaction.PointerEventsNone} group-data-[active=caret]/otp-slot:block forced-colors:bg-[CanvasText]",
+                    Separator = $"h-0.5 w-3 {flexbox.ShrinkNone} {rounded.Full} bg-[oklch(21%_0.006_285.885)]/35 dark:bg-[oklch(97.807%_0.029_256.847)]/35 forced-colors:bg-[CanvasText]",
+                    Input = $"{positioning.Absolute} inset-0 z-20 {sizing.Full} {spacing.Margin[0]} {spacing.Padding[0]} border-0 {tokens.Transparent} {typography.Size.Base} text-transparent [-webkit-text-fill-color:transparent] caret-transparent selection:bg-transparent appearance-none outline-none cursor-text autofill:transition-[background-color] autofill:duration-[600000s] disabled:cursor-not-allowed read-only:cursor-default",
+                    Hint = display.ScreenReaderOnly,
+                    Disabled = $"{interaction.DisabledOpacity} {interaction.DisabledCursor}",
+                    Small = $"h-10 w-9 {typography.Size.Base}",
+                    Medium = $"h-12 w-11 {typography.Size.Xl}",
+                    Large = $"h-14 w-12 {typography.Size.Xl2}",
+                    SmallRound = $"size-10 {typography.Size.Base}",
+                    MediumRound = $"size-12 {typography.Size.Xl}",
+                    LargeRound = $"size-14 {typography.Size.Xl2}"
+                },
                 new TwRangeSliderTheme
                 {
                     Handle = $"{positioning.Absolute} inset-0 {interaction.PointerEventsNone}",
@@ -2372,8 +2424,9 @@ public static class TescoTheme
                     LoadingCell = $"{spacing.PaddingY[2.5]} {typography.AlignCenter} {neutralText.Muted}",
                     ActionsCell = "w-px whitespace-nowrap",
                     EditingRow = "!bg-grocerblue-50 dark:!bg-grocerblue-500/10",
-                    FilterPanel = $"z-50 w-72 max-w-[calc(100vw-1rem)] {rounded.Lg} {borderWidth.Thin} {neutralSurface.Border} {neutralSurface.Background} shadow-lg {spacing.Padding[2]} {interaction.FocusOutlineNone}",
-                    FilterHeading = $"{display.Flex} {flexbox.Align.Center} {spacing.Gap[1]} {spacing.MarginBottom[2]} {typography.Size.Sm} {typography.Weight.Semibold} {neutralText.Heading}"
+                    FilterPanel = $"z-50 w-72 max-w-[calc(100vw-1rem)] {rounded.Lg} {borderWidth.Thin} {neutralSurface.Border} {neutralSurface.Background} shadow-lg {spacing.Padding[3]} {interaction.FocusOutlineNone}",
+                    FilterHeading = $"{display.Flex} {flexbox.Align.Center} {spacing.Gap[1]} {spacing.MarginBottom[3]} {typography.Size.Sm} {typography.Weight.Semibold} {neutralText.Heading}",
+                    FilterActions = $"{display.Grid} grid-cols-2 {spacing.Gap[2]} {spacing.MarginTop[1]} {spacing.PaddingTop[3]} border-t {neutralSurface.Border}"
                 },
                 new TwToastTheme
                 {

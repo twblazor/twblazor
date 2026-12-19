@@ -8,6 +8,7 @@ using Microsoft.JSInterop;
 using System.Globalization;
 using TwBlazor.Charting;
 using TwBlazor.Enums;
+using TwBlazor.Extensions;
 using TwBlazor.Localization;
 using TwBlazor.Models;
 using TwBlazor.Utilities;
@@ -244,21 +245,8 @@ public partial class TwGanttChart
         await CollapsedIdsChanged.InvokeAsync(next);
     }
 
-    private async Task InvokeGanttScriptAsync(string identifier, params object?[] args)
-    {
-        try
-        {
-            await ganttJs.InvokeVoidAsync(identifier, args);
-        }
-        catch (JSDisconnectedException)
-        {
-            // The circuit disconnected before the script could run.
-        }
-        catch (InvalidOperationException)
-        {
-            // JS interop is not available (prerendering).
-        }
-    }
+    private async Task InvokeGanttScriptAsync(string identifier, params object?[] args) =>
+        await ganttJs.TryInvokeVoidAsync(identifier, args);
 
     private static DateTime Min(DateTime a, DateTime b) => a < b ? a : b;
 

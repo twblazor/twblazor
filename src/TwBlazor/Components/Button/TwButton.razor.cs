@@ -224,11 +224,17 @@ public partial class TwButton : TwBlazorComponentBase
 
     private void ResetTooltipDismissal() => tooltipDismissed = false;
 
+    /// <summary>
+    /// Gets whether the button shows text or content beside its icons. Without any, the icons get no gap, so an icon
+    /// only button keeps its icon centred.
+    /// </summary>
+    private bool hasContent => ChildContent is not null || !string.IsNullOrEmpty(Label);
+
     private string startIconClasses => new ClassBuilder(theme.IconTypography)
-        .AddClass(options.Theme.Spacing.MarginEnd.Get(2)).Build();
+        .AddClass(options.Theme.Spacing.MarginEnd.Get(2), hasContent).Build();
 
     private string endIconClasses => new ClassBuilder(theme.IconTypography)
-        .AddClass(options.Theme.Spacing.MarginStart.Get(2)).Build();
+        .AddClass(options.Theme.Spacing.MarginStart.Get(2), hasContent).Build();
 
     /// <summary>
     /// Handles the click event asynchronously, invoking the associated callback if the component is enabled.

@@ -205,6 +205,70 @@ public class ThemeSurfaceTests
         Assert.Contains($"[class~=\"{token}\"]", rule);
     }
 
+    [Fact]
+    public void SideColorTokens_FindTheClassesThatColorPartOfABorder_ButNotBorderWidths()
+    {
+        var tokens = ThemeSurface.SideColorTokens(ThemeTemplate.Default);
+
+        Assert.Contains("border-t-purple-600", tokens);
+        Assert.Contains("dark:border-t-purple-500", tokens);
+        Assert.Contains("border-x-transparent", tokens);
+        Assert.DoesNotContain(tokens, token => token.Contains("border-t-0") || token.Contains("border-s-4") || token.Contains("border-b-2"));
+        Assert.Equal(tokens.Count, tokens.Distinct().Count());
+    }
+
+    [Fact]
+    public void ABorderRecolor_LeavesTheSpinnersArc_AloneWhenTheBackgroundChanges()
+    {
+        // The spinner's track is a neutral border class and its arc a border-t color class on the same element.
+        // A plain border-color rule, written after the compiled stylesheet, painted over the arc, so every spinner
+        // in the preview turned into a still, single colored ring.
+        string[] sideColors = ["border-t-purple-600", "dark:border-t-purple-500", "border-x-transparent"];
+
+        var rule = ThemeSurface.Translate("border-[oklch(92%_0_0)]", _cream, sideColors);
+
+        Assert.NotNull(rule);
+        Assert.Contains(":where(:not([class~=\"border-t-purple-600\"], [class~=\"dark:border-t-purple-500\"], [class~=\"border-x-transparent\"])) { border-color:", rule);
+        Assert.Contains(":where(:not([class~=\"border-t-purple-600\"], [class~=\"dark:border-t-purple-500\"])) { border-top-color:", rule);
+        Assert.Contains(":where(:not([class~=\"border-x-transparent\"])) { border-left-color:", rule);
+        Assert.Contains(":where(:not([class~=\"border-x-transparent\"])) { border-right-color:", rule);
+        Assert.Matches(@"\[class~=""border-t-purple-600""\], \[class~=""dark:border-t-purple-500""\], \[class~=""border-x-transparent""\]\) \{ border-bottom-color:", rule);
+    }
+
+    [Fact]
+    public void ABorderRecolor_KeepsTheSpecificityOfTheClassItReplaces()
+    {
+        // Anything past the class's own attribute selector sits in :where(), so a focus or hover border from the
+        // compiled stylesheet still wins over the recolor, as it does over the original class.
+        var rule = ThemeSurface.Translate("border-[oklch(92%_0_0)]", _cream, ["border-t-purple-600"])!;
+
+        foreach (var selector in rule.Split('}', StringSplitOptions.RemoveEmptyEntries).Select(part => part.Split('{')[0].Trim()))
+        {
+            var afterClass = selector[(selector.IndexOf("\"]", StringComparison.Ordinal) + 2)..];
+            Assert.Matches(@"^(:where\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))+$", afterClass);
+        }
+    }
+
+    [Fact]
+    public void ABorderRecolor_WithoutSideColors_IsASingleBorderColorRule()
+    {
+        var rule = ThemeSurface.Translate("border-[oklch(92%_0_0)]", _cream);
+
+        Assert.NotNull(rule);
+        Assert.Contains(" { border-color:", rule);
+        Assert.DoesNotContain("border-top-color", rule);
+    }
+
+    [Fact]
+    public void ThePageRules_PassTheThemesSideColorsToEveryBorderRecolor()
+    {
+        var css = ThemeSurface.BuildCss(ThemeTemplate.Default, _cream);
+
+        Assert.Contains("[class~=\"border-[oklch(92%_0_0)]\"]:where(:not(.dark, .dark *)):where(:not(", css);
+        Assert.Contains("[class~=\"border-t-purple-600\"]", css);
+        Assert.Contains("border-top-color:", css);
+    }
+
     [Theory]
     [InlineData("group-hover:bg-[oklch(100%_0_0)]")]
     [InlineData("outline-[oklch(100%_0_0)]")]

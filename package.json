@@ -24,7 +24,7 @@
   "homepage": "https://github.com/twblazor/twblazor#readme",
   "devDependencies": {
     "@vitest/coverage-v8": "^5.1.2",
-    "jsdom": "^31.2.0",
+    "jsdom": "^31.3.0",
     "vitest": "^5.1.2"
   }
 }

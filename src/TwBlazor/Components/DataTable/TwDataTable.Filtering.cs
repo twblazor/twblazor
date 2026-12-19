@@ -31,9 +31,6 @@ public partial class TwDataTable<TItem>
         .AddClass(options.Theme.Flexbox.Col)
         .AddClass(options.Theme.Spacing.Gap.Get(2)).Build();
 
-    private string filterButtonsClasses => new ClassBuilder(options.Theme.Display.Flex)
-        .AddClass(options.Theme.Spacing.Gap.Get(1)).Build();
-
     private ColumnFilter? FilterOf(string columnName) =>
         columnStates.FirstOrDefault(s => s.Name == columnName)?.Filter;
 

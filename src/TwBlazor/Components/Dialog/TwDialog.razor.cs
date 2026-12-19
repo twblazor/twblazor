@@ -9,6 +9,7 @@ using Microsoft.JSInterop;
 using System.Diagnostics;
 using TwBlazor.Builders;
 using TwBlazor.Configuration.Components;
+using TwBlazor.Extensions;
 using TwBlazor.Localization;
 using TwBlazor.Models;
 using TwBlazor.Services;
@@ -161,25 +162,14 @@ public partial class TwDialog : TwBlazorComponentBase, IAsyncDisposable
     {
         if (trapRegistered || escapeRegistered)
         {
-            try
+            if (escapeRegistered)
             {
-                if (escapeRegistered)
-                {
-                    await jSRuntime.InvokeVoidAsync("twDialog.unregisterEscape", surfaceRef);
-                }
+                await jSRuntime.TryInvokeVoidAsync("twDialog.unregisterEscape", surfaceRef);
+            }
 
-                if (trapRegistered)
-                {
-                    await jSRuntime.InvokeVoidAsync("twDialog.releaseFocusTrap", surfaceRef);
-                }
-            }
-            catch (JSDisconnectedException)
+            if (trapRegistered)
             {
-                // The circuit is already gone; nothing left to clean up.
-            }
-            catch (InvalidOperationException)
-            {
-                // JS interop unavailable during teardown (e.g. prerendering); safe to ignore.
+                await jSRuntime.TryInvokeVoidAsync("twDialog.releaseFocusTrap", surfaceRef);
             }
         }
 
