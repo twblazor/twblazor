@@ -1852,18 +1852,6 @@ public static class Trading212Theme
                     SourceInput = $"font-mono {typography.Size.Sm} leading-6 !rounded-none !border-0 !bg-transparent !px-4 !py-3 !shadow-none focus:!ring-0",
                     HelperText = $"{spacing.MarginTop[2]} {spacing.MarginStart[1]} {typography.Size.Sm} leading-4 {neutralText.Secondary}"
                 },
-                new TwFilterEditorTheme
-                {
-                    Base = $"@container {display.Flex} {flexbox.Col} {spacing.Gap[3]} {sizing.MinWidthNone}",
-                    Condition = $"{display.Flex} {flexbox.Col} {spacing.Gap[1.5]} {sizing.MinWidthNone}",
-                    ConditionLabel = $"{typography.Size.Sm} {typography.Weight.Medium} {neutralText.Secondary}",
-                    Uppercase = "uppercase tracking-wide",
-                    Fields = $"{display.Grid} {spacing.Gap[2]} @xs:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] @xs:items-start",
-                    OperatorField = sizing.MinWidthNone,
-                    ValueField = sizing.MinWidthNone,
-                    Logic = $"{display.Flex} {flexbox.Align.Center} {spacing.Gap[3]} {neutralSurface.Border} before:flex-1 before:border-t before:border-inherit after:flex-1 after:border-t after:border-inherit forced-colors:before:border-[CanvasText] forced-colors:after:border-[CanvasText]",
-                    LogicGroup = flexbox.ShrinkNone
-                },
                 new TwFilterBuilderTheme
                 {
                     Base = $"@container {display.Flex} {flexbox.Col} {spacing.Gap[3]} {sizing.MinWidthNone}",
@@ -1888,7 +1876,11 @@ public static class Trading212Theme
                     RemoveCell = $"{display.Flex} {flexbox.Justify.End}",
                     Actions = $"{display.Flex} {flexbox.Wrap} {flexbox.Align.Center} {spacing.Gap[2]}",
                     Footer = $"ms-auto {display.Flex} {flexbox.Wrap} {flexbox.Align.Center} {spacing.Gap[2]}",
-                    Empty = $"{rounded.Lg} {borderWidth.Thin} border-dashed {neutralSurface.Border} {spacing.PaddingX[3]} {spacing.PaddingY[4]} {typography.Size.Sm} {typography.AlignCenter} {neutralText.Muted}"
+                    Empty = $"{rounded.Lg} {borderWidth.Thin} border-dashed {neutralSurface.Border} {spacing.PaddingX[3]} {spacing.PaddingY[4]} {typography.Size.Sm} {typography.AlignCenter} {neutralText.Muted}",
+                    ColumnFilterCondition = $"{display.Flex} {flexbox.Col} {spacing.Gap[1.5]} {sizing.MinWidthNone}",
+                    ColumnFilterConditionLabel = $"{typography.Size.Sm} {typography.Weight.Medium} {neutralText.Secondary}",
+                    ColumnFilterFields = $"{display.Grid} {spacing.Gap[2]} @xs:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] @xs:items-start",
+                    ColumnFilterLogic = $"{display.Flex} {flexbox.Align.Center} {spacing.Gap[3]} {neutralSurface.Border} before:flex-1 before:border-t before:border-inherit after:flex-1 after:border-t after:border-inherit forced-colors:before:border-[CanvasText] forced-colors:after:border-[CanvasText]"
                 },
                 new TwSpreadsheetTheme
                 {

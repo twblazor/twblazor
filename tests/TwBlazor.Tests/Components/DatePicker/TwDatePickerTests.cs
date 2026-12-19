@@ -1196,7 +1196,7 @@ public class TwDatePickerTests : TwBlazorTestBase
     {
         var cut = TestContext.Render<TwDatePicker>(p => p.Add(x => x.SelectedDate, new DateTime(2026, 1, 2)));
 
-        cut.Render(p => p.Add(x => x.SelectedDate, new DateTime(2026, 4, 5)).Add(x => x.Value, (string?)null));
+        cut.Render(p => p.Add(x => x.SelectedDate, new DateTime(2026, 4, 5)).Add(x => x.Value, null));
 
         Assert.Equal("05/04/2026", cut.Find("input").GetAttribute("value"));
     }

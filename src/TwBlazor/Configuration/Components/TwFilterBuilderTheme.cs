@@ -6,18 +6,21 @@ using System.Diagnostics.CodeAnalysis;
 namespace TwBlazor.Configuration.Components;
 
 /// <summary>
-/// Theme configuration for the filter builder (<see cref="TwBlazor.Components.TwFilterBuilder"/>). Override any
-/// property to customize the builder globally.
+/// Theme configuration for the filter builder (<see cref="TwBlazor.Components.TwFilterBuilder"/>) and the conditions
+/// in the column filters of <see cref="TwBlazor.Components.TwDataTable{TItem}"/> and the table filters of
+/// <see cref="TwBlazor.Components.TwSpreadsheet"/>, which share their fields and And or Or choice. Override any
+/// property to customize them globally.
 /// </summary>
 /// <remarks>
-/// The root is a size container (<c>@container</c>), so <see cref="Rule"/> can lay a condition's fields out in a row
-/// once the builder itself is wide enough, whatever the width of the screen.
+/// The root is a size container (<c>@container</c>), so <see cref="Rule"/> can lay a condition's fields out in a row,
+/// and <see cref="ColumnFilterFields"/> can put a comparison beside its value, once the filter itself is wide enough,
+/// whatever the width of the screen. The properties starting <c>ColumnFilter</c> style only the column filters.
 /// </remarks>
 [ExcludeFromCodeCoverage]
 public class TwFilterBuilderTheme
 {
     /// <summary>
-    /// Gets or sets the classes for the root element.
+    /// Gets or sets the classes for the root element of the builder and of a column filter.
     /// </summary>
     public required string Base { get; set; }
 
@@ -44,18 +47,19 @@ public class TwFilterBuilderTheme
     public required string GroupTitle { get; set; }
 
     /// <summary>
-    /// Gets or sets whether the group titles are shown in uppercase. Off by default, so they follow the theme's sentence case
-    /// headings; a component's <c>UppercaseLabels</c> parameter overrides it.
+    /// Gets or sets whether the visible headings, the group titles and the column filters' condition headings, are shown
+    /// in uppercase. Off by default, so they follow the theme's sentence case headings; a component's
+    /// <c>UppercaseLabels</c> parameter overrides it.
     /// </summary>
     public bool LabelUppercase { get; set; }
 
     /// <summary>
-    /// Gets or sets the classes added to the group titles when they are shown in uppercase.
+    /// Gets or sets the classes added to the visible headings when they are shown in uppercase.
     /// </summary>
     public required string Uppercase { get; set; }
 
     /// <summary>
-    /// Gets or sets extra classes for a group's And or Or toggle group.
+    /// Gets or sets extra classes for the And or Or toggle group of a builder's group or a column filter.
     /// </summary>
     public string LogicGroup { get; set; } = string.Empty;
 
@@ -94,12 +98,12 @@ public class TwFilterBuilderTheme
     public string FieldSelect { get; set; } = string.Empty;
 
     /// <summary>
-    /// Gets or sets the classes for the root of a condition's comparison field.
+    /// Gets or sets the classes for the root of a condition's comparison field, in the builder and the column filters.
     /// </summary>
     public string OperatorField { get; set; } = string.Empty;
 
     /// <summary>
-    /// Gets or sets the classes for the root of a condition's value field.
+    /// Gets or sets the classes for the root of a condition's value field, in the builder and the column filters.
     /// </summary>
     public string ValueField { get; set; } = string.Empty;
 
@@ -147,4 +151,26 @@ public class TwFilterBuilderTheme
     /// Gets or sets the classes for the message shown in a group with no conditions.
     /// </summary>
     public required string Empty { get; set; }
+
+    /// <summary>
+    /// Gets or sets the classes for each condition of a column filter: its heading and its fields.
+    /// </summary>
+    public required string ColumnFilterCondition { get; set; }
+
+    /// <summary>
+    /// Gets or sets the classes for the visible heading of each condition of a column filter, such as "First
+    /// condition", which also names the condition for screen readers.
+    /// </summary>
+    public required string ColumnFilterConditionLabel { get; set; }
+
+    /// <summary>
+    /// Gets or sets the classes for the element holding a column filter condition's comparison and value fields.
+    /// </summary>
+    public required string ColumnFilterFields { get; set; }
+
+    /// <summary>
+    /// Gets or sets the classes for the row between a column filter's two conditions that holds the And or Or choice,
+    /// such as the lines drawn either side of it.
+    /// </summary>
+    public required string ColumnFilterLogic { get; set; }
 }

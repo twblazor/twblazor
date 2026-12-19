@@ -1,8 +1,8 @@
 // Copyright (c) 2025 Jack Shuter @ TwBlazor - twblazor.com
 // Licensed under the MIT License. See LICENSE.txt in the project root for license information.
 
-using System.ComponentModel;
 using Microsoft.AspNetCore.Components;
+using System.ComponentModel;
 using TwBlazor.Configuration.Components;
 using TwBlazor.Enums;
 using TwBlazor.Localization;
@@ -32,7 +32,7 @@ namespace TwBlazor.Components.Internal;
 [EditorBrowsable(EditorBrowsableState.Never)]
 public partial class TwFilterEditor : TwFilterComponentBase
 {
-    private TwFilterEditorTheme theme => options.Theme.Components.Require<TwFilterEditorTheme>();
+    private TwFilterBuilderTheme theme => options.Theme.Components.Require<TwFilterBuilderTheme>();
 
     /// <summary>
     /// Gets or sets the filter to edit. A missing second condition is added, starting with the first comparison
@@ -107,7 +107,7 @@ public partial class TwFilterEditor : TwFilterComponentBase
     /// <summary>
     /// Gets the classes of the visible condition headings, uppercased when <see cref="TwFilterComponentBase.UppercaseLabels"/> or the theme asks.
     /// </summary>
-    private string conditionLabelClasses => new ClassBuilder(theme.ConditionLabel)
+    private string conditionLabelClasses => new ClassBuilder(theme.ColumnFilterConditionLabel)
         .AddClass(theme.Uppercase, UppercaseLabels ?? theme.LabelUppercase).Build();
 
     private string secondLabel => SecondConditionLabel ?? localizer[TwStrings.DataTable_SecondCondition];

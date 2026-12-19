@@ -15,7 +15,7 @@
     @condition((Filter.First, "first", firstLabel))
     @if (showSecond)
     {
-        <div class="@theme.Logic">
+        <div class="@theme.ColumnFilterLogic">
             <TwToggleGroup T="FilterLogic?"
                            Id="@($"{fieldPrefix}-logic")"
                            Class="@theme.LogicGroup"
@@ -36,9 +36,9 @@
 
 @code {
     private RenderFragment<(FilterCondition Condition, string Part, string Label)> condition => context =>
-        @<div class="@theme.Condition" role="group" aria-labelledby="@($"{fieldPrefix}-{context.Part}-label")">
+        @<div class="@theme.ColumnFilterCondition" role="group" aria-labelledby="@($"{fieldPrefix}-{context.Part}-label")">
             <div id="@($"{fieldPrefix}-{context.Part}-label")" class="@conditionLabelClasses">@context.Label</div>
-            <div class="@theme.Fields">
+            <div class="@theme.ColumnFilterFields">
                 @conditionFields(new ConditionFields(
                     $"{fieldPrefix}-{context.Part}",
                     Type,

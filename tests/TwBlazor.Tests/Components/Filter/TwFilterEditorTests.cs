@@ -197,15 +197,15 @@ public class TwFilterEditorTests : TwBlazorTestBase
     [Fact]
     public void Theme_StylesTheParts_AndClassIsAdded()
     {
-        var theme = Theme.Components.Require<TwBlazor.Configuration.Components.TwFilterEditorTheme>();
+        var theme = Theme.Components.Require<TwFilterBuilderTheme>();
         var cut = Render(new ColumnFilter(), p => p.Add(x => x.Class, "my-editor"));
 
         var root = cut.Find("#f");
         Assert.Contains("my-editor", root.ClassList);
         Assert.Contains("@container", root.ClassList);
-        Assert.Equal(theme.ConditionLabel, cut.Find("#f-first-label").GetAttribute("class"));
+        Assert.Equal(theme.ColumnFilterConditionLabel, cut.Find("#f-first-label").GetAttribute("class"));
         Assert.NotNull(cut.Find("#f-logic").ParentElement);
-        Assert.Equal(theme.Logic, cut.Find("#f-logic").ParentElement!.GetAttribute("class"));
+        Assert.Equal(theme.ColumnFilterLogic, cut.Find("#f-logic").ParentElement!.GetAttribute("class"));
     }
 
     [Fact]
@@ -322,7 +322,7 @@ public class TwFilterEditorTests : TwBlazorTestBase
     [Fact]
     public void ConditionHeadings_AreSentenceCase_UnlessTheThemeOrParameterAsksForUppercase()
     {
-        var editorTheme = Theme.Components.Require<TwFilterEditorTheme>();
+        var editorTheme = Theme.Components.Require<TwFilterBuilderTheme>();
         string Heading(IRenderedComponent<TwFilterEditor> cut) => cut.Find("[id$='-first-label']").ClassName!;
 
         Assert.DoesNotContain("uppercase", Heading(Render(new ColumnFilter())));
