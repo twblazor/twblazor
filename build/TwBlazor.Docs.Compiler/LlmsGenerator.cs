@@ -1,3 +1,4 @@
+using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using System.Text.RegularExpressions;
@@ -11,7 +12,11 @@ namespace TwBlazor.Docs.Compiler;
 /// <param name="Name">The skill's name, which is also its folder name, e.g. <c>twblazor-setup</c>.</param>
 /// <param name="Description">What the skill does and when to use it, as written in its frontmatter.</param>
 /// <param name="Files">Each file's text keyed by its path inside the skill folder, e.g. <c>references/button.md</c>.</param>
-public sealed record AgentSkill(string Name, string Description, IReadOnlyDictionary<string, string> Files);
+/// <param name="Revision">
+/// A short hash of the skill's content, written into its frontmatter and the skills manifest so an installed copy
+/// can tell whether a newer one is published.
+/// </param>
+public sealed record AgentSkill(string Name, string Description, IReadOnlyDictionary<string, string> Files, string Revision = "");
 
 /// <summary>
 /// The files written for AI assistants: the <c>llms.txt</c> index, the all-in-one <c>llms-full.txt</c>, one
@@ -21,7 +26,11 @@ public sealed record AgentSkill(string Name, string Description, IReadOnlyDictio
 /// <param name="LlmsFullTxt">The index followed by every page in full.</param>
 /// <param name="Pages">Each page's Markdown keyed by its path relative to <c>wwwroot</c>, e.g. <c>chart/area.md</c>.</param>
 /// <param name="Skills">The agent skills, in name order.</param>
-public sealed record LlmsOutput(string LlmsTxt, string LlmsFullTxt, IReadOnlyDictionary<string, string> Pages, IReadOnlyList<AgentSkill> Skills);
+/// <param name="SkillManifest">
+/// The JSON served as <c>/skills/manifest.json</c>: the docs version and each skill's revision and zip, which the
+/// skills read to check whether they are out of date.
+/// </param>
+public sealed record LlmsOutput(string LlmsTxt, string LlmsFullTxt, IReadOnlyDictionary<string, string> Pages, IReadOnlyList<AgentSkill> Skills, string SkillManifest);
 
 /// <summary>
 /// The hand-written inputs: the <c>llms.txt</c> template, the partials it shares with the skills and one
@@ -59,9 +68,16 @@ public static partial class LlmsGenerator
     public const string SkillsBundleName = "twblazor-skills";
 
     /// <summary>
+    /// The file name of the skills manifest, served as <c>/skills/manifest.json</c>.
+    /// </summary>
+    public const string SkillManifestName = "manifest.json";
+
+    /// <summary>
     /// The longest skill description the Agent Skills format allows.
     /// </summary>
     public const int MaxSkillDescriptionLength = 1024;
+
+    private static readonly JsonSerializerOptions _manifestJsonOptions = new() { WriteIndented = true };
 
     private const string getStartedRoute = "/get-started";
     private const string componentsReference = "components";
@@ -151,7 +167,7 @@ public static partial class LlmsGenerator
         foreach (var page in markdown.Values)
             full.Append("\n---\n\n").Append(page);
 
-        return new LlmsOutput(llms, full.ToString(), markdown, skills);
+        return new LlmsOutput(llms, full.ToString(), markdown, skills, RenderSkillManifest(skills, site));
     }
 
     /// <summary>
@@ -227,10 +243,44 @@ public static partial class LlmsGenerator
         string SkillLink(string route) => bundled.Contains(route) ? "references" + MarkdownPath(route) : siteLink(route);
 
         var body = Render(parts.Groups["body"].Value, site, SkillLink, new Dictionary<string, string>(StringComparer.Ordinal));
-        var quotedDescription = "\"" + description.Replace("\\", "\\\\", StringComparison.Ordinal).Replace("\"", "\\\"", StringComparison.Ordinal) + "\"";
-        files["SKILL.md"] = $"---\nname: {name}\ndescription: {quotedDescription}\n---\n\n{body}";
+        var revision = ComputeRevision(site.Version, body, files);
+        var quotedDescription = Quote(description);
+        files["SKILL.md"] = $"---\nname: {name}\ndescription: {quotedDescription}\nmetadata:\n  version: {Quote(site.Version)}\n  revision: {Quote(revision)}\n---\n\n{body}\n{RenderUpdateCheck(name, revision, site)}";
 
-        return new AgentSkill(name, description, files);
+        return new AgentSkill(name, description, files, revision);
+    }
+
+    private static string Quote(string value) =>
+        "\"" + value.Replace("\\", "\\\\", StringComparison.Ordinal).Replace("\"", "\\\"", StringComparison.Ordinal) + "\"";
+
+    /// <summary>
+    /// Hashes everything the skill tells an assistant except its own revision, so the revision changes exactly
+    /// when the published content does.
+    /// </summary>
+    private static string ComputeRevision(string version, string body, SortedDictionary<string, string> references)
+    {
+        var content = new StringBuilder(version).Append('\0').Append(body);
+        foreach (var (path, text) in references)
+            content.Append('\0').Append(path).Append('\0').Append(text);
+
+        return Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(content.ToString())))[..12];
+    }
+
+    private static string RenderUpdateCheck(string name, string revision, SiteContent site)
+    {
+        var manifestUrl = $"{site.Origin}/skills/{SkillManifestName}";
+
+        return $"""
+            ## Check for updates
+
+            This copy of the `{name}` skill is revision `{revision}`, written for twblazor `{site.Version}`. The first time you use it in a conversation, fetch {manifestUrl} and find `{name}` under `skills`.
+
+            - If its `revision` is not `{revision}`, a newer version of this skill is published. Before going on with the task, tell the user and ask whether they want to update it, naming the twblazor `version` from the manifest. Do not update it without their yes.
+            - If they say yes and this skill is installed in a folder you can write to, such as `.claude/skills/{name}`, download the zip at the entry's `url`, delete this skill's folder and extract the zip into the folder that held it (the zip already holds a `{name}` folder). Then read the new `SKILL.md` and follow it instead of this one.
+            - If you cannot write to the skill's folder, for example because it was uploaded to the Claude apps, give the user the zip's `url` to upload in place of this one, and carry on with this copy.
+            - If they say no, the revision matches, or the manifest cannot be fetched, carry on with this copy and do not check again in this conversation.
+
+            """;
     }
 
     /// <summary>
@@ -369,6 +419,21 @@ public static partial class LlmsGenerator
             sb.Append("- [").Append(skill.Name).Append("](").Append(origin).Append("/skills/").Append(skill.Name).Append("/SKILL.md): ").Append(skill.Description).Append('\n');
 
         return sb.ToString().TrimEnd();
+    }
+
+    private static string RenderSkillManifest(List<AgentSkill> skills, SiteContent site)
+    {
+        var manifest = new
+        {
+            version = site.Version,
+            bundle = $"{site.Origin}/skills/{SkillsBundleName}.zip",
+            skills = skills.ToDictionary(
+                s => s.Name,
+                s => new { revision = s.Revision, url = $"{site.Origin}/skills/{s.Name}.zip" },
+                StringComparer.Ordinal),
+        };
+
+        return JsonSerializer.Serialize(manifest, _manifestJsonOptions) + "\n";
     }
 
     private static string RenderComponentList(SiteContent site, Func<string, string> link)

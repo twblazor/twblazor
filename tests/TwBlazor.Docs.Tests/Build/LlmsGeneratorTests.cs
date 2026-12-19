@@ -1,3 +1,4 @@
+using System.Text.Json;
 using TwBlazor.Docs.Compiler;
 
 namespace TwBlazor.Docs.Tests.Build;
@@ -100,7 +101,9 @@ public class LlmsGeneratorTests
 
         Assert.Equal("twblazor-setup", skill.Name);
         Assert.Equal(["SKILL.md", "references/get-started.md"], skill.Files.Keys);
-        Assert.StartsWith("---\nname: twblazor-setup\ndescription: \"Sets twblazor up. Use when installing it.\"\n---\n\n# Setup\n", skill.Files["SKILL.md"]);
+        Assert.StartsWith(
+            $"---\nname: twblazor-setup\ndescription: \"Sets twblazor up. Use when installing it.\"\nmetadata:\n  version: \"3.0.1\"\n  revision: \"{skill.Revision}\"\n---\n\n# Setup\n",
+            skill.Files["SKILL.md"]);
         Assert.Equal(Generate().Pages["get-started.md"], skill.Files["references/get-started.md"]);
     }
 
@@ -112,6 +115,50 @@ public class LlmsGeneratorTests
         Assert.Contains("- Use the [guide](references/get-started.md).", skillMd);
         Assert.Contains("Read references/get-started.md or https://twblazor.com/button.md.", skillMd);
         Assert.Contains("| `TwButton` | `TwButtonTheme` |", skillMd);
+    }
+
+    [Fact]
+    public void Generate_Skill_GetsAShortRevision_ThatIsStableAndChangesWithItsContent()
+    {
+        var revision = Assert.Single(Generate().Skills).Revision;
+        var edited = setupSkill.Replace("# Setup", "# Set up twblazor", StringComparison.Ordinal);
+
+        Assert.Matches("^[0-9a-f]{12}$", revision);
+        Assert.Equal(revision, Assert.Single(Generate().Skills).Revision);
+        Assert.NotEqual(revision, Assert.Single(Generate(Templates(edited)).Skills).Revision);
+    }
+
+    [Fact]
+    public void Generate_Skill_EndsWithAnUpdateCheck_ThatAsksBeforeUpdating()
+    {
+        var skill = Assert.Single(Generate().Skills);
+        var skillMd = skill.Files["SKILL.md"];
+        var check = skillMd[skillMd.IndexOf("## Check for updates", StringComparison.Ordinal)..];
+
+        Assert.Contains($"revision `{skill.Revision}`, written for twblazor `3.0.1`", check);
+        Assert.Contains("fetch https://twblazor.com/skills/manifest.json and find `twblazor-setup`", check);
+        Assert.Contains("ask whether they want to update it", check);
+        Assert.Contains("Do not update it without their yes.", check);
+        Assert.Contains(".claude/skills/twblazor-setup", check);
+        Assert.Contains("do not check again in this conversation", check);
+    }
+
+    [Fact]
+    public void Generate_SkillManifest_ListsTheVersionBundleAndEachSkillsRevisionAndZip()
+    {
+        var output = Generate();
+        var skill = Assert.Single(output.Skills);
+
+        using var manifest = JsonDocument.Parse(output.SkillManifest);
+        var root = manifest.RootElement;
+
+        Assert.Equal("3.0.1", root.GetProperty("version").GetString());
+        Assert.Equal("https://twblazor.com/skills/twblazor-skills.zip", root.GetProperty("bundle").GetString());
+
+        var entry = Assert.Single(root.GetProperty("skills").EnumerateObject());
+        Assert.Equal("twblazor-setup", entry.Name);
+        Assert.Equal(skill.Revision, entry.Value.GetProperty("revision").GetString());
+        Assert.Equal("https://twblazor.com/skills/twblazor-setup.zip", entry.Value.GetProperty("url").GetString());
     }
 
     [Fact]
