@@ -402,10 +402,6 @@ public class TwSpreadsheetTheme
     /// </summary>
     public required string FilterSectionTitle { get; set; }
 
-    /// <summary>
-    /// Gets or sets the classes for the conditions editor in a column filter, such as putting each comparison and its value side by side on wider screens.
-    /// </summary>
-    public required string FilterConditions { get; set; }
 
     /// <summary>
     /// Gets or sets the classes for the field that narrows the list of values in a column filter.

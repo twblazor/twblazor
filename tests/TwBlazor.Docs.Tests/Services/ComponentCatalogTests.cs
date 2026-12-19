@@ -90,6 +90,6 @@ public class ComponentCatalogTests
     {
         var newComponents = ComponentCatalog.LoadLeafEntries().Where(e => e.Entry.IsNew).Select(e => e.Entry.Name);
 
-        Assert.Equal(["TwMaskedInput", "TwOtp", "TwSpreadsheet", "TwTextEditor"], newComponents.Order());
+        Assert.Equal(["TwFilterBuilder", "TwMaskedInput", "TwOtp", "TwSpreadsheet", "TwTextEditor"], newComponents.Order());
     }
 }

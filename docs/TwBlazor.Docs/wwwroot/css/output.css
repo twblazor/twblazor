@@ -6197,6 +6197,10 @@
     content: var(--tw-content);
     width: 1px;
   }
+  .before\:flex-1::before {
+    content: var(--tw-content);
+    flex: 1;
+  }
   .before\:origin-bottom::before {
     content: var(--tw-content);
     transform-origin: bottom;
@@ -6223,6 +6227,11 @@
     content: var(--tw-content);
     border-inline-end-width: inherit;
   }
+  .before\:border-t::before {
+    content: var(--tw-content);
+    border-top-style: var(--tw-border-style);
+    border-top-width: 1px;
+  }
   .before\:\[border-bottom-width\:inherit\]::before {
     content: var(--tw-content);
     border-bottom-width: inherit;
@@ -6232,6 +6241,10 @@
     border-style: inherit;
   }
   .before\:\[border-color\:inherit\]::before {
+    content: var(--tw-content);
+    border-color: inherit;
+  }
+  .before\:border-inherit::before {
     content: var(--tw-content);
     border-color: inherit;
   }
@@ -6327,6 +6340,10 @@
     content: var(--tw-content);
     width: calc(var(--spacing) * 2);
   }
+  .after\:flex-1::after {
+    content: var(--tw-content);
+    flex: 1;
+  }
   .after\:scale-x-0::after {
     content: var(--tw-content);
     --tw-scale-x: 0%;
@@ -6341,6 +6358,15 @@
     content: var(--tw-content);
     border-top-left-radius: calc(infinity * 1px);
     border-top-right-radius: calc(infinity * 1px);
+  }
+  .after\:border-t::after {
+    content: var(--tw-content);
+    border-top-style: var(--tw-border-style);
+    border-top-width: 1px;
+  }
+  .after\:border-inherit::after {
+    content: var(--tw-content);
+    border-color: inherit;
   }
   .after\:bg-current::after {
     content: var(--tw-content);
@@ -6808,6 +6834,9 @@
     .hover\:text-red-400:hover {
       color: var(--color-red-400);
     }
+    .hover\:text-red-700:hover {
+      color: var(--color-red-700);
+    }
     .hover\:text-white:hover {
       color: var(--color-white);
     }
@@ -7206,6 +7235,9 @@
   }
   .active\:bg-purple-800:active {
     background-color: var(--color-purple-800);
+  }
+  .active\:bg-red-100:active {
+    background-color: var(--color-red-100);
   }
   .active\:bg-red-900:active {
     background-color: var(--color-red-900);
@@ -8979,6 +9011,14 @@
       flex-direction: row-reverse;
     }
   }
+  @container (width >= 20rem) {
+    .\@xs\:grid-cols-\[minmax\(0\,1fr\)_minmax\(0\,1\.25fr\)\] {
+      grid-template-columns: minmax(0,1fr) minmax(0,1.25fr);
+    }
+    .\@xs\:items-start {
+      align-items: flex-start;
+    }
+  }
   @container (width >= 24rem) {
     .\@sm\:grid-cols-2 {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -8990,6 +9030,23 @@
     }
     .\@md\:items-center {
       align-items: center;
+    }
+  }
+  @container (width >= 36rem) {
+    .\@xl\:block {
+      display: block;
+    }
+    .\@xl\:grid {
+      display: grid;
+    }
+    .\@xl\:grid-cols-\[minmax\(0\,1fr\)_minmax\(0\,1\.25fr\)_auto\] {
+      grid-template-columns: minmax(0,1fr) minmax(0,1.25fr) auto;
+    }
+    .\@xl\:grid-cols-\[minmax\(0\,1fr\)_minmax\(0\,1fr\)_minmax\(0\,1\.25fr\)_auto\] {
+      grid-template-columns: minmax(0,1fr) minmax(0,1fr) minmax(0,1.25fr) auto;
+    }
+    .\@xl\:items-end {
+      align-items: flex-end;
     }
   }
   @container (width >= 42rem) {
@@ -10933,6 +10990,14 @@
     .dark\:hover\:bg-red-500:where(.dark, .dark *):not(:where(.theme-light, .theme-light *)):hover {
       background-color: var(--color-red-500);
     }
+    .dark\:hover\:bg-red-500\/15:where(.dark, .dark *):not(:where(.theme-light, .theme-light *)):hover {
+      background-color: color-mix(in srgb, oklch(63.7% 0.237 25.331) 15%, transparent);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .dark\:hover\:bg-red-500\/15:where(.dark, .dark *):not(:where(.theme-light, .theme-light *)):hover {
+        background-color: color-mix(in oklab, var(--color-red-500) 15%, transparent);
+      }
+    }
     .dark\:hover\:bg-red-900\/20:where(.dark, .dark *):not(:where(.theme-light, .theme-light *)):hover {
       background-color: color-mix(in srgb, oklch(39.6% 0.141 25.723) 20%, transparent);
     }
@@ -11010,6 +11075,9 @@
     }
     .dark\:hover\:text-purple-300:where(.dark, .dark *):not(:where(.theme-light, .theme-light *)):hover {
       color: var(--color-purple-300);
+    }
+    .dark\:hover\:text-red-300:where(.dark, .dark *):not(:where(.theme-light, .theme-light *)):hover {
+      color: var(--color-red-300);
     }
     .dark\:hover\:text-white:where(.dark, .dark *):not(:where(.theme-light, .theme-light *)):hover {
       color: var(--color-white);
@@ -11157,9 +11225,18 @@
   .dark\:focus-visible\:outline-purple-300:where(.dark, .dark *):not(:where(.theme-light, .theme-light *)):focus-visible {
     outline-color: var(--color-purple-300);
   }
+  .dark\:focus-visible\:outline-purple-400:where(.dark, .dark *):not(:where(.theme-light, .theme-light *)):focus-visible {
+    outline-color: var(--color-purple-400);
+  }
   .dark\:focus-visible\:before\:bg-purple-300:where(.dark, .dark *):not(:where(.theme-light, .theme-light *)):focus-visible::before {
     content: var(--tw-content);
     background-color: var(--color-purple-300);
+  }
+  .dark\:active\:bg-red-500\/25:where(.dark, .dark *):not(:where(.theme-light, .theme-light *)):active {
+    background-color: color-mix(in srgb, oklch(63.7% 0.237 25.331) 25%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-red-500) 25%, transparent);
+    }
   }
   .dark\:has-\[\:focus-visible\]\:border-purple-400:where(.dark, .dark *):not(:where(.theme-light, .theme-light *)):has(:is(:focus-visible)) {
     border-color: var(--color-purple-400);
@@ -11434,13 +11511,26 @@
     :is(:where(.peer):focus-visible ~ .forced-colors\:peer-focus-visible\:outline-\[Highlight\]) {
       outline-color: Highlight;
     }
+    .forced-colors\:before\:border-\[CanvasText\]::before {
+      content: var(--tw-content);
+      border-color: CanvasText;
+    }
     .forced-colors\:before\:bg-\[Highlight\]::before {
       content: var(--tw-content);
       background-color: Highlight;
     }
+    .forced-colors\:after\:border-\[CanvasText\]::after {
+      content: var(--tw-content);
+      border-color: CanvasText;
+    }
     .forced-colors\:after\:bg-\[Highlight\]::after {
       content: var(--tw-content);
       background-color: Highlight;
+    }
+    @media (hover: hover) {
+      .forced-colors\:hover\:text-\[Highlight\]:hover {
+        color: Highlight;
+      }
     }
     .forced-colors\:disabled\:text-\[GrayText\]:disabled {
       color: GrayText;
@@ -11589,6 +11679,10 @@
   .\[\&_h3\]\:font-semibold h3 {
     --tw-font-weight: var(--font-weight-semibold);
     font-weight: var(--font-weight-semibold);
+  }
+  .\[\&_i\]\:text-sm i {
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
   }
   .\[\&_i\]\:text-current i {
     color: currentcolor;
@@ -12189,17 +12283,6 @@
     .max-lg\:\[\&\>a\]\:text-base > a {
       font-size: var(--text-base);
       line-height: var(--tw-leading, var(--text-base--line-height));
-    }
-  }
-  @media (width >= 40rem) {
-    .sm\:\[\&\>div\:not\(\[role\=group\]\)\]\:grid > div:not([role=group]) {
-      display: grid;
-    }
-    .sm\:\[\&\>div\:not\(\[role\=group\]\)\]\:grid-cols-2 > div:not([role=group]) {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    .sm\:\[\&\>div\:not\(\[role\=group\]\)\]\:items-end > div:not([role=group]) {
-      align-items: flex-end;
     }
   }
   .\[\&\>p\]\:p-2 > p {

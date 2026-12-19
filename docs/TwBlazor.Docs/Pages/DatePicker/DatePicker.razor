@@ -24,6 +24,16 @@
         </CodeExample>
     </PageCard>
 
+    <PageCard Title="Optional date">
+        <Description>Set <code>Clearable</code> for a date that can be left empty, such as an optional due date. An empty <code>Value</code> shows an empty field, and clearing the field raises <code>ValueChanged</code> with an empty string, while <code>SelectedDate</code> keeps its last date. Picking a date fills the field again. <code>TwFilterEditor</code> and <code>TwFilterBuilder</code> use it for date conditions.</Description>
+        <CodeExample Name="DatePickerClearable" CSharpName="DatePickerClearableCode">
+            <div class="space-y-4">
+                <TwDatePicker Id="clearable-datepicker" Clearable @bind-SelectedDate="DueDate" @bind-Value="DueDateText" Label="Due date (optional)" />
+                <p class="text-sm text-gray-700 dark:text-gray-300">@(string.IsNullOrEmpty(DueDateText) ? "No due date" : $"Due {DueDate:d MMMM yyyy}")</p>
+            </div>
+        </CodeExample>
+    </PageCard>
+
     <PageCard Title="Input variants">
         <Description>The DatePicker supports different visual variants for the input field.</Description>
 
@@ -58,5 +68,10 @@
     #region CodeExample DatePickerBasicCode
     public DateTime SelectedDate { get; set; } = DateTime.Now;
     public string SelectedDateTextValue { get; set; } = DateTime.Now.ToShortDateString();
+    #endregion
+
+    #region CodeExample DatePickerClearableCode
+    public DateTime DueDate { get; set; } = DateTime.Today;
+    public string DueDateText { get; set; } = string.Empty;
     #endregion
 }
