@@ -58,7 +58,7 @@
                                         Id="@context.Id"
                                         Label="@context.Label"
                                         LabelClass="sr-only"
-                                        Values="@productNames"
+                                        Values="@products.Select(p => p.Name)"
                                         Disabled="@context.Disabled"
                                         Placeholder="Start typing a product"
                                         SelectedValue="@(context.Value ?? string.Empty)"
@@ -214,8 +214,6 @@
     ];
 
     private FilterGroup nameFilter = new();
-
-    private string[] productNames => [.. products.Select(p => p.Name)];
     #endregion
 
     #region CodeExample FilterBuilderSavingCode

@@ -8,148 +8,183 @@
      class="@rootClasses"
      style="@Style"
      role="group"
-     aria-label="@rootLabel"
+     aria-label="@RootLabel()"
      aria-labelledby="@AriaLabelledBy"
      @attributes="@Attributes">
-    @group(new GroupContext(Value, null, 1, 0))
+    @Group(new GroupContext(Value, null, 1, 0))
     <div class="@options.Theme.Display.ScreenReaderOnly" role="status" aria-live="polite" aria-atomic="true">@statusMessage</div>
 </div>
 
 @code {
-    private RenderFragment<GroupContext> group => context =>
+    private RenderFragment Group(GroupContext context)
     {
-        var current = context.Group;
-        var groupId = IdOf(current);
-        var nested = context.Parent is not null;
-        var count = current.Rules.Count + current.Groups.Count;
-        var showLogic = count > 1;
+        // Taken before the group's items render, so ids are numbered in document order and the outermost group is first.
+        var groupId = IdOf(context.Group);
 
-        return @<div class="@(nested ? theme.NestedGroup : theme.Group)"
-                     role="@(nested ? "group" : null)"
-                     aria-labelledby="@(nested ? $"{groupId}-title" : null)"
+        return @<div class="@(context.Nested ? theme.NestedGroup : theme.Group)"
+                     role="@(context.Nested ? "group" : null)"
+                     aria-labelledby="@(context.Nested ? $"{groupId}-title" : null)"
                      data-depth="@context.Depth">
-            @if (nested || showLogic)
+            @GroupHeader(context)
+            @GroupItems(context)
+            @GroupActions(context)
+        </div>;
+    }
+
+    /// <summary>
+    /// Renders the row at the top of a group: a nested group's title and remove button, and the And or Or choice once
+    /// the group has two items.
+    /// </summary>
+    private RenderFragment GroupHeader(GroupContext context) =>
+        @<text>
+            @if (context.Nested || context.ShowLogic)
             {
                 <div class="@theme.GroupHeader">
-                    @if (nested)
+                    @if (context.Nested)
                     {
-                        <span id="@($"{groupId}-title")" class="@groupTitleClasses">@GroupTitle(context)</span>
+                        <span id="@($"{IdOf(context.Group)}-title")" class="@groupTitleClasses">@GroupTitle(context)</span>
                     }
-                    @if (showLogic)
+                    @if (context.ShowLogic)
                     {
-                        <TwToggleGroup T="FilterLogic?"
-                                       Id="@($"{groupId}-logic")"
-                                       Class="@theme.LogicGroup"
-                                       AriaLabel="@logicLabel"
-                                       Variant="ToggleVariant.Text"
-                                       Size="Size.Sm"
-                                       Rounded="@Rounded"
-                                       Disabled="@Disabled"
-                                       Value="@((FilterLogic?)current.Logic)"
-                                       ValueChanged="@(logic => SetLogicAsync(current, logic ?? FilterLogic.And))">
-                            <TwToggleGroupItem T="FilterLogic?" Id="@($"{groupId}-and")" Value="@((FilterLogic?)FilterLogic.And)" Label="@localizer[TwStrings.DataTable_FilterAnd]" />
-                            <TwToggleGroupItem T="FilterLogic?" Id="@($"{groupId}-or")" Value="@((FilterLogic?)FilterLogic.Or)" Label="@localizer[TwStrings.DataTable_FilterOr]" />
-                        </TwToggleGroup>
+                        @LogicChoice(context)
                     }
-                    @if (nested)
+                    @if (context.Nested)
                     {
-                        <TwButton Id="@($"{groupId}-remove")"
-                                  Class="@removeButtonClasses"
-                                  IconButton
-                                  StartIcon="Icon.X_Lg"
-                                  Variant="ButtonVariant.Text"
-                                  Dense="@Dense"
-                                  Rounded="@removeButtonRounded"
-                                  Disabled="@Disabled"
-                                  AriaLabel="@localizer[TwStrings.FilterBuilder_RemoveGroup, context.Index + 1]"
-                                  Tooltip="@localizer[TwStrings.FilterBuilder_RemoveGroup, context.Index + 1]"
-                                  OnClick="@(() => RemoveGroupAsync(context))" />
+                        @RemoveGroupButton(context)
                     }
                 </div>
             }
+        </text>;
 
-            @if (count == 0)
+    private RenderFragment LogicChoice(GroupContext context) =>
+        @<TwToggleGroup T="FilterLogic?"
+                        Id="@($"{IdOf(context.Group)}-logic")"
+                        Class="@theme.LogicGroup"
+                        AriaLabel="@logicLabel"
+                        Variant="ToggleVariant.Text"
+                        Size="Size.Sm"
+                        Rounded="@Rounded"
+                        Disabled="@Disabled"
+                        Value="@((FilterLogic?)context.Group.Logic)"
+                        ValueChanged="@(logic => SetLogicAsync(context.Group, logic ?? FilterLogic.And))">
+            <TwToggleGroupItem T="FilterLogic?" Id="@($"{IdOf(context.Group)}-and")" Value="@((FilterLogic?)FilterLogic.And)" Label="@localizer[TwStrings.DataTable_FilterAnd]" />
+            <TwToggleGroupItem T="FilterLogic?" Id="@($"{IdOf(context.Group)}-or")" Value="@((FilterLogic?)FilterLogic.Or)" Label="@localizer[TwStrings.DataTable_FilterOr]" />
+        </TwToggleGroup>;
+
+    private RenderFragment RemoveGroupButton(GroupContext context) =>
+        @<TwButton Id="@($"{IdOf(context.Group)}-remove")"
+                   Class="@removeButtonClasses"
+                   IconButton
+                   StartIcon="Icon.X_Lg"
+                   Variant="ButtonVariant.Text"
+                   Dense="@Dense"
+                   Rounded="@removeButtonRounded"
+                   Disabled="@Disabled"
+                   AriaLabel="@localizer[TwStrings.FilterBuilder_RemoveGroup, context.Index + 1]"
+                   Tooltip="@localizer[TwStrings.FilterBuilder_RemoveGroup, context.Index + 1]"
+                   OnClick="@(() => RemoveGroupAsync(context))" />;
+
+    /// <summary>
+    /// Renders a group's conditions, then its nested groups, or the message shown when it has neither.
+    /// </summary>
+    private RenderFragment GroupItems(GroupContext context) =>
+        @<text>
+            @if (context.Count == 0)
             {
                 <p class="@theme.Empty">@(EmptyText ?? localizer[TwStrings.FilterBuilder_Empty])</p>
             }
             else
             {
                 <ul class="@theme.List" role="list">
-                    @for (var i = 0; i < current.Rules.Count; i++)
+                    @for (var i = 0; i < context.Group.Rules.Count; i++)
                     {
                         var index = i;
-                        var item = current.Rules[index];
+                        var item = context.Group.Rules[index];
                         <li class="@theme.Item" @key="item">
-                            @connector((current, index))
-                            @rule(new RuleContext(item, current, index))
+                            @Connector(context.Group, index)
+                            @Rule(new RuleContext(item, context.Group, index))
                         </li>
                     }
-                    @for (var i = 0; i < current.Groups.Count; i++)
+                    @for (var i = 0; i < context.Group.Groups.Count; i++)
                     {
                         var index = i;
-                        var item = current.Groups[index];
+                        var item = context.Group.Groups[index];
                         <li class="@theme.Item" @key="item">
-                            @connector((current, current.Rules.Count + index))
-                            @group(new GroupContext(item, current, context.Depth + 1, index))
+                            @Connector(context.Group, context.Group.Rules.Count + index)
+                            @Group(new GroupContext(item, context.Group, context.Depth + 1, index))
                         </li>
                     }
                 </ul>
             }
+        </text>;
 
-            <div class="@theme.Actions">
-                <TwButton Id="@($"{groupId}-add-condition")"
-                          Label="@(AddConditionText ?? localizer[TwStrings.FilterBuilder_AddCondition])"
-                          StartIcon="Icon.Plus_Lg"
-                          Variant="ButtonVariant.Filled"
+    /// <summary>
+    /// Renders the buttons under a group that add a condition or a group, and under the outermost group the footer.
+    /// </summary>
+    private RenderFragment GroupActions(GroupContext context) =>
+        @<div class="@theme.Actions">
+            <TwButton Id="@($"{IdOf(context.Group)}-add-condition")"
+                      Label="@(AddConditionText ?? localizer[TwStrings.FilterBuilder_AddCondition])"
+                      StartIcon="Icon.Plus_Lg"
+                      Variant="ButtonVariant.Filled"
+                      Color="Color.Primary"
+                      Dense
+                      Rounded="@Rounded"
+                      Disabled="@Disabled"
+                      AriaLabel="@AddConditionLabel(context)"
+                      OnClick="@(() => AddRuleAsync(context.Group))" />
+            @if (context.Depth < MaxDepth)
+            {
+                <TwButton Id="@($"{IdOf(context.Group)}-add-group")"
+                          Label="@(AddGroupText ?? localizer[TwStrings.FilterBuilder_AddGroup])"
+                          StartIcon="Icon.Node_Plus"
+                          Variant="ButtonVariant.Outlined"
                           Color="Color.Primary"
                           Dense
                           Rounded="@Rounded"
                           Disabled="@Disabled"
-                          AriaLabel="@(nested ? localizer[TwStrings.FilterBuilder_AddConditionTo, context.Index + 1] : null)"
-                          OnClick="@(() => AddRuleAsync(current))" />
-                @if (context.Depth < MaxDepth)
-                {
-                    <TwButton Id="@($"{groupId}-add-group")"
-                              Label="@(AddGroupText ?? localizer[TwStrings.FilterBuilder_AddGroup])"
-                              StartIcon="Icon.Node_Plus"
-                              Variant="ButtonVariant.Outlined"
-                              Color="Color.Primary"
-                              Dense
-                              Rounded="@Rounded"
-                              Disabled="@Disabled"
-                              AriaLabel="@(nested ? localizer[TwStrings.FilterBuilder_AddGroupTo, context.Index + 1] : null)"
-                              OnClick="@(() => AddGroupAsync(current))" />
-                }
-                @if (!nested && (ActionsContent is not null || showClear))
-                {
-                    <div class="@theme.Footer">
-                        @if (showClear)
-                        {
-                            <TwButton Id="@($"{Id}-clear")"
-                                      Label="@(ClearText ?? localizer[TwStrings.FilterBuilder_ClearAll])"
-                                      Variant="ButtonVariant.Outlined"
-                                      Color="Color.Danger"
-                                      Dense
-                                      Rounded="@Rounded"
-                                      Disabled="@Disabled"
-                                      OnClick="@ClearAsync" />
-                        }
-                        @ActionsContent
-                    </div>
-                }
-            </div>
-        </div>;
-    };
-
-    private RenderFragment<(FilterGroup Group, int Index)> connector => context =>
-        @<text>
-            @if (ShowConnectors && context.Index > 0)
+                          AriaLabel="@AddGroupLabel(context)"
+                          OnClick="@(() => AddGroupAsync(context.Group))" />
+            }
+            @if (!context.Nested)
             {
-                <span class="@theme.Connector" aria-hidden="true">@LogicText(context.Group.Logic)</span>
+                @Footer()
+            }
+        </div>;
+
+    /// <summary>
+    /// Renders the end of the outermost group's buttons: Clear all and <see cref="ActionsContent"/>.
+    /// </summary>
+    private RenderFragment Footer() =>
+        @<text>
+            @if (ActionsContent is not null || showClear)
+            {
+                <div class="@theme.Footer">
+                    @if (showClear)
+                    {
+                        <TwButton Id="@($"{Id}-clear")"
+                                  Label="@(ClearText ?? localizer[TwStrings.FilterBuilder_ClearAll])"
+                                  Variant="ButtonVariant.Outlined"
+                                  Color="Color.Danger"
+                                  Dense
+                                  Rounded="@Rounded"
+                                  Disabled="@Disabled"
+                                  OnClick="@ClearAsync" />
+                    }
+                    @ActionsContent
+                </div>
             }
         </text>;
 
-    private RenderFragment<RuleContext> rule => context =>
+    private RenderFragment Connector(FilterGroup group, int index) =>
+        @<text>
+            @if (ShowConnectors && index > 0)
+            {
+                <span class="@theme.Connector" aria-hidden="true">@LogicText(group.Logic)</span>
+            }
+        </text>;
+
+    private RenderFragment Rule(RuleContext context)
     {
         var item = context.Rule;
         var ruleId = IdOf(item);
@@ -177,7 +212,7 @@
             }
             @if (info is not null)
             {
-                @conditionFields(new ConditionFields(
+                @RenderConditionFields(new ConditionFields(
                     ruleId,
                     info.Type,
                     info.Operators,
@@ -205,5 +240,5 @@
                           OnClick="@(() => RemoveRuleAsync(context))" />
             </div>
         </div>;
-    };
+    }
 }

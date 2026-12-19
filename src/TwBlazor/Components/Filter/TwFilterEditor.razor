@@ -39,7 +39,7 @@
         @<div class="@theme.ColumnFilterCondition" role="group" aria-labelledby="@($"{fieldPrefix}-{context.Part}-label")">
             <div id="@($"{fieldPrefix}-{context.Part}-label")" class="@conditionLabelClasses">@context.Label</div>
             <div class="@theme.ColumnFilterFields">
-                @conditionFields(new ConditionFields(
+                @RenderConditionFields(new ConditionFields(
                     $"{fieldPrefix}-{context.Part}",
                     Type,
                     operatorOptions,

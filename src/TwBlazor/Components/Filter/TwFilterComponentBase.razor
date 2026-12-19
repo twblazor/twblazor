@@ -10,7 +10,9 @@
     /// Renders the comparison list and, when the comparison needs one, the value field of one condition. The fields
     /// are rendered without a wrapper, so the caller lays them out with any other fields of the condition.
     /// </summary>
-    protected RenderFragment<ConditionFields> conditionFields => context =>
+    /// <param name="context">What the condition's fields need.</param>
+    /// <returns>The fields.</returns>
+    protected RenderFragment RenderConditionFields(ConditionFields context) =>
         @<text>
             <TwSelect T="OperatorOption"
                       Id="@($"{context.IdPrefix}-operator")"
@@ -28,7 +30,7 @@
                       SelectedValueChanged="@(option => context.SetOperator(option.Operator))" />
             @if (ColumnFilterEvaluator.NeedsValue(context.Operator))
             {
-                @valueField(context)
+                @ValueField(new ValueFieldContext(context, $"{context.IdPrefix}-value", localizer[TwStrings.Filter_Value], context.ValueClass ?? string.Empty))
             }
             else if (context.ValueSpacerClass is { } spacer)
             {
@@ -42,83 +44,82 @@
     /// </summary>
     private const string filterDateFormat = "yyyy-MM-dd";
 
-    private RenderFragment<ConditionFields> valueField => context =>
-        @<text>
-            @{
-                var id = $"{context.IdPrefix}-value";
-                var label = localizer[TwStrings.Filter_Value].ToString();
-                var rootClass = context.ValueClass ?? string.Empty;
-            }
-            @if (ValueTemplate is not null)
-            {
-                <div class="@rootClass">@ValueTemplate(ValueContext(context, id, label))</div>
-            }
-            else
-            {
-                @switch (context.Type)
-                {
-                    case FilterType.Number:
-                        <TwNumeric T="decimal?"
-                                   Id="@id"
-                                   RootClass="@rootClass"
-                                   Label="@label"
-                                   LabelClass="@fieldLabelClass"
-                                   Placeholder="@valuePlaceholder"
-                                   Dense="@Dense"
-                                   Variant="@Variant"
-                                   Rounded="@Rounded"
-                                   Disabled="@Disabled"
-                                   BindEvent="oninput"
-                                   Value="@(decimal.TryParse(context.Value, NumberStyles.Number, CultureInfo.InvariantCulture, out var number) ? number : null)"
-                                   ValueChanged="@(value => context.SetValue(value?.ToString(CultureInfo.InvariantCulture)))" />
-                        break;
-                    case FilterType.Date:
-                        <TwDatePicker Id="@id"
-                                      RootClass="@rootClass"
-                                      Label="@label"
-                                      LabelClass="@fieldLabelClass"
-                                      Dense="@Dense"
-                                      Variant="@Variant"
-                                      Rounded="@Rounded"
-                                      Disabled="@Disabled"
-                                      Clearable
-                                      SelectedDate="@(DateTime.TryParseExact(context.Value, filterDateFormat, CultureInfo.InvariantCulture, DateTimeStyles.None, out var date) ? date : DateTime.Today)"
-                                      Value="@(string.IsNullOrEmpty(context.Value) ? string.Empty : null)"
-                                      SelectedDateChanged="@(value => context.SetValue(value.ToString(filterDateFormat, CultureInfo.InvariantCulture)))"
-                                      ValueChanged="@(text => string.IsNullOrWhiteSpace(text) ? context.SetValue(null) : Task.CompletedTask)" />
-                        break;
-                    case FilterType.Boolean:
-                    case FilterType.Enum:
-                        <TwSelect T="ChoiceOption"
-                                  Id="@id"
-                                  RootClass="@rootClass"
-                                  Label="@label"
-                                  LabelClass="@fieldLabelClass"
-                                  Values="@context.Choices"
-                                  PropertyName="Text"
-                                  Dense="@Dense"
-                                  Variant="@Variant"
-                                  Rounded="@Rounded"
-                                  Disabled="@Disabled"
-                                  SelectedValue="@(context.Choices.FirstOrDefault(c => c.Value == context.Value)!)"
-                                  SelectedValueChanged="@(option => context.SetValue(option?.Value))" />
-                        break;
-                    default:
-                        <TwTextfield T="string"
-                                     Id="@id"
-                                     RootClass="@rootClass"
-                                     Label="@label"
-                                     LabelClass="@fieldLabelClass"
-                                     Placeholder="@valuePlaceholder"
-                                     Dense="@Dense"
-                                     Variant="@Variant"
-                                     Rounded="@Rounded"
-                                     Disabled="@Disabled"
-                                     BindEvent="oninput"
-                                     Value="@context.Value"
-                                     ValueChanged="@(value => context.SetValue(value))" />
-                        break;
-                }
-            }
-        </text>;
+    /// <summary>
+    /// Renders <see cref="ValueTemplate"/>, or the built-in field that suits the kind of values.
+    /// </summary>
+    private RenderFragment ValueField(ValueFieldContext field)
+    {
+        if (ValueTemplate is not null)
+        {
+            return @<div class="@field.RootClass">@ValueTemplate(ValueContext(field.Fields, field.Id, field.Label))</div>;
+        }
+
+        return field.Fields.Type switch
+        {
+            FilterType.Number => NumberField(field),
+            FilterType.Date => DateField(field),
+            FilterType.Boolean or FilterType.Enum => ChoiceField(field),
+            _ => TextField(field),
+        };
+    }
+
+    private RenderFragment NumberField(ValueFieldContext field) =>
+        @<TwNumeric T="decimal?"
+                    Id="@field.Id"
+                    RootClass="@field.RootClass"
+                    Label="@field.Label"
+                    LabelClass="@fieldLabelClass"
+                    Placeholder="@valuePlaceholder"
+                    Dense="@Dense"
+                    Variant="@Variant"
+                    Rounded="@Rounded"
+                    Disabled="@Disabled"
+                    BindEvent="oninput"
+                    Value="@(decimal.TryParse(field.Fields.Value, NumberStyles.Number, CultureInfo.InvariantCulture, out var number) ? number : null)"
+                    ValueChanged="@(value => field.Fields.SetValue(value?.ToString(CultureInfo.InvariantCulture)))" />;
+
+    private RenderFragment DateField(ValueFieldContext field) =>
+        @<TwDatePicker Id="@field.Id"
+                       RootClass="@field.RootClass"
+                       Label="@field.Label"
+                       LabelClass="@fieldLabelClass"
+                       Dense="@Dense"
+                       Variant="@Variant"
+                       Rounded="@Rounded"
+                       Disabled="@Disabled"
+                       Clearable
+                       SelectedDate="@(DateTime.TryParseExact(field.Fields.Value, filterDateFormat, CultureInfo.InvariantCulture, DateTimeStyles.None, out var date) ? date : DateTime.Today)"
+                       Value="@(string.IsNullOrEmpty(field.Fields.Value) ? string.Empty : null)"
+                       SelectedDateChanged="@(value => field.Fields.SetValue(value.ToString(filterDateFormat, CultureInfo.InvariantCulture)))"
+                       ValueChanged="@(text => string.IsNullOrWhiteSpace(text) ? field.Fields.SetValue(null) : Task.CompletedTask)" />;
+
+    private RenderFragment ChoiceField(ValueFieldContext field) =>
+        @<TwSelect T="ChoiceOption"
+                   Id="@field.Id"
+                   RootClass="@field.RootClass"
+                   Label="@field.Label"
+                   LabelClass="@fieldLabelClass"
+                   Values="@field.Fields.Choices"
+                   PropertyName="Text"
+                   Dense="@Dense"
+                   Variant="@Variant"
+                   Rounded="@Rounded"
+                   Disabled="@Disabled"
+                   SelectedValue="@(field.Fields.Choices.FirstOrDefault(c => c.Value == field.Fields.Value)!)"
+                   SelectedValueChanged="@(option => field.Fields.SetValue(option?.Value))" />;
+
+    private RenderFragment TextField(ValueFieldContext field) =>
+        @<TwTextfield T="string"
+                      Id="@field.Id"
+                      RootClass="@field.RootClass"
+                      Label="@field.Label"
+                      LabelClass="@fieldLabelClass"
+                      Placeholder="@valuePlaceholder"
+                      Dense="@Dense"
+                      Variant="@Variant"
+                      Rounded="@Rounded"
+                      Disabled="@Disabled"
+                      BindEvent="oninput"
+                      Value="@field.Fields.Value"
+                      ValueChanged="@(value => field.Fields.SetValue(value))" />;
 }

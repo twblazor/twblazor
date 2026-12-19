@@ -697,7 +697,7 @@ public class TwOtpTests : TwBlazorTestBase
                 builder.OpenComponent<TwOtp>(0);
                 builder.AddComponentParameter(1, nameof(TwOtp.Value), model.Code);
                 builder.AddComponentParameter(2, nameof(TwOtp.ValueChanged), EventCallback.Factory.Create<string>(this, v => model.Code = v));
-                builder.AddComponentParameter(3, nameof(TwOtp.ValueExpression), () => model.Code);
+                builder.AddComponentParameter(3, nameof(TwOtp.ValueExpression), (System.Linq.Expressions.Expression<Func<string>>)(() => model.Code));
                 builder.CloseComponent();
             }));
 

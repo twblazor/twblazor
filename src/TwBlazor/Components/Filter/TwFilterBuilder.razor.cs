@@ -115,7 +115,23 @@ public partial class TwFilterBuilder : TwFilterComponentBase
     /// <summary>
     /// A group being rendered: the group, the group it is nested in, how deep it is, and its place among its siblings.
     /// </summary>
-    private sealed record GroupContext(FilterGroup Group, FilterGroup? Parent, int Depth, int Index);
+    private sealed record GroupContext(FilterGroup Group, FilterGroup? Parent, int Depth, int Index)
+    {
+        /// <summary>
+        /// Gets whether the group is nested in another, so it has a title and a remove button.
+        /// </summary>
+        public bool Nested => Parent is not null;
+
+        /// <summary>
+        /// Gets how many conditions and nested groups the group holds.
+        /// </summary>
+        public int Count => Group.Rules.Count + Group.Groups.Count;
+
+        /// <summary>
+        /// Gets whether the And or Or choice is shown, which it is once the group has two items to combine.
+        /// </summary>
+        public bool ShowLogic => Count > 1;
+    }
 
     /// <summary>
     /// A condition being rendered: the condition, its group and its place in the group.
@@ -144,9 +160,22 @@ public partial class TwFilterBuilder : TwFilterComponentBase
     /// <see cref="TwBlazorComponentBase.AriaLabelledBy"/> names it, "Filter {field}" with a single field, whose name is
     /// otherwise shown nowhere, or "Filter".
     /// </summary>
-    private string? rootLabel => AriaLabel ?? (!string.IsNullOrEmpty(AriaLabelledBy) ? null
-        : singleField is { } only ? localizer[TwStrings.DataTable_FilterColumn, only.DisplayTitle]
-        : localizer[TwStrings.FilterBuilder_Label]);
+    private string? RootLabel()
+    {
+        if (AriaLabel is not null)
+        {
+            return AriaLabel;
+        }
+
+        if (!string.IsNullOrEmpty(AriaLabelledBy))
+        {
+            return null;
+        }
+
+        return singleField is { } only
+            ? localizer[TwStrings.DataTable_FilterColumn, only.DisplayTitle]
+            : localizer[TwStrings.FilterBuilder_Label];
+    }
 
     /// <summary>
     /// Gets the only field the builder offers, or <see langword="null"/> when it offers none or several.
@@ -223,6 +252,20 @@ public partial class TwFilterBuilder : TwFilterComponentBase
         .AddClass(theme.Uppercase, UppercaseLabels ?? theme.LabelUppercase).Build();
 
     private string GroupTitle(GroupContext context) => localizer[TwStrings.FilterBuilder_Group, context.Index + 1];
+
+    /// <summary>
+    /// Gets the accessible name of a nested group's Add condition button, which says which group it adds to, or
+    /// <see langword="null"/> for the outermost group, whose visible text is enough.
+    /// </summary>
+    private string? AddConditionLabel(GroupContext context) =>
+        context.Nested ? localizer[TwStrings.FilterBuilder_AddConditionTo, context.Index + 1] : null;
+
+    /// <summary>
+    /// Gets the accessible name of a nested group's Add group button, which says which group it adds to, or
+    /// <see langword="null"/> for the outermost group, whose visible text is enough.
+    /// </summary>
+    private string? AddGroupLabel(GroupContext context) =>
+        context.Nested ? localizer[TwStrings.FilterBuilder_AddGroupTo, context.Index + 1] : null;
 
     private string LogicText(FilterLogic logic) =>
         localizer[logic == FilterLogic.And ? TwStrings.DataTable_FilterAnd : TwStrings.DataTable_FilterOr];

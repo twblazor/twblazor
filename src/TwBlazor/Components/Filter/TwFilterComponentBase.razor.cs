@@ -112,6 +112,15 @@ public abstract partial class TwFilterComponentBase : TwBlazorComponentBase
         string? ValueSpacerClass = null);
 
     /// <summary>
+    /// A condition's value field being rendered.
+    /// </summary>
+    /// <param name="Fields">The condition's fields.</param>
+    /// <param name="Id">The id of the value field.</param>
+    /// <param name="Label">The accessible name of the value field.</param>
+    /// <param name="RootClass">Classes for the value field's root.</param>
+    private sealed record ValueFieldContext(ConditionFields Fields, string Id, string Label, string RootClass);
+
+    /// <summary>
     /// Gets the classes that hide a field's label from view while screen readers still read it, unless
     /// <see cref="ShowFieldLabels"/> is set.
     /// </summary>
