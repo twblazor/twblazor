@@ -738,6 +738,18 @@
   <data name="Rating_ReadOnly" xml:space="preserve">
     <value>Valutazione {0} su {1}</value>
   </data>
+  <data name="Otp_Label" xml:space="preserve">
+    <value>Codice di verifica</value>
+  </data>
+  <data name="Otp_DigitsHint" xml:space="preserve">
+    <value>Codice di {0} cifre</value>
+  </data>
+  <data name="Otp_LettersHint" xml:space="preserve">
+    <value>Codice di {0} lettere</value>
+  </data>
+  <data name="Otp_CharactersHint" xml:space="preserve">
+    <value>Codice di {0} caratteri</value>
+  </data>
   <data name="Numeric_Increase" xml:space="preserve">
     <value>Aumenta valore</value>
   </data>

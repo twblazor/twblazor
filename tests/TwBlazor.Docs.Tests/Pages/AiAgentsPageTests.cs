@@ -92,6 +92,21 @@ public class AiAgentsPageTests : DocsTestBase
     }
 
     [Fact]
+    public void Page_ExplainsHowTheSkillsCheckForUpdates_AndLinksToTheManifestInANewTab()
+    {
+        // Arrange & Act
+        var page = TestContext.Render<AiAgents>();
+
+        // Assert
+        var manifest = page.Find("#skill-manifest");
+        Assert.Equal("/skills/manifest.json", manifest.GetAttribute("href"));
+        Assert.Equal("_blank", manifest.GetAttribute("target"));
+        Assert.Equal("noopener noreferrer", manifest.GetAttribute("rel"));
+        Assert.Contains("opens in a new tab", manifest.TextContent);
+        Assert.Contains("asks whether to update", page.Markup);
+    }
+
+    [Fact]
     public void Page_ShowsTheInstallCommandsForBothShells()
     {
         // Arrange & Act

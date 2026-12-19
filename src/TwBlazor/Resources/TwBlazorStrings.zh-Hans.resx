@@ -741,6 +741,18 @@
   <data name="Rating_ReadOnly" xml:space="preserve">
     <value>评分 {0}/{1}</value>
   </data>
+  <data name="Otp_Label" xml:space="preserve">
+    <value>验证码</value>
+  </data>
+  <data name="Otp_DigitsHint" xml:space="preserve">
+    <value>{0} 位数字验证码</value>
+  </data>
+  <data name="Otp_LettersHint" xml:space="preserve">
+    <value>{0} 位字母验证码</value>
+  </data>
+  <data name="Otp_CharactersHint" xml:space="preserve">
+    <value>{0} 位验证码</value>
+  </data>
   <data name="Numeric_Increase" xml:space="preserve">
     <value>增大值</value>
   </data>

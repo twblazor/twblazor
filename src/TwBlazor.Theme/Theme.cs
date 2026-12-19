@@ -2235,6 +2235,29 @@ public static class Theme
                     Medium = "text-2xl",
                     Large = "text-4xl"
                 },
+                new TwOtpTheme
+                {
+                    Field = $"{positioning.Relative} {display.InlineFlex} {flexbox.ShrinkNone} max-w-full select-none touch-manipulation",
+                    Slots = $"{display.Flex} {flexbox.Align.Center} {spacing.Gap[2]}",
+                    Slot = $"group/otp-slot {positioning.Relative} {display.Flex} {flexbox.Align.Center} {flexbox.Justify.Center} {flexbox.ShrinkNone} {borderWidth.Thin} {neutralSurface.BorderStrong} {neutralSurface.Background} {neutralText.Heading} {typography.Weight.Semibold} tabular-nums leading-none {transition.ColorsFast} {transition.EaseInOut}",
+                    SlotActive = "data-[active]:z-10 data-[active]:border-purple-600 dark:data-[active]:border-purple-400 data-[active]:ring-2 data-[active]:ring-purple-500 dark:data-[active]:ring-purple-400 forced-colors:data-[active]:outline-2 forced-colors:data-[active]:outline-[Highlight]",
+                    SlotFilled = "border-[oklch(21%_0.006_285.885)]/70 dark:border-[oklch(97.807%_0.029_256.847)]/65",
+                    SlotInvalid = "border-red-700 dark:border-rose-300",
+                    SlotReadOnly = neutralSurface.BackgroundSubtle,
+                    ReadOnlyFocusRing = "has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-4 has-[input:focus-visible]:outline-purple-500 dark:has-[input:focus-visible]:outline-purple-400 forced-colors:has-[input:focus-visible]:outline-[Highlight]",
+                    Character = interaction.PointerEventsNone,
+                    Caret = $"{display.Hidden} h-[1.1em] w-px bg-current animate-pulse motion-reduce:animate-none {interaction.PointerEventsNone} group-data-[active=caret]/otp-slot:block forced-colors:bg-[CanvasText]",
+                    Separator = $"h-0.5 w-3 {flexbox.ShrinkNone} {rounded.Full} bg-[oklch(21%_0.006_285.885)]/35 dark:bg-[oklch(97.807%_0.029_256.847)]/35 forced-colors:bg-[CanvasText]",
+                    Input = $"{positioning.Absolute} inset-0 z-20 {sizing.Full} {spacing.Margin[0]} {spacing.Padding[0]} border-0 {tokens.Transparent} {typography.Size.Base} text-transparent [-webkit-text-fill-color:transparent] caret-transparent selection:bg-transparent appearance-none outline-none cursor-text autofill:transition-[background-color] autofill:duration-[600000s] disabled:cursor-not-allowed read-only:cursor-default",
+                    Hint = display.ScreenReaderOnly,
+                    Disabled = $"{interaction.DisabledOpacity} {interaction.DisabledCursor}",
+                    Small = $"h-10 w-9 {typography.Size.Base}",
+                    Medium = $"h-12 w-11 {typography.Size.Xl}",
+                    Large = $"h-14 w-12 {typography.Size.Xl2}",
+                    SmallRound = $"size-10 {typography.Size.Base}",
+                    MediumRound = $"size-12 {typography.Size.Xl}",
+                    LargeRound = $"size-14 {typography.Size.Xl2}"
+                },
                 new TwRangeSliderTheme
                 {
                     Handle = $"{positioning.Absolute} inset-0 {interaction.PointerEventsNone}",

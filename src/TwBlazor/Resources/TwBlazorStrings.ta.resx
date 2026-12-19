@@ -738,6 +738,18 @@
   <data name="Rating_ReadOnly" xml:space="preserve">
     <value>மதிப்பீடு {1} இல் {0}</value>
   </data>
+  <data name="Otp_Label" xml:space="preserve">
+    <value>சரிபார்ப்புக் குறியீடு</value>
+  </data>
+  <data name="Otp_DigitsHint" xml:space="preserve">
+    <value>{0} இலக்கக் குறியீடு</value>
+  </data>
+  <data name="Otp_LettersHint" xml:space="preserve">
+    <value>{0} எழுத்துக் குறியீடு</value>
+  </data>
+  <data name="Otp_CharactersHint" xml:space="preserve">
+    <value>{0} எழுத்துரு குறியீடு</value>
+  </data>
   <data name="Numeric_Increase" xml:space="preserve">
     <value>மதிப்பை அதிகரி</value>
   </data>

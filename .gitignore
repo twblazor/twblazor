@@ -423,3 +423,7 @@ docfx.log
 /.agents/
 /.claude/skills/
 /skills-lock.json
+
+# SonarQube / SonarCloud local scanner output.
+.sonarqube/
+.scannerwork/

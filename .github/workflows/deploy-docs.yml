@@ -12,10 +12,17 @@ concurrency:
   group: "pages"
   cancel-in-progress: false
 
+permissions:
+  contents: read
+
 jobs:
   build-and-test:
     name: Build and Test (docs deploy gate)
     uses: ./.github/workflows/build-and-test.yml
+    permissions:
+      checks: write
+      contents: read
+      actions: read
     with:
       configuration: Release
 
@@ -34,12 +41,12 @@ jobs:
     
     steps:
       - name: Checkout
-        uses: actions/checkout@v5
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
 
       - name: Setup .NET
-        uses: actions/setup-dotnet@v5
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
           # The library targets .NET 10 and .NET 11, so both are installed.
           dotnet-version: |
@@ -88,10 +95,10 @@ jobs:
           echo "Marked $count pages noindex; _site/index.html stays indexable."
 
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: '_site'
       
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

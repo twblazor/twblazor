@@ -1,0 +1,51 @@
+@namespace TwBlazor.Components
+@inherits TwBlazorInputComponentBase
+@using TwBlazor.Enums
+
+<TwInputRoot RootId="@RootId" RootClass="@RootClass" RootAttributes="@RootAttributes" RootStyle="@Style" RootAriaLabel="@AriaLabel" RootAriaLabelledBy="@AriaLabelledBy" RootErrorMessage="@fieldErrorMessage" RootErrorId="@errorId">
+    @if (hasLabel)
+    {
+        <TwInputLabel Id="@labelId" For="@Id" Label="@Label" Class="@LabelClass" @attributes="@LabelAttributes" />
+    }
+    @* Codes are read left to right in every language, so the slots keep that order in a right to left layout. *@
+    <div class="@fieldClasses" dir="ltr" data-tw-otp>
+        <div class="@theme.Slots" aria-hidden="true">
+            @for (var i = 0; i < slotCount; i++)
+            {
+                var index = i;
+                @if (StartsGroup(index))
+                {
+                    <span class="@theme.Separator" data-otp-separator></span>
+                }
+                <div @key="@index" class="@SlotClasses(index)" data-otp-slot>
+                    @if (index < text.Length)
+                    {
+                        <span class="@theme.Character">@DisplayCharacter(index)</span>
+                    }
+                    <span class="@theme.Caret"></span>
+                </div>
+            }
+        </div>
+        <input @ref="inputRef"
+               id="@Id"
+               name="@(string.IsNullOrEmpty(Name) ? null : Name)"
+               type="@(Masked ? "password" : "text")"
+               class="@theme.Input"
+               value="@text"
+               inputmode="@(Characters == OtpCharacters.Digits ? "numeric" : "text")"
+               autocomplete="@AutoComplete"
+               autocapitalize="@(Characters == OtpCharacters.Digits ? "off" : "characters")"
+               autocorrect="off"
+               spellcheck="false"
+               required="@Required"
+               disabled="@Disabled"
+               readonly="@ReadOnly"
+               aria-label="@inputAriaLabel"
+               aria-labelledby="@(string.IsNullOrEmpty(AriaLabelledBy) ? null : AriaLabelledBy)"
+               aria-describedby="@describedBy"
+               aria-invalid="@(fieldInvalid ? "true" : null)"
+               @oninput="@OnInputAsync"
+               @attributes="@Attributes" />
+    </div>
+    <span id="@hintId" class="@theme.Hint">@hintText</span>
+</TwInputRoot>

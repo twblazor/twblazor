@@ -741,6 +741,18 @@
   <data name="Rating_ReadOnly" xml:space="preserve">
     <value>ریٹنگ {1} وچوں {0}</value>
   </data>
+  <data name="Otp_Label" xml:space="preserve">
+    <value>تصدیقی کوڈ</value>
+  </data>
+  <data name="Otp_DigitsHint" xml:space="preserve">
+    <value>{0} ہندسیاں دا کوڈ</value>
+  </data>
+  <data name="Otp_LettersHint" xml:space="preserve">
+    <value>{0} اکھراں دا کوڈ</value>
+  </data>
+  <data name="Otp_CharactersHint" xml:space="preserve">
+    <value>{0} حرفاں دا کوڈ</value>
+  </data>
   <data name="Numeric_Increase" xml:space="preserve">
     <value>قدر ودھاؤ</value>
   </data>

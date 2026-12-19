@@ -744,6 +744,18 @@
   <data name="Rating_ReadOnly" xml:space="preserve">
     <value>評価 {1} 中 {0}</value>
   </data>
+  <data name="Otp_Label" xml:space="preserve">
+    <value>確認コード</value>
+  </data>
+  <data name="Otp_DigitsHint" xml:space="preserve">
+    <value>{0} 桁の数字コード</value>
+  </data>
+  <data name="Otp_LettersHint" xml:space="preserve">
+    <value>{0} 文字の英字コード</value>
+  </data>
+  <data name="Otp_CharactersHint" xml:space="preserve">
+    <value>{0} 文字の英数字コード</value>
+  </data>
   <data name="Numeric_Increase" xml:space="preserve">
     <value>値を増やす</value>
   </data>

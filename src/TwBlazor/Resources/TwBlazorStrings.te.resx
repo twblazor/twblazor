@@ -738,6 +738,18 @@
   <data name="Rating_ReadOnly" xml:space="preserve">
     <value>రేటింగ్ {1} లో {0}</value>
   </data>
+  <data name="Otp_Label" xml:space="preserve">
+    <value>ధృవీకరణ కోడ్</value>
+  </data>
+  <data name="Otp_DigitsHint" xml:space="preserve">
+    <value>{0} అంకెల కోడ్</value>
+  </data>
+  <data name="Otp_LettersHint" xml:space="preserve">
+    <value>{0} అక్షరాల కోడ్</value>
+  </data>
+  <data name="Otp_CharactersHint" xml:space="preserve">
+    <value>{0} అక్షరాలు మరియు అంకెల కోడ్</value>
+  </data>
   <data name="Numeric_Increase" xml:space="preserve">
     <value>విలువను పెంచు</value>
   </data>
