@@ -11225,6 +11225,9 @@
   .dark\:focus-visible\:outline-purple-300:where(.dark, .dark *):not(:where(.theme-light, .theme-light *)):focus-visible {
     outline-color: var(--color-purple-300);
   }
+  .dark\:focus-visible\:outline-purple-400:where(.dark, .dark *):not(:where(.theme-light, .theme-light *)):focus-visible {
+    outline-color: var(--color-purple-400);
+  }
   .dark\:focus-visible\:before\:bg-purple-300:where(.dark, .dark *):not(:where(.theme-light, .theme-light *)):focus-visible::before {
     content: var(--tw-content);
     background-color: var(--color-purple-300);
