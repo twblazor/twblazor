@@ -1575,4 +1575,28 @@
   <data name="FilterBuilder_Cleared" xml:space="preserve">
     <value>已删除所有条件</value>
   </data>
+  <data name="Timeline_Completed" xml:space="preserve">
+    <value>已完成</value>
+  </data>
+  <data name="Timeline_Current" xml:space="preserve">
+    <value>进行中</value>
+  </data>
+  <data name="Timeline_Pending" xml:space="preserve">
+    <value>待处理</value>
+  </data>
+  <data name="Timeline_Error" xml:space="preserve">
+    <value>失败</value>
+  </data>
+  <data name="Timeline_Skipped" xml:space="preserve">
+    <value>已跳过</value>
+  </data>
+  <data name="Timeline_ShowDetails" xml:space="preserve">
+    <value>显示详细信息</value>
+  </data>
+  <data name="Timeline_HideDetails" xml:space="preserve">
+    <value>隐藏详细信息</value>
+  </data>
+  <data name="Timeline_Empty" xml:space="preserve">
+    <value>暂无事件</value>
+  </data>
 </root>

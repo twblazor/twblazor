@@ -499,6 +499,14 @@
         "name": "TwAttachment",
         "url": "/attachment",
         "theme": "TwAttachmentTheme"
+      },
+      {
+        "id": "timeline-navitem",
+        "display": "Timeline",
+        "name": "TwTimeline",
+        "url": "/timeline",
+        "isNew": true,
+        "theme": "TwTimelineTheme"
       }
     ]
   },

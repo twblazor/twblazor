@@ -1575,4 +1575,28 @@
   <data name="FilterBuilder_Cleared" xml:space="preserve">
     <value>모든 조건이 삭제됨</value>
   </data>
+  <data name="Timeline_Completed" xml:space="preserve">
+    <value>완료됨</value>
+  </data>
+  <data name="Timeline_Current" xml:space="preserve">
+    <value>진행 중</value>
+  </data>
+  <data name="Timeline_Pending" xml:space="preserve">
+    <value>대기 중</value>
+  </data>
+  <data name="Timeline_Error" xml:space="preserve">
+    <value>실패</value>
+  </data>
+  <data name="Timeline_Skipped" xml:space="preserve">
+    <value>건너뜀</value>
+  </data>
+  <data name="Timeline_ShowDetails" xml:space="preserve">
+    <value>세부 정보 표시</value>
+  </data>
+  <data name="Timeline_HideDetails" xml:space="preserve">
+    <value>세부 정보 숨기기</value>
+  </data>
+  <data name="Timeline_Empty" xml:space="preserve">
+    <value>아직 이벤트가 없습니다</value>
+  </data>
 </root>

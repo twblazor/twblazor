@@ -1999,4 +1999,28 @@
     <value>All conditions removed</value>
     <comment>Announced after every condition is removed from a filter builder.</comment>
   </data>
+  <data name="Timeline_Completed" xml:space="preserve">
+    <value>Completed</value>
+  </data>
+  <data name="Timeline_Current" xml:space="preserve">
+    <value>In progress</value>
+  </data>
+  <data name="Timeline_Pending" xml:space="preserve">
+    <value>Pending</value>
+  </data>
+  <data name="Timeline_Error" xml:space="preserve">
+    <value>Failed</value>
+  </data>
+  <data name="Timeline_Skipped" xml:space="preserve">
+    <value>Skipped</value>
+  </data>
+  <data name="Timeline_ShowDetails" xml:space="preserve">
+    <value>Show details</value>
+  </data>
+  <data name="Timeline_HideDetails" xml:space="preserve">
+    <value>Hide details</value>
+  </data>
+  <data name="Timeline_Empty" xml:space="preserve">
+    <value>No events yet</value>
+  </data>
 </root>
