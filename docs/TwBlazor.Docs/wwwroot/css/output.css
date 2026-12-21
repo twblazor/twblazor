@@ -1741,6 +1741,9 @@
   .max-w-72 {
     max-width: calc(var(--spacing) * 72);
   }
+  .max-w-80 {
+    max-width: calc(var(--spacing) * 80);
+  }
   .max-w-\[85\%\] {
     max-width: 85%;
   }
@@ -4703,6 +4706,9 @@
   .pl-4 {
     padding-left: calc(var(--spacing) * 4);
   }
+  .\[text-align\:inherit\] {
+    text-align: inherit;
+  }
   .text-center {
     text-align: center;
   }
@@ -5836,6 +5842,12 @@
   :is(:where(.group):last-child .group-last\:pb-0) {
     padding-bottom: 0px;
   }
+  :is(:where(.group\/item):last-child .group-last\/item\:hidden) {
+    display: none;
+  }
+  :is(:where(.group\/item):last-child .group-last\/item\:pb-0\!) {
+    padding-bottom: 0px !important;
+  }
   :is(:where(.group\/sheet):focus-within .group-focus-within\/sheet\:outline-purple-600) {
     outline-color: var(--color-purple-600);
   }
@@ -5893,17 +5905,78 @@
   :is(:where(.group):has(:is(:focus-visible)) .group-has-\[\:focus-visible\]\:block) {
     display: block;
   }
+  :is(:where(.group\/toggle)[aria-expanded="true"] .group-aria-expanded\/toggle\:rotate-180) {
+    rotate: 180deg;
+  }
+  :is(:where(.group\/item)[aria-current="step"] .group-aria-\[current\=step\]\/item\:outline-2) {
+    outline-style: var(--tw-outline-style);
+    outline-width: 2px;
+  }
+  :is(:where(.group\/item)[aria-current="step"] .group-aria-\[current\=step\]\/item\:outline-offset-2) {
+    outline-offset: 2px;
+  }
+  :is(:where(.group\/item)[aria-current="step"] .group-aria-\[current\=step\]\/item\:outline-current\/40) {
+    outline-color: currentcolor;
+    @supports (color: color-mix(in lab, red, red)) {
+      outline-color: color-mix(in oklab, currentcolor 40%, transparent);
+    }
+  }
   :is(:where(.group\/otp-slot)[data-active="caret"] .group-data-\[active\=caret\]\/otp-slot\:block) {
     display: block;
   }
   :is(:where(.group\/sheettoolbar)[data-expanded] .group-data-\[expanded\]\/sheettoolbar\:flex) {
     display: flex;
   }
+  :is(:where(.group\/timeline)[data-fit="connected"] .group-data-\[fit\=connected\]\/timeline\:m-0) {
+    margin: 0px;
+  }
   :is(:where(.group)[data-gantt-active] .group-data-\[gantt-active\]\:opacity-100) {
     opacity: 100%;
   }
   :is(:where(.group\/sheettoolbar)[data-overflowing] .group-data-\[overflowing\]\/sheettoolbar\:flex) {
     display: flex;
+  }
+  :is(:where(.group\/timeline)[data-size="lg"] .group-data-\[size\=lg\]\/timeline\:size-3) {
+    width: calc(var(--spacing) * 3);
+    height: calc(var(--spacing) * 3);
+  }
+  :is(:where(.group\/timeline)[data-size="lg"] .group-data-\[size\=lg\]\/timeline\:size-10) {
+    width: calc(var(--spacing) * 10);
+    height: calc(var(--spacing) * 10);
+  }
+  :is(:where(.group\/timeline)[data-size="lg"] .group-data-\[size\=lg\]\/timeline\:gap-4) {
+    gap: calc(var(--spacing) * 4);
+  }
+  :is(:where(.group\/timeline)[data-size="lg"] .group-data-\[size\=lg\]\/timeline\:pt-2) {
+    padding-top: calc(var(--spacing) * 2);
+  }
+  :is(:where(.group\/timeline)[data-size="lg"] .group-data-\[size\=lg\]\/timeline\:pb-10) {
+    padding-bottom: calc(var(--spacing) * 10);
+  }
+  :is(:where(.group\/timeline)[data-size="lg"] .group-data-\[size\=lg\]\/timeline\:text-base) {
+    font-size: var(--text-base);
+    line-height: var(--tw-leading, var(--text-base--line-height));
+  }
+  :is(:where(.group\/timeline)[data-size="sm"] .group-data-\[size\=sm\]\/timeline\:size-2) {
+    width: calc(var(--spacing) * 2);
+    height: calc(var(--spacing) * 2);
+  }
+  :is(:where(.group\/timeline)[data-size="sm"] .group-data-\[size\=sm\]\/timeline\:size-6) {
+    width: calc(var(--spacing) * 6);
+    height: calc(var(--spacing) * 6);
+  }
+  :is(:where(.group\/timeline)[data-size="sm"] .group-data-\[size\=sm\]\/timeline\:gap-2) {
+    gap: calc(var(--spacing) * 2);
+  }
+  :is(:where(.group\/timeline)[data-size="sm"] .group-data-\[size\=sm\]\/timeline\:pt-0\.5) {
+    padding-top: calc(var(--spacing) * 0.5);
+  }
+  :is(:where(.group\/timeline)[data-size="sm"] .group-data-\[size\=sm\]\/timeline\:pb-5) {
+    padding-bottom: calc(var(--spacing) * 5);
+  }
+  :is(:where(.group\/timeline)[data-size="sm"] .group-data-\[size\=sm\]\/timeline\:text-xs) {
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
   }
   :is(:where(.group)[data-tw-tooltip-open] .group-data-\[tw-tooltip-open\]\:visible) {
     visibility: visible;
@@ -7522,6 +7595,32 @@
     --tw-content: attr(data-placeholder);
     content: var(--tw-content);
   }
+  .data-\[glyph\=dot\]\:size-2[data-glyph="dot"] {
+    width: calc(var(--spacing) * 2);
+    height: calc(var(--spacing) * 2);
+  }
+  .data-\[glyph\=dot\]\:rounded-full[data-glyph="dot"] {
+    border-radius: calc(infinity * 1px);
+  }
+  .data-\[glyph\=dot\]\:bg-current[data-glyph="dot"] {
+    background-color: currentcolor;
+  }
+  :is(:where(.group\/timeline)[data-size="lg"] .group-data-\[size\=lg\]\/timeline\:data-\[glyph\=dot\]\:size-2\.5)[data-glyph="dot"] {
+    width: calc(var(--spacing) * 2.5);
+    height: calc(var(--spacing) * 2.5);
+  }
+  :is(:where(.group\/timeline)[data-size="sm"] .group-data-\[size\=sm\]\/timeline\:data-\[glyph\=dot\]\:size-1\.5)[data-glyph="dot"] {
+    width: calc(var(--spacing) * 1.5);
+    height: calc(var(--spacing) * 1.5);
+  }
+  .data-\[line\=dashed\]\:border-dashed[data-line="dashed"] {
+    --tw-border-style: dashed;
+    border-style: dashed;
+  }
+  .data-\[line\=dotted\]\:border-dotted[data-line="dotted"] {
+    --tw-border-style: dotted;
+    border-style: dotted;
+  }
   .data-\[state\=closed\]\:pointer-events-none[data-state="closed"] {
     pointer-events: none;
   }
@@ -7561,6 +7660,10 @@
   .data-\[state\=on\]\:text-pink-700[data-state="on"] {
     color: var(--color-pink-700);
   }
+  .data-\[status\=skipped\]\:border-dashed[data-status="skipped"] {
+    --tw-border-style: dashed;
+    border-style: dashed;
+  }
   @supports (appearance:base-select) {
     .supports-\[appearance\:base-select\]\:flex {
       display: flex;
@@ -7599,6 +7702,14 @@
       .supports-\[appearance\:base-select\]\:hover\:bg-\[oklch\(97\%_0_0\)\]:hover {
         background-color: oklch(97% 0 0);
       }
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :is(:where(.group\/item)[aria-busy="true"] .group-aria-busy\/item\:motion-safe\:animate-pulse) {
+      animation: var(--animate-pulse);
+    }
+    :is(:where(.group\/item)[aria-busy="true"] .group-aria-busy\/item\:motion-safe\:animate-spin) {
+      animation: var(--animate-spin);
     }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -9047,6 +9158,119 @@
     }
     .\@xl\:items-end {
       align-items: flex-end;
+    }
+    :is(:where(.group\/item):nth-child(even) :is(:where(.group\/timeline)[data-alternate] .\@xl\:group-data-alternate\/timeline\:group-even\/item\:col-start-1)) {
+      grid-column-start: 1;
+    }
+    :is(:where(.group\/item):nth-child(even) :is(:where(.group\/timeline)[data-alternate] .\@xl\:group-data-alternate\/timeline\:group-even\/item\:col-start-3)) {
+      grid-column-start: 3;
+    }
+    :is(:where(.group\/item):nth-child(even) :is(:where(.group\/timeline)[data-alternate] .\@xl\:group-data-alternate\/timeline\:group-even\/item\:items-end)) {
+      align-items: flex-end;
+    }
+    :is(:where(.group\/item):nth-child(even) :is(:where(.group\/timeline)[data-alternate] .\@xl\:group-data-alternate\/timeline\:group-even\/item\:text-end)) {
+      text-align: end;
+    }
+    :is(:where(.group\/item):nth-child(even) :is(:where(.group\/timeline)[data-alternate] .\@xl\:group-data-alternate\/timeline\:group-even\/item\:text-start)) {
+      text-align: start;
+    }
+    :is(:where(.group\/timeline)[data-layout="center"] .\@xl\:group-data-\[layout\=center\]\/timeline\:col-start-1) {
+      grid-column-start: 1;
+    }
+    :is(:where(.group\/timeline)[data-layout="center"] .\@xl\:group-data-\[layout\=center\]\/timeline\:col-start-2) {
+      grid-column-start: 2;
+    }
+    :is(:where(.group\/timeline)[data-layout="center"] .\@xl\:group-data-\[layout\=center\]\/timeline\:col-start-3) {
+      grid-column-start: 3;
+    }
+    :is(:where(.group\/timeline)[data-layout="center"] .\@xl\:group-data-\[layout\=center\]\/timeline\:row-start-1) {
+      grid-row-start: 1;
+    }
+    :is(:where(.group\/timeline)[data-layout="center"] .\@xl\:group-data-\[layout\=center\]\/timeline\:block) {
+      display: block;
+    }
+    :is(:where(.group\/timeline)[data-layout="center"] .\@xl\:group-data-\[layout\=center\]\/timeline\:grid) {
+      display: grid;
+    }
+    :is(:where(.group\/timeline)[data-layout="center"] .\@xl\:group-data-\[layout\=center\]\/timeline\:hidden) {
+      display: none;
+    }
+    :is(:where(.group\/timeline)[data-layout="center"] .\@xl\:group-data-\[layout\=center\]\/timeline\:grid-cols-\[minmax\(0\,1fr\)_auto_minmax\(0\,1fr\)\]) {
+      grid-template-columns: minmax(0,1fr) auto minmax(0,1fr);
+    }
+    :is(:where(.group\/timeline)[data-layout="center"] .\@xl\:group-data-\[layout\=center\]\/timeline\:text-end) {
+      text-align: end;
+    }
+    :is(:where(.group\/timeline)[data-layout="end"] .\@xl\:group-data-\[layout\=end\]\/timeline\:flex-row-reverse) {
+      flex-direction: row-reverse;
+    }
+    :is(:where(.group\/timeline)[data-layout="end"] .\@xl\:group-data-\[layout\=end\]\/timeline\:items-end) {
+      align-items: flex-end;
+    }
+    :is(:where(.group\/timeline)[data-layout="end"] .\@xl\:group-data-\[layout\=end\]\/timeline\:text-end) {
+      text-align: end;
+    }
+    :is(:where(.group\/timeline)[data-layout="horizontal"] .\@xl\:group-data-\[layout\=horizontal\]\/timeline\:h-0) {
+      height: 0px;
+    }
+    :is(:where(.group\/timeline)[data-layout="horizontal"] .\@xl\:group-data-\[layout\=horizontal\]\/timeline\:min-h-0) {
+      min-height: 0px;
+    }
+    :is(:where(.group\/timeline)[data-layout="horizontal"] .\@xl\:group-data-\[layout\=horizontal\]\/timeline\:w-auto) {
+      width: auto;
+    }
+    :is(:where(.group\/timeline)[data-layout="horizontal"] .\@xl\:group-data-\[layout\=horizontal\]\/timeline\:w-full) {
+      width: 100%;
+    }
+    :is(:where(.group\/timeline)[data-layout="horizontal"] .\@xl\:group-data-\[layout\=horizontal\]\/timeline\:min-w-4) {
+      min-width: calc(var(--spacing) * 4);
+    }
+    :is(:where(.group\/timeline)[data-layout="horizontal"] .\@xl\:group-data-\[layout\=horizontal\]\/timeline\:min-w-44) {
+      min-width: calc(var(--spacing) * 44);
+    }
+    :is(:where(.group\/timeline)[data-layout="horizontal"] .\@xl\:group-data-\[layout\=horizontal\]\/timeline\:flex-1) {
+      flex: 1;
+    }
+    :is(:where(.group\/timeline)[data-layout="horizontal"] .\@xl\:group-data-\[layout\=horizontal\]\/timeline\:snap-start) {
+      scroll-snap-align: start;
+    }
+    :is(:where(.group\/timeline)[data-layout="horizontal"] .\@xl\:group-data-\[layout\=horizontal\]\/timeline\:flex-col) {
+      flex-direction: column;
+    }
+    :is(:where(.group\/timeline)[data-layout="horizontal"] .\@xl\:group-data-\[layout\=horizontal\]\/timeline\:flex-row) {
+      flex-direction: row;
+    }
+    :is(:where(.group\/timeline)[data-layout="horizontal"] .\@xl\:group-data-\[layout\=horizontal\]\/timeline\:border-s-0) {
+      border-inline-start-style: var(--tw-border-style);
+      border-inline-start-width: 0px;
+    }
+    :is(:where(.group\/timeline)[data-layout="horizontal"] .\@xl\:group-data-\[layout\=horizontal\]\/timeline\:border-t-2) {
+      border-top-style: var(--tw-border-style);
+      border-top-width: 2px;
+    }
+    :is(:where(.group\/timeline)[data-layout="horizontal"] .\@xl\:group-data-\[layout\=horizontal\]\/timeline\:pe-4) {
+      padding-inline-end: calc(var(--spacing) * 4);
+    }
+    :is(:where(.group\/timeline)[data-layout="horizontal"] .\@xl\:group-data-\[layout\=horizontal\]\/timeline\:pt-0\!) {
+      padding-top: 0px !important;
+    }
+    :is(:where(.group\/timeline)[data-layout="horizontal"] .\@xl\:group-data-\[layout\=horizontal\]\/timeline\:pb-0\!) {
+      padding-bottom: 0px !important;
+    }
+    .\@xl\:data-\[layout\=horizontal\]\:snap-x[data-layout="horizontal"] {
+      scroll-snap-type: x var(--tw-scroll-snap-strictness);
+    }
+    .\@xl\:data-\[layout\=horizontal\]\:snap-proximity[data-layout="horizontal"] {
+      --tw-scroll-snap-strictness: proximity;
+    }
+    .\@xl\:data-\[layout\=horizontal\]\:flex-row[data-layout="horizontal"] {
+      flex-direction: row;
+    }
+    .\@xl\:data-\[layout\=horizontal\]\:overflow-x-auto[data-layout="horizontal"] {
+      overflow-x: auto;
+    }
+    .\@xl\:data-\[layout\=horizontal\]\:pb-2[data-layout="horizontal"] {
+      padding-bottom: calc(var(--spacing) * 2);
     }
   }
   @container (width >= 42rem) {
@@ -11563,6 +11787,9 @@
     .pointer-coarse\:h-4 {
       height: calc(var(--spacing) * 4);
     }
+    .pointer-coarse\:min-h-11 {
+      min-height: calc(var(--spacing) * 11);
+    }
     .pointer-coarse\:w-4 {
       width: calc(var(--spacing) * 4);
     }
@@ -13213,6 +13440,11 @@ html, body {
   initial-value: "";
   inherits: false;
 }
+@property --tw-scroll-snap-strictness {
+  syntax: "*";
+  inherits: false;
+  initial-value: proximity;
+}
 @keyframes spin {
   to {
     transform: rotate(360deg);
@@ -13353,6 +13585,7 @@ html, body {
       --tw-duration: initial;
       --tw-ease: initial;
       --tw-content: "";
+      --tw-scroll-snap-strictness: proximity;
       --beam-angle: 0deg;
     }
   }

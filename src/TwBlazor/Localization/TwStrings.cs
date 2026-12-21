@@ -1616,4 +1616,28 @@ public static class TwStrings
 
     /// <summary>The key for "All conditions removed". Announced after every condition is removed from a filter builder.</summary>
     public const string FilterBuilder_Cleared = "FilterBuilder_Cleared";
+
+    /// <summary>The key for "Completed". Announced before the title of a completed timeline item.</summary>
+    public const string Timeline_Completed = "Timeline_Completed";
+
+    /// <summary>The key for "In progress". Announced before the title of the timeline item happening now.</summary>
+    public const string Timeline_Current = "Timeline_Current";
+
+    /// <summary>The key for "Pending". Announced before the title of a timeline item that has not happened yet.</summary>
+    public const string Timeline_Pending = "Timeline_Pending";
+
+    /// <summary>The key for "Failed". Announced before the title of a timeline item that failed.</summary>
+    public const string Timeline_Error = "Timeline_Error";
+
+    /// <summary>The key for "Skipped". Announced before the title of a skipped timeline item.</summary>
+    public const string Timeline_Skipped = "Timeline_Skipped";
+
+    /// <summary>The key for "Show details". The button that expands a collapsible timeline item without a title.</summary>
+    public const string Timeline_ShowDetails = "Timeline_ShowDetails";
+
+    /// <summary>The key for "Hide details". The button that collapses a collapsible timeline item without a title.</summary>
+    public const string Timeline_HideDetails = "Timeline_HideDetails";
+
+    /// <summary>The key for "No events yet". The default title of an empty timeline.</summary>
+    public const string Timeline_Empty = "Timeline_Empty";
 }

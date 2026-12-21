@@ -549,6 +549,12 @@ internal static class KeyboardShortcuts
             "The panel sets one end of the range at a time. The Start and End buttons at the top switch between them.",
             [.. _popoverField, Key("On the Start or End button: switches to that end of the range.", enter, space), .. _timeFields]),
 
+        ["/timeline"] = Guide(
+            "The timeline is an ordered list, and each item's status is announced before its title. Items are not Tab stops themselves. A horizontal timeline's list can be focused so it can be scrolled.",
+            Key("Moves between the expand buttons of collapsible items and any links or buttons inside items, in the order they are shown.", tab, shiftTab),
+            Key("On an expand button: shows or hides the item's details.", enter, space),
+            Key("On a horizontal timeline's list: scrolls it sideways.", left, right)),
+
         ["/toast"] = Guide(
             "A toast is announced when it appears: errors and warnings at once, everything else when the screen reader is idle. "
             + "Its timer pauses while it has focus or the pointer is over it, and toasts stay reachable while a dialog is open.",

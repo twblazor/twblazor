@@ -1578,4 +1578,28 @@
   <data name="FilterBuilder_Cleared" xml:space="preserve">
     <value>تمت إزالة كل الشروط</value>
   </data>
+  <data name="Timeline_Completed" xml:space="preserve">
+    <value>مكتمل</value>
+  </data>
+  <data name="Timeline_Current" xml:space="preserve">
+    <value>قيد التنفيذ</value>
+  </data>
+  <data name="Timeline_Pending" xml:space="preserve">
+    <value>قيد الانتظار</value>
+  </data>
+  <data name="Timeline_Error" xml:space="preserve">
+    <value>فشل</value>
+  </data>
+  <data name="Timeline_Skipped" xml:space="preserve">
+    <value>تم التخطي</value>
+  </data>
+  <data name="Timeline_ShowDetails" xml:space="preserve">
+    <value>عرض التفاصيل</value>
+  </data>
+  <data name="Timeline_HideDetails" xml:space="preserve">
+    <value>إخفاء التفاصيل</value>
+  </data>
+  <data name="Timeline_Empty" xml:space="preserve">
+    <value>لا توجد أحداث بعد</value>
+  </data>
 </root>

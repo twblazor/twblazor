@@ -1,0 +1,24 @@
+@namespace TwBlazor.Components
+@using TwBlazor.Enums
+@inherits TwBlazorComponentBase
+
+@* The wrapper is the query container the wide layouts measure, so the timeline adapts to its own width. *@
+<div class="@theme.Root">
+    @* A horizontal timeline can scroll sideways, so its list is focusable and can be scrolled with the arrow keys. *@
+    <ol id="@Id"
+        class="@listClasses"
+        style="@Style"
+        reversed="@Reversed"
+        tabindex="@(isHorizontal ? "0" : null)"
+        data-layout="@layoutName"
+        data-alternate="@(!isHorizontal && Align == TimelineAlign.Alternate)"
+        data-size="@size"
+        data-fit="@fit"
+        aria-label="@AriaLabel"
+        aria-labelledby="@AriaLabelledBy"
+        @attributes="Attributes">
+        <CascadingValue Value="this">
+            @ChildContent
+        </CascadingValue>
+    </ol>
+</div>

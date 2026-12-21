@@ -1575,4 +1575,28 @@
   <data name="FilterBuilder_Cleared" xml:space="preserve">
     <value>تمام شرائط ہٹا دی گئیں</value>
   </data>
+  <data name="Timeline_Completed" xml:space="preserve">
+    <value>مکمل</value>
+  </data>
+  <data name="Timeline_Current" xml:space="preserve">
+    <value>جاری ہے</value>
+  </data>
+  <data name="Timeline_Pending" xml:space="preserve">
+    <value>زیر التوا</value>
+  </data>
+  <data name="Timeline_Error" xml:space="preserve">
+    <value>ناکام</value>
+  </data>
+  <data name="Timeline_Skipped" xml:space="preserve">
+    <value>چھوڑ دیا گیا</value>
+  </data>
+  <data name="Timeline_ShowDetails" xml:space="preserve">
+    <value>تفصیلات دکھائیں</value>
+  </data>
+  <data name="Timeline_HideDetails" xml:space="preserve">
+    <value>تفصیلات چھپائیں</value>
+  </data>
+  <data name="Timeline_Empty" xml:space="preserve">
+    <value>ابھی تک کوئی واقعہ نہیں</value>
+  </data>
 </root>
