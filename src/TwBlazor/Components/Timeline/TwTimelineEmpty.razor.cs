@@ -68,8 +68,20 @@ public partial class TwTimelineEmpty : TwBlazorComponentBase, IDisposable
     /// <inheritdoc />
     public void Dispose()
     {
-        Unsubscribe();
+        Dispose(true);
         GC.SuppressFinalize(this);
+    }
+
+    /// <summary>
+    /// Stops listening for items being added to or removed from the timeline.
+    /// </summary>
+    /// <param name="disposing"><see langword="true"/> when called from <see cref="Dispose()"/>.</param>
+    protected virtual void Dispose(bool disposing)
+    {
+        if (disposing)
+        {
+            Unsubscribe();
+        }
     }
 
     private bool isVisible => parent is null || !parent.hasItems;

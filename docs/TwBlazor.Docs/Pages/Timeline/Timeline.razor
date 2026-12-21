@@ -10,9 +10,9 @@
         </Description>
         <CodeExample Name="TimelineBasic">
             <TwTimeline AriaLabel="Order history">
-                <TwTimelineItem Title="Order placed" Time="@(new DateTime(2026, 12, 12, 9, 14, 0))" Description="We have received your order and sent a confirmation email." />
-                <TwTimelineItem Title="Payment confirmed" Time="@(new DateTime(2026, 12, 12, 9, 15, 0))" />
-                <TwTimelineItem Title="Shipped" Time="@(new DateTime(2026, 12, 13))" Description="Your parcel is on its way." Icon="Icon.Truck" />
+                <TwTimelineItem Title="Order placed" Time="@(new DateTime(2026, 12, 12, 9, 14, 0, DateTimeKind.Utc))" Description="We have received your order and sent a confirmation email." />
+                <TwTimelineItem Title="Payment confirmed" Time="@(new DateTime(2026, 12, 12, 9, 15, 0, DateTimeKind.Utc))" />
+                <TwTimelineItem Title="Shipped" Time="@(new DateTime(2026, 12, 13, 0, 0, 0, DateTimeKind.Utc))" Description="Your parcel is on its way." Icon="Icon.Truck" />
                 <TwTimelineItem Title="Out for delivery" Status="TimelineStatus.Current" Description="Arriving between 10:00 and 12:00." />
                 <TwTimelineItem Title="Delivered" Status="TimelineStatus.Pending" />
             </TwTimeline>
@@ -233,11 +233,11 @@ Failed TwTimelineTests.Stacks_when_narrow</pre>
         </Description>
         <CodeExample Name="TimelineActivity">
             <TwTimeline Size="Size.Sm" Reversed AriaLabel="Recent activity">
-                <TwTimelineItem Title="Grace commented on Invoice 1042" Time="@(new DateTime(2026, 12, 21, 10, 55, 0))" TimeText="5 minutes ago" IconVariant="TimelineIconVariant.Dot">
+                <TwTimelineItem Title="Grace commented on Invoice 1042" Time="@(new DateTime(2026, 12, 21, 10, 55, 0, DateTimeKind.Utc))" TimeText="5 minutes ago" IconVariant="TimelineIconVariant.Dot">
                     <p>"Can we split this across two months?"</p>
                 </TwTimelineItem>
-                <TwTimelineItem Title="Alan changed the status to Sent" Time="@(new DateTime(2026, 12, 21, 9, 30, 0))" TimeText="1 hour ago" IconVariant="TimelineIconVariant.Dot" />
-                <TwTimelineItem Title="Ada created Invoice 1042" Time="@(new DateTime(2026, 12, 20, 16, 2, 0))" TimeText="Yesterday" IconVariant="TimelineIconVariant.Dot" />
+                <TwTimelineItem Title="Alan changed the status to Sent" Time="@(new DateTime(2026, 12, 21, 9, 30, 0, DateTimeKind.Utc))" TimeText="1 hour ago" IconVariant="TimelineIconVariant.Dot" />
+                <TwTimelineItem Title="Ada created Invoice 1042" Time="@(new DateTime(2026, 12, 20, 16, 2, 0, DateTimeKind.Utc))" TimeText="Yesterday" IconVariant="TimelineIconVariant.Dot" />
             </TwTimeline>
         </CodeExample>
     </PageCard>

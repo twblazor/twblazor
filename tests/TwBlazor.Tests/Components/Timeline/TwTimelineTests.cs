@@ -44,7 +44,7 @@ public class TwTimelineTests : TwBlazorTestBase
 
     private static IElement FrameOf(IRenderedComponent<TwTimeline> cut) => IconOf(cut).ParentElement!;
 
-    private static IElement? ConnectorOf(IRenderedComponent<TwTimeline> cut) => cut.FindAll("li [aria-hidden=true] > span:nth-child(2)").FirstOrDefault();
+    private static IElement? ConnectorOf(IRenderedComponent<TwTimeline> cut) => cut.FindAll("li [aria-hidden=true] > span:nth-child(2)") is [var connector, ..] ? connector : null;
 
     private static IElement BodyOf(IRenderedComponent<TwTimeline> cut) => cut.Find("li > [aria-hidden=true] + div");
 

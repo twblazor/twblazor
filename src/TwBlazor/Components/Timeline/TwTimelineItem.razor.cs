@@ -162,16 +162,49 @@ public partial class TwTimelineItem : TwBlazorComponentBase, IDisposable
     /// <inheritdoc />
     public void Dispose()
     {
-        if (registered)
+        Dispose(true);
+        GC.SuppressFinalize(this);
+    }
+
+    /// <summary>
+    /// Unregisters the item from its timeline.
+    /// </summary>
+    /// <param name="disposing"><see langword="true"/> when called from <see cref="Dispose()"/>.</param>
+    protected virtual void Dispose(bool disposing)
+    {
+        if (disposing && registered)
         {
             parent?.UnregisterItem();
             registered = false;
         }
-
-        GC.SuppressFinalize(this);
     }
 
     private bool isCentered => parent?.isCentered ?? false;
+
+    /// <summary>
+    /// Gets the icon's color classes: none for a dot, a neutral outline when there is no color, an outline in the
+    /// color for outlined icons, and a fill otherwise.
+    /// </summary>
+    /// <returns>The color classes for the icon.</returns>
+    private string GetIconColor()
+    {
+        if (IconVariant == TimelineIconVariant.Dot)
+        {
+            return string.Empty;
+        }
+
+        if (resolvedColor is not { } value)
+        {
+            return neutralOutline;
+        }
+
+        if (isOutlined)
+        {
+            return $"{theme.IconOutline} {colorBuilder.GetBorderColor(value)} {colorBuilder.GetTextColor(value)}";
+        }
+
+        return colorBuilder.GetFilledVariantColor(value);
+    }
 
     private bool isCollapsible => Collapsible && DetailContent is not null;
 
@@ -271,13 +304,8 @@ public partial class TwTimelineItem : TwBlazorComponentBase, IDisposable
     {
         get
         {
-            var color = IconVariant == TimelineIconVariant.Dot ? string.Empty
-                : resolvedColor is not { } value ? neutralOutline
-                : isOutlined ? $"{theme.IconOutline} {colorBuilder.GetBorderColor(value)} {colorBuilder.GetTextColor(value)}"
-                : colorBuilder.GetFilledVariantColor(value);
-
             return new ClassBuilder(theme.Icon)
-                .AddClass(color)
+                .AddClass(GetIconColor())
                 .AddClass(IconClass ?? string.Empty)
                 .Build();
         }
