@@ -1,0 +1,288 @@
+@page "/timeline"
+@using TwBlazor.Enums
+
+<PageContainer Title="TwTimeline" Path="/timeline" Beta Description="TwTimeline is a Blazor timeline for activity feeds, order tracking and build logs, with center, alternate and horizontal layouts that stack on phones." ThemeType="typeof(TwTimelineTheme)">
+    <PageCard Title="Basic usage">
+        <Description>
+            Add a <code>TwTimelineItem</code> for each event inside a <code>TwTimeline</code>, and give each one a <code>Title</code>, a <code>Time</code> and an optional <code>Description</code>.
+            The timeline is an ordered list. <code>Time</code> is shown in a <code>&lt;time&gt;</code> element, formatted for the current culture, and includes the time of day when it has one.
+            Name the timeline with <code>AriaLabel</code> or <code>AriaLabelledBy</code> so screen readers know what the list is.
+        </Description>
+        <CodeExample Name="TimelineBasic">
+            <TwTimeline AriaLabel="Order history">
+                <TwTimelineItem Title="Order placed" Time="@(new DateTime(2026, 12, 12, 9, 14, 0, DateTimeKind.Utc))" Description="We have received your order and sent a confirmation email." />
+                <TwTimelineItem Title="Payment confirmed" Time="@(new DateTime(2026, 12, 12, 9, 15, 0, DateTimeKind.Utc))" />
+                <TwTimelineItem Title="Shipped" Time="@(new DateTime(2026, 12, 13, 0, 0, 0, DateTimeKind.Utc))" Description="Your parcel is on its way." Icon="Icon.Truck" />
+                <TwTimelineItem Title="Out for delivery" Status="TimelineStatus.Current" Description="Arriving between 10:00 and 12:00." />
+                <TwTimelineItem Title="Delivered" Status="TimelineStatus.Pending" />
+            </TwTimeline>
+        </CodeExample>
+    </PageCard>
+
+    <PageCard Title="Center and alternate">
+        <Description>
+            Set <code>Align="TimelineAlign.Center"</code> to run the rail down the middle with the time on one side and the content on the other, or <code>TimelineAlign.Alternate</code> to swap sides from one item to the next.
+            Two columns need room, so until the timeline itself is 36rem wide both layouts stack onto a single rail with the time above each title. The timeline measures its own width with a container query, not the screen's,
+            so it stacks in a narrow sidebar or card on a desktop just as it does on a phone. Resize your browser to see it.
+        </Description>
+        <CodeExample Name="TimelineAlternate">
+            <TwTimeline Align="TimelineAlign.Alternate" AriaLabel="Product releases">
+                <TwTimelineItem Title="Version 1.0" TimeText="January 2026" Description="The first public release, with 40 components." />
+                <TwTimelineItem Title="Version 2.0" TimeText="April 2026" Description="Charts, a data table and 24 languages." />
+                <TwTimelineItem Title="Version 3.0" TimeText="October 2026" Description="A new theme, layout components and a spreadsheet." />
+                <TwTimelineItem Title="Version 4.0" TimeText="Spring 2027" Status="TimelineStatus.Pending" Description="Planned." />
+            </TwTimeline>
+        </CodeExample>
+    </PageCard>
+
+    <PageCard Title="Center">
+        <Description>With <code>TimelineAlign.Center</code> every item keeps its time on the start side and its content on the end side.</Description>
+        <CodeExample Name="TimelineCenter">
+            <TwTimeline Align="TimelineAlign.Center" AriaLabel="Conference schedule">
+                <TwTimelineItem Title="Registration and coffee" TimeText="08:30" />
+                <TwTimelineItem Title="Keynote: accessible components" TimeText="09:30" Description="Main hall" />
+                <TwTimelineItem Title="Workshops" TimeText="11:00" Status="TimelineStatus.Current" Description="Rooms 1 to 4" />
+                <TwTimelineItem Title="Lunch" TimeText="12:30" Status="TimelineStatus.Pending" />
+            </TwTimeline>
+        </CodeExample>
+    </PageCard>
+
+    <PageCard Title="In a narrow container">
+        <Description>
+            The same alternate timeline in a sidebar 20rem wide. It is narrower than 36rem, so it stacks onto a single rail with the time above each title, whatever the screen size.
+            Change the <code>@@xl</code> container classes in your <code>Theme.cs</code> to stack at a different width.
+        </Description>
+        <CodeExample Name="TimelineNarrow">
+            <aside class="max-w-80 rounded-lg border border-gray-200 p-4 dark:border-gray-700" aria-label="Release notes">
+                <TwTimeline Align="TimelineAlign.Alternate" Size="Size.Sm" AriaLabel="Product releases">
+                    <TwTimelineItem Title="Version 2.0" TimeText="April 2026" />
+                    <TwTimelineItem Title="Version 3.0" TimeText="October 2026" Status="TimelineStatus.Current" />
+                    <TwTimelineItem Title="Version 4.0" TimeText="Spring 2027" Status="TimelineStatus.Pending" />
+                </TwTimeline>
+            </aside>
+        </CodeExample>
+    </PageCard>
+
+    <PageCard Title="End aligned">
+        <Description>Set <code>Align="TimelineAlign.End"</code> to put the rail on the end side with the content aligned to it. Start and end are logical sides, so they swap in a right to left layout.</Description>
+        <CodeExample Name="TimelineEnd">
+            <TwTimeline Align="TimelineAlign.End" AriaLabel="Support ticket history">
+                <TwTimelineItem Title="Ticket opened" TimeText="Monday" />
+                <TwTimelineItem Title="Assigned to the billing team" TimeText="Tuesday" />
+                <TwTimelineItem Title="Waiting for your reply" TimeText="Today" Status="TimelineStatus.Current" />
+            </TwTimeline>
+        </CodeExample>
+    </PageCard>
+
+    <PageCard Title="Horizontal">
+        <Description>
+            Set <code>Orientation="TimelineOrientation.Horizontal"</code> to run the items along a horizontal rail with their content below it. When the items do not fit, the list scrolls sideways and snaps to each item.
+            The list can then be focused and scrolled with the arrow keys. Until the timeline is 36rem wide it stacks vertically, so a phone never has to scroll sideways.
+        </Description>
+        <CodeExample Name="TimelineHorizontal">
+            <TwTimeline Orientation="TimelineOrientation.Horizontal" AriaLabel="Project roadmap">
+                <TwTimelineItem Title="Discovery" TimeText="Q1" Description="Interviews and research." />
+                <TwTimelineItem Title="Design" TimeText="Q2" Description="Prototypes and testing." />
+                <TwTimelineItem Title="Build" TimeText="Q3" Status="TimelineStatus.Current" Description="Development and reviews." />
+                <TwTimelineItem Title="Launch" TimeText="Q4" Status="TimelineStatus.Pending" Description="Release and support." />
+            </TwTimeline>
+        </CodeExample>
+    </PageCard>
+
+    <PageCard Title="Statuses">
+        <Description>
+            <code>Status</code> sets each item's icon, color and the text screen readers announce before its title. Every status has its own shape as well as its own color, so the timeline never relies on color alone:
+            a check for <code>Completed</code>, a ringed dot for <code>Current</code>, an empty circle for <code>Pending</code>, a cross for <code>Error</code> and a dashed circle for <code>Skipped</code>.
+            The line after a completed item is drawn in its color. The current item also gets <code>aria-current="step"</code>.
+        </Description>
+        <CodeExample Name="TimelineStatuses">
+            <TwTimeline AriaLabel="Deployment pipeline">
+                <TwTimelineItem Title="Build" Status="TimelineStatus.Completed" Description="Finished in 2 minutes." />
+                <TwTimelineItem Title="Unit tests" Status="TimelineStatus.Error" Description="3 tests failed." />
+                <TwTimelineItem Title="Security scan" Status="TimelineStatus.Skipped" Description="Skipped because the tests failed." />
+                <TwTimelineItem Title="Retry" Status="TimelineStatus.Current" />
+                <TwTimelineItem Title="Deploy to production" Status="TimelineStatus.Pending" />
+            </TwTimeline>
+        </CodeExample>
+    </PageCard>
+
+    <PageCard Title="Colors">
+        <Description>
+            Set <code>Color</code> on the timeline to change the color of its completed and current items, or on an item to change just that one. An item's <code>Color</code> applies to every status,
+            so a pending or skipped item with a color is outlined in it instead of being grey.
+        </Description>
+        <CodeExample Name="TimelineColors">
+            <TwTimeline Color="Color.Success" AriaLabel="Account setup">
+                <TwTimelineItem Title="Account created" />
+                <TwTimelineItem Title="Email verified" />
+                <TwTimelineItem Title="Payment details due" Status="TimelineStatus.Current" Color="Color.Warning" />
+                <TwTimelineItem Title="Team invited" Status="TimelineStatus.Pending" Color="Color.Info" />
+            </TwTimeline>
+        </CodeExample>
+    </PageCard>
+
+    <PageCard Title="Sizes">
+        <Description>Set <code>Size</code> to <code>Size.Sm</code>, <code>Size.Md</code> or <code>Size.Lg</code>. It sets the icons, the text and the space between items together. Small suits dense activity feeds and large suits roadmaps and landing pages.</Description>
+        <CodeExample Name="TimelineSizes">
+            <div class="grid gap-8 md:grid-cols-3">
+                @foreach (var size in new[] { Size.Sm, Size.Md, Size.Lg })
+                {
+                    <TwTimeline Size="size" AriaLabel="@($"{size} timeline")">
+                        <TwTimelineItem Title="Planned" TimeText="Monday" />
+                        <TwTimelineItem Title="Started" TimeText="Tuesday" Status="TimelineStatus.Current" />
+                        <TwTimelineItem Title="Finished" Status="TimelineStatus.Pending" />
+                    </TwTimeline>
+                }
+            </div>
+        </CodeExample>
+    </PageCard>
+
+    <PageCard Title="Connectors">
+        <Description>
+            <code>ConnectorStyle</code> draws the lines <code>Solid</code>, <code>Dashed</code> or <code>Dotted</code>, and an item's own <code>ConnectorStyle</code> changes just the line after it, for example to show the part still to come.
+            Set <code>ConnectorFit="TimelineConnectorFit.Connected"</code> to make the lines touch each icon. The line stretches with the content, so it never needs a fixed height.
+        </Description>
+        <CodeExample Name="TimelineConnectors">
+            <div class="grid gap-8 md:grid-cols-2">
+                <TwTimeline AriaLabel="Spaced timeline">
+                    <TwTimelineItem Title="Requested" />
+                    <TwTimelineItem Title="Approved" Status="TimelineStatus.Current" ConnectorStyle="TimelineConnectorStyle.Dashed" />
+                    <TwTimelineItem Title="Paid" Status="TimelineStatus.Pending" />
+                </TwTimeline>
+                <TwTimeline ConnectorFit="TimelineConnectorFit.Connected" ConnectorStyle="TimelineConnectorStyle.Dotted" AriaLabel="Connected timeline">
+                    <TwTimelineItem Title="Requested" />
+                    <TwTimelineItem Title="Approved" />
+                    <TwTimelineItem Title="Paid" Status="TimelineStatus.Pending" />
+                </TwTimeline>
+            </div>
+        </CodeExample>
+    </PageCard>
+
+    <PageCard Title="Icons">
+        <Description>
+            Set <code>IconVariant</code> to <code>Solid</code>, <code>Outline</code> or <code>Dot</code>, set <code>Icon</code> to replace a status's default icon, or use <code>IconContent</code> for your own markup, such as initials.
+            The icon is hidden from screen readers because the announced status already describes it. Use <code>IconClass</code> to add classes to it.
+        </Description>
+        <CodeExample Name="TimelineIcons">
+            <div class="grid gap-8 md:grid-cols-3">
+                <TwTimeline AriaLabel="Outlined icons">
+                    <TwTimelineItem Title="Uploaded" IconVariant="TimelineIconVariant.Outline" Icon="Icon.Cloud_Upload" />
+                    <TwTimelineItem Title="Reviewed" IconVariant="TimelineIconVariant.Outline" Icon="Icon.Eye" />
+                    <TwTimelineItem Title="Published" IconVariant="TimelineIconVariant.Outline" Status="TimelineStatus.Pending" />
+                </TwTimeline>
+                <TwTimeline AriaLabel="Dot icons">
+                    <TwTimelineItem Title="Uploaded" IconVariant="TimelineIconVariant.Dot" />
+                    <TwTimelineItem Title="Reviewed" IconVariant="TimelineIconVariant.Dot" Status="TimelineStatus.Current" />
+                    <TwTimelineItem Title="Published" IconVariant="TimelineIconVariant.Dot" Status="TimelineStatus.Pending" />
+                </TwTimeline>
+                <TwTimeline AriaLabel="Custom icons">
+                    <TwTimelineItem Title="Ada commented" Color="Color.Info">
+                        <IconContent><span class="text-xs font-semibold">AL</span></IconContent>
+                    </TwTimelineItem>
+                    <TwTimelineItem Title="Grace approved" Color="Color.Success">
+                        <IconContent><span class="text-xs font-semibold">GH</span></IconContent>
+                    </TwTimelineItem>
+                    <TwTimelineItem Title="Alan merged" Color="Color.Accent">
+                        <IconContent><span class="text-xs font-semibold">AT</span></IconContent>
+                    </TwTimelineItem>
+                </TwTimeline>
+            </div>
+        </CodeExample>
+    </PageCard>
+
+    <PageCard Title="Loading">
+        <Description>Set <code>Loading</code> on an item that is in progress. Its icon shows a spinner, which stays still for people who ask for reduced motion, and the item gets <code>aria-busy="true"</code>.</Description>
+        <CodeExample Name="TimelineLoading">
+            <TwTimeline AriaLabel="Import progress">
+                <TwTimelineItem Title="File uploaded" />
+                <TwTimelineItem Title="Importing 1,204 rows" Status="TimelineStatus.Current" Loading Description="This usually takes under a minute." />
+                <TwTimelineItem Title="Ready to review" Status="TimelineStatus.Pending" />
+            </TwTimeline>
+        </CodeExample>
+    </PageCard>
+
+    <PageCard Title="Collapsible details">
+        <Description>
+            Put long content in <code>DetailContent</code> and set <code>Collapsible</code> to hide it behind a button. When the item has a <code>Title</code>, the title is the button, so each button is named after its item.
+            The whole title row can be tapped, and the button is at least 44px tall on touch screens. Bind <code>@@bind-Expanded</code> to control it, and set <code>HeadingLevel</code> to make the titles headings that fit the page's outline.
+        </Description>
+        <CodeExample Name="TimelineCollapsible" CSharpName="TimelineCollapsibleCode">
+            <TwTimeline Size="Size.Sm" AriaLabel="Build log">
+                <TwTimelineItem Title="Restore packages" Collapsible HeadingLevel="3" Description="12 seconds">
+                    <DetailContent>
+                        <pre class="overflow-x-auto rounded bg-gray-100 p-3 text-xs dark:bg-gray-800">Restored TwBlazor.csproj (in 1.2 sec).</pre>
+                    </DetailContent>
+                </TwTimelineItem>
+                <TwTimelineItem Title="Run tests" Status="TimelineStatus.Error" Collapsible HeadingLevel="3" @bind-Expanded="testsExpanded" Description="3 of 412 tests failed">
+                    <DetailContent>
+                        <pre class="overflow-x-auto rounded bg-gray-100 p-3 text-xs dark:bg-gray-800">Failed TwTimelineTests.Renders_ordered_list
+Failed TwTimelineTests.Announces_status
+Failed TwTimelineTests.Stacks_when_narrow</pre>
+                    </DetailContent>
+                </TwTimelineItem>
+                <TwTimelineItem Title="Publish" Status="TimelineStatus.Skipped" HeadingLevel="3" />
+            </TwTimeline>
+            <p class="mt-4 text-sm text-gray-700 dark:text-gray-300">Test details are @(testsExpanded ? "shown" : "hidden").</p>
+        </CodeExample>
+    </PageCard>
+
+    <PageCard Title="Activity feed">
+        <Description>
+            A small timeline of dots suits an activity feed. Set <code>Reversed</code> when the newest event comes first, and declare the items newest first too: the list then counts down, so screen readers number the events in the order they happened.
+            Use <code>TimeText</code> for a relative time such as "5 minutes ago" while <code>Time</code> keeps the exact time in the <code>datetime</code> attribute, and <code>ChildContent</code> for anything below the title.
+        </Description>
+        <CodeExample Name="TimelineActivity">
+            <TwTimeline Size="Size.Sm" Reversed AriaLabel="Recent activity">
+                <TwTimelineItem Title="Grace commented on Invoice 1042" Time="@(new DateTime(2026, 12, 21, 10, 55, 0, DateTimeKind.Utc))" TimeText="5 minutes ago" IconVariant="TimelineIconVariant.Dot">
+                    <p>"Can we split this across two months?"</p>
+                </TwTimelineItem>
+                <TwTimelineItem Title="Alan changed the status to Sent" Time="@(new DateTime(2026, 12, 21, 9, 30, 0, DateTimeKind.Utc))" TimeText="1 hour ago" IconVariant="TimelineIconVariant.Dot" />
+                <TwTimelineItem Title="Ada created Invoice 1042" Time="@(new DateTime(2026, 12, 20, 16, 2, 0, DateTimeKind.Utc))" TimeText="Yesterday" IconVariant="TimelineIconVariant.Dot" />
+            </TwTimeline>
+        </CodeExample>
+    </PageCard>
+
+    <PageCard Title="Empty state">
+        <Description>
+            Add a <code>TwTimelineEmpty</code> inside the timeline. It is shown while the timeline has no items and hides itself as soon as one is added. It is built on <code>TwEmpty</code>, so it takes a <code>Title</code>, <code>Description</code>, <code>Icon</code> and child content such as a button.
+        </Description>
+        <CodeExample Name="TimelineEmpty" CSharpName="TimelineEmptyCode">
+            <TwTimeline AriaLabel="Project history">
+                @foreach (var entry in historyEntries)
+                {
+                    <TwTimelineItem @key="entry" Title="@entry" />
+                }
+                <TwTimelineEmpty Description="Events appear here as the project moves along." />
+            </TwTimeline>
+            <div class="mt-4 flex gap-2">
+                <TwButton Label="Add event" Color="Color.Primary" Variant="ButtonVariant.Filled" OnClick="AddHistoryEntry" />
+                <TwButton Label="Clear" Color="Color.Primary" Variant="ButtonVariant.Outlined" Disabled="@(historyEntries.Count == 0)" OnClick="@(() => historyEntries.Clear())" />
+            </div>
+        </CodeExample>
+    </PageCard>
+
+    <PageCard Title="Accessibility">
+        <Description>
+            <ul class="list-disc ps-5 space-y-1">
+                <li>The timeline is an <code>&lt;ol&gt;</code>, so screen readers say how many events it holds. Name it with <code>AriaLabel</code> or <code>AriaLabelledBy</code>. <code>Reversed</code> sets <code>reversed</code> on the list so the numbering matches a newest first order.</li>
+                <li>Each item's status is announced before its title, such as "Completed, Order placed". Every status also has its own icon shape, so it never relies on color alone. The icons and lines are hidden from screen readers because they repeat the status.</li>
+                <li>The current item has <code>aria-current="step"</code> and a loading item has <code>aria-busy="true"</code>. Times use a <code>&lt;time&gt;</code> element with a machine readable <code>datetime</code>.</li>
+                <li>A collapsible item's button reports <code>aria-expanded</code> and controls its details, which are removed from the Tab order while collapsed. The button is at least 24px tall, and 44px on touch screens.</li>
+                <li>In the alternate layout the items stay in time order in the page, so screen readers and the Tab key follow the events even though they swap sides. Layouts use logical sides, so they mirror in a right to left layout.</li>
+                <li>The spinner and pulse only move when the reduced motion setting is off. All of the timeline's text is translated into the app's language.</li>
+            </ul>
+        </Description>
+    </PageCard>
+</PageContainer>
+
+@code {
+    #region CodeExample TimelineCollapsibleCode
+    private bool testsExpanded;
+    #endregion
+
+    #region CodeExample TimelineEmptyCode
+    private readonly List<string> historyEntries = [];
+
+    private void AddHistoryEntry() => historyEntries.Add($"Event {historyEntries.Count + 1}");
+    #endregion
+}

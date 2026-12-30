@@ -1572,4 +1572,28 @@
   <data name="FilterBuilder_Cleared" xml:space="preserve">
     <value>Đã xóa tất cả điều kiện</value>
   </data>
+  <data name="Timeline_Completed" xml:space="preserve">
+    <value>Đã hoàn thành</value>
+  </data>
+  <data name="Timeline_Current" xml:space="preserve">
+    <value>Đang diễn ra</value>
+  </data>
+  <data name="Timeline_Pending" xml:space="preserve">
+    <value>Đang chờ</value>
+  </data>
+  <data name="Timeline_Error" xml:space="preserve">
+    <value>Thất bại</value>
+  </data>
+  <data name="Timeline_Skipped" xml:space="preserve">
+    <value>Đã bỏ qua</value>
+  </data>
+  <data name="Timeline_ShowDetails" xml:space="preserve">
+    <value>Hiện chi tiết</value>
+  </data>
+  <data name="Timeline_HideDetails" xml:space="preserve">
+    <value>Ẩn chi tiết</value>
+  </data>
+  <data name="Timeline_Empty" xml:space="preserve">
+    <value>Chưa có sự kiện nào</value>
+  </data>
 </root>

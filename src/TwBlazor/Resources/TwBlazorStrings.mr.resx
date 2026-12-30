@@ -1572,4 +1572,28 @@
   <data name="FilterBuilder_Cleared" xml:space="preserve">
     <value>सर्व अटी काढल्या</value>
   </data>
+  <data name="Timeline_Completed" xml:space="preserve">
+    <value>पूर्ण</value>
+  </data>
+  <data name="Timeline_Current" xml:space="preserve">
+    <value>प्रगतीपथावर</value>
+  </data>
+  <data name="Timeline_Pending" xml:space="preserve">
+    <value>प्रलंबित</value>
+  </data>
+  <data name="Timeline_Error" xml:space="preserve">
+    <value>अयशस्वी</value>
+  </data>
+  <data name="Timeline_Skipped" xml:space="preserve">
+    <value>वगळले</value>
+  </data>
+  <data name="Timeline_ShowDetails" xml:space="preserve">
+    <value>तपशील दाखवा</value>
+  </data>
+  <data name="Timeline_HideDetails" xml:space="preserve">
+    <value>तपशील लपवा</value>
+  </data>
+  <data name="Timeline_Empty" xml:space="preserve">
+    <value>अद्याप कोणत्याही घटना नाहीत</value>
+  </data>
 </root>

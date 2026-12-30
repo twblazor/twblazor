@@ -1575,4 +1575,28 @@
   <data name="FilterBuilder_Cleared" xml:space="preserve">
     <value>Tüm koşullar kaldırıldı</value>
   </data>
+  <data name="Timeline_Completed" xml:space="preserve">
+    <value>Tamamlandı</value>
+  </data>
+  <data name="Timeline_Current" xml:space="preserve">
+    <value>Devam ediyor</value>
+  </data>
+  <data name="Timeline_Pending" xml:space="preserve">
+    <value>Beklemede</value>
+  </data>
+  <data name="Timeline_Error" xml:space="preserve">
+    <value>Başarısız</value>
+  </data>
+  <data name="Timeline_Skipped" xml:space="preserve">
+    <value>Atlandı</value>
+  </data>
+  <data name="Timeline_ShowDetails" xml:space="preserve">
+    <value>Ayrıntıları göster</value>
+  </data>
+  <data name="Timeline_HideDetails" xml:space="preserve">
+    <value>Ayrıntıları gizle</value>
+  </data>
+  <data name="Timeline_Empty" xml:space="preserve">
+    <value>Henüz etkinlik yok</value>
+  </data>
 </root>

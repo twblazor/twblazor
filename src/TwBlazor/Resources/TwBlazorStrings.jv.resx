@@ -1572,4 +1572,28 @@
   <data name="FilterBuilder_Cleared" xml:space="preserve">
     <value>Kabeh syarat dibusak</value>
   </data>
+  <data name="Timeline_Completed" xml:space="preserve">
+    <value>Rampung</value>
+  </data>
+  <data name="Timeline_Current" xml:space="preserve">
+    <value>Lagi mlaku</value>
+  </data>
+  <data name="Timeline_Pending" xml:space="preserve">
+    <value>Durung</value>
+  </data>
+  <data name="Timeline_Error" xml:space="preserve">
+    <value>Gagal</value>
+  </data>
+  <data name="Timeline_Skipped" xml:space="preserve">
+    <value>Dilewati</value>
+  </data>
+  <data name="Timeline_ShowDetails" xml:space="preserve">
+    <value>Tampilake rinciyan</value>
+  </data>
+  <data name="Timeline_HideDetails" xml:space="preserve">
+    <value>Delikake rinciyan</value>
+  </data>
+  <data name="Timeline_Empty" xml:space="preserve">
+    <value>Durung ana kedadeyan</value>
+  </data>
 </root>

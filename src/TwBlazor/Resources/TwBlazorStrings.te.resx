@@ -1572,4 +1572,28 @@
   <data name="FilterBuilder_Cleared" xml:space="preserve">
     <value>అన్ని షరతులు తీసివేయబడ్డాయి</value>
   </data>
+  <data name="Timeline_Completed" xml:space="preserve">
+    <value>పూర్తయింది</value>
+  </data>
+  <data name="Timeline_Current" xml:space="preserve">
+    <value>జరుగుతోంది</value>
+  </data>
+  <data name="Timeline_Pending" xml:space="preserve">
+    <value>పెండింగ్‌లో ఉంది</value>
+  </data>
+  <data name="Timeline_Error" xml:space="preserve">
+    <value>విఫలమైంది</value>
+  </data>
+  <data name="Timeline_Skipped" xml:space="preserve">
+    <value>దాటవేయబడింది</value>
+  </data>
+  <data name="Timeline_ShowDetails" xml:space="preserve">
+    <value>వివరాలను చూపించు</value>
+  </data>
+  <data name="Timeline_HideDetails" xml:space="preserve">
+    <value>వివరాలను దాచు</value>
+  </data>
+  <data name="Timeline_Empty" xml:space="preserve">
+    <value>ఇంకా ఈవెంట్‌లు లేవు</value>
+  </data>
 </root>

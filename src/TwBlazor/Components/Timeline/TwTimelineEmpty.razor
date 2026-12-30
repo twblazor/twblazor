@@ -1,0 +1,11 @@
+@namespace TwBlazor.Components
+@inherits TwBlazorComponentBase
+
+@if (isVisible)
+{
+    <li id="@Id" class="@itemClasses" style="@Style" aria-label="@AriaLabel" aria-labelledby="@AriaLabelledBy" @attributes="Attributes">
+        <TwEmpty Icon="@Icon" Title="@title" Description="@Description" Size="@Size">
+            @ChildContent
+        </TwEmpty>
+    </li>
+}

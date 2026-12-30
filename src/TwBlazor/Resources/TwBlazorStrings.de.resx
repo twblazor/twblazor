@@ -1578,4 +1578,28 @@
   <data name="FilterBuilder_Cleared" xml:space="preserve">
     <value>Alle Bedingungen entfernt</value>
   </data>
+  <data name="Timeline_Completed" xml:space="preserve">
+    <value>Abgeschlossen</value>
+  </data>
+  <data name="Timeline_Current" xml:space="preserve">
+    <value>In Bearbeitung</value>
+  </data>
+  <data name="Timeline_Pending" xml:space="preserve">
+    <value>Ausstehend</value>
+  </data>
+  <data name="Timeline_Error" xml:space="preserve">
+    <value>Fehlgeschlagen</value>
+  </data>
+  <data name="Timeline_Skipped" xml:space="preserve">
+    <value>Übersprungen</value>
+  </data>
+  <data name="Timeline_ShowDetails" xml:space="preserve">
+    <value>Details anzeigen</value>
+  </data>
+  <data name="Timeline_HideDetails" xml:space="preserve">
+    <value>Details ausblenden</value>
+  </data>
+  <data name="Timeline_Empty" xml:space="preserve">
+    <value>Noch keine Ereignisse</value>
+  </data>
 </root>

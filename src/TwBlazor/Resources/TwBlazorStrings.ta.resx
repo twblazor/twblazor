@@ -1572,4 +1572,28 @@
   <data name="FilterBuilder_Cleared" xml:space="preserve">
     <value>அனைத்து நிபந்தனைகளும் அகற்றப்பட்டன</value>
   </data>
+  <data name="Timeline_Completed" xml:space="preserve">
+    <value>முடிந்தது</value>
+  </data>
+  <data name="Timeline_Current" xml:space="preserve">
+    <value>நடைபெறுகிறது</value>
+  </data>
+  <data name="Timeline_Pending" xml:space="preserve">
+    <value>நிலுவையில்</value>
+  </data>
+  <data name="Timeline_Error" xml:space="preserve">
+    <value>தோல்வி</value>
+  </data>
+  <data name="Timeline_Skipped" xml:space="preserve">
+    <value>தவிர்க்கப்பட்டது</value>
+  </data>
+  <data name="Timeline_ShowDetails" xml:space="preserve">
+    <value>விவரங்களைக் காட்டு</value>
+  </data>
+  <data name="Timeline_HideDetails" xml:space="preserve">
+    <value>விவரங்களை மறை</value>
+  </data>
+  <data name="Timeline_Empty" xml:space="preserve">
+    <value>இன்னும் நிகழ்வுகள் இல்லை</value>
+  </data>
 </root>

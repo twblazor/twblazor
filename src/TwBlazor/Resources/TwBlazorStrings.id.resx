@@ -1572,4 +1572,28 @@
   <data name="FilterBuilder_Cleared" xml:space="preserve">
     <value>Semua kondisi dihapus</value>
   </data>
+  <data name="Timeline_Completed" xml:space="preserve">
+    <value>Selesai</value>
+  </data>
+  <data name="Timeline_Current" xml:space="preserve">
+    <value>Sedang berlangsung</value>
+  </data>
+  <data name="Timeline_Pending" xml:space="preserve">
+    <value>Tertunda</value>
+  </data>
+  <data name="Timeline_Error" xml:space="preserve">
+    <value>Gagal</value>
+  </data>
+  <data name="Timeline_Skipped" xml:space="preserve">
+    <value>Dilewati</value>
+  </data>
+  <data name="Timeline_ShowDetails" xml:space="preserve">
+    <value>Tampilkan detail</value>
+  </data>
+  <data name="Timeline_HideDetails" xml:space="preserve">
+    <value>Sembunyikan detail</value>
+  </data>
+  <data name="Timeline_Empty" xml:space="preserve">
+    <value>Belum ada peristiwa</value>
+  </data>
 </root>

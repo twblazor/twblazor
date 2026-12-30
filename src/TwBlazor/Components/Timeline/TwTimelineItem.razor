@@ -1,0 +1,139 @@
+@namespace TwBlazor.Components
+@using TwBlazor.Enums
+@using TwBlazor.Localization
+@inherits TwBlazorComponentBase
+
+<li id="@Id"
+    class="@itemClasses"
+    style="@Style"
+    aria-current="@(Status == TimelineStatus.Current ? "step" : null)"
+    aria-busy="@(Loading ? "true" : null)"
+    aria-label="@AriaLabel"
+    aria-labelledby="@AriaLabelledBy"
+    @attributes="Attributes">
+    @if (isCentered)
+    {
+        <div class="@theme.Opposite">
+            @if (hasTime)
+            {
+                <div class="@theme.Time">@timeElement</div>
+            }
+        </div>
+    }
+
+    @* The icon and connector repeat what the announced status already says, so they are hidden from assistive technology. *@
+    <div class="@theme.Rail" aria-hidden="true">
+        <span class="@frameClasses">
+            <span class="@iconClasses" data-status="@statusName">
+                @if (IconContent is not null)
+                {
+                    @IconContent
+                }
+                else if (IconVariant == TimelineIconVariant.Dot)
+                {
+                    <span class="@dotClasses"></span>
+                }
+                else if (isFilledDot)
+                {
+                    <span class="@theme.Glyph" data-glyph="dot"></span>
+                }
+                else if (glyph is { } icon)
+                {
+                    <TwIcon Icon="@icon" Class="@theme.Glyph" />
+                }
+            </span>
+        </span>
+        @if (ShowConnector)
+        {
+            <span class="@connectorClasses" data-line="@connectorLine"></span>
+        }
+    </div>
+
+    <div class="@theme.Body">
+        @if (hasTime)
+        {
+            <div class="@inlineTimeClasses">@timeElement</div>
+        }
+
+        @if (Title is not null)
+        {
+            @RenderTitle(titleContent)
+        }
+        else
+        {
+            <span class="@options.Theme.Display.ScreenReaderOnly">@statusText</span>
+        }
+
+        @if (!string.IsNullOrWhiteSpace(Description))
+        {
+            <p class="@theme.Description">@Description</p>
+        }
+
+        @if (ChildContent is not null)
+        {
+            <div class="@theme.Content">@ChildContent</div>
+        }
+
+        @if (DetailContent is not null)
+        {
+            @if (isCollapsible && Title is null)
+            {
+                <button type="button"
+                        id="@toggleId"
+                        class="@theme.Toggle"
+                        aria-expanded="@(Expanded ? "true" : "false")"
+                        aria-controls="@detailsId"
+                        @onclick="ToggleAsync">
+                    <span>@(Expanded ? localizer[TwStrings.Timeline_HideDetails] : localizer[TwStrings.Timeline_ShowDetails])</span>
+                    <TwIcon Icon="TwBlazor.Enums.Icon.Chevron_Down" Class="@theme.ToggleIcon" />
+                </button>
+            }
+            @* The hidden attribute removes collapsed details from the Tab order and the accessibility tree. *@
+            <div id="@detailsId"
+                 class="@theme.Content"
+                 hidden="@(isCollapsible && !Expanded)"
+                 role="@(isCollapsible ? "group" : null)"
+                 aria-labelledby="@(isCollapsible ? toggleId : null)">
+                @DetailContent
+            </div>
+        }
+    </div>
+</li>
+
+@code {
+    private RenderFragment timeElement => @<text>
+        @if (machineTime is not null)
+        {
+            <time datetime="@machineTime">@if (TimeContent is not null) { @TimeContent } else { @formattedTime }</time>
+        }
+        else if (TimeContent is not null)
+        {
+            @TimeContent
+        }
+        else
+        {
+            @formattedTime
+        }
+    </text>;
+
+    // The status is announced before the title, and stays outside the toggle button so the button's name is the title.
+    private RenderFragment titleContent => @<text>
+        <span class="@options.Theme.Display.ScreenReaderOnly">@statusText, </span>
+        @if (isCollapsible)
+        {
+            <button type="button"
+                    id="@toggleId"
+                    class="@theme.Toggle"
+                    aria-expanded="@(Expanded ? "true" : "false")"
+                    aria-controls="@detailsId"
+                    @onclick="ToggleAsync">
+                <span>@Title</span>
+                <TwIcon Icon="TwBlazor.Enums.Icon.Chevron_Down" Class="@theme.ToggleIcon" />
+            </button>
+        }
+        else
+        {
+            @Title
+        }
+    </text>;
+}
